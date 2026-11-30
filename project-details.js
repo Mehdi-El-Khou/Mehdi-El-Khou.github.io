@@ -1,5 +1,49 @@
-window.PROJECT_DETAILS = {
-    clients: {
+﻿window.PROJECT_DETAILS = {
+        covoiturage: {
+        stats: [
+            { value: "5", label: "Niveaux challenge" },
+            { value: "FR/EN/AR", label: "Langues + RTL" },
+            { value: "OSRM", label: "Distance réelle" },
+            { value: "ML", label: "Prix + vision" }
+        ],
+        context: [
+            "Covoiturage EMC est mon rendu du PFE Challenge Education Media Company (sujet 3) : une plateforme de covoiturage entre villes marocaines, avec trajets à étapes et paiement uniquement de la portion parcourue.",
+            "Le modèle place le segment au centre : places et prix par tronçon, réservation d'un intervalle d'étapes, verrou pessimiste contre la surréservation, annulations distinctes passager/conducteur, et avis uniquement après trajet effectué.",
+            "Au-delà du produit web, j'ai branché Nominatim/OSRM pour la carte et la distance, un service Python (Random Forest) pour le prix conseillé, et une vision locale (YOLOv8 + EasyOCR) pour les photos véhicule / carte grise. Le tout se lance avec Docker Compose."
+        ],
+        objectives: [
+            "Respecter les 5 niveaux du challenge (modèle, règles, produit, APIs, livraison)",
+            "Garantir l'intégrité des places même en réservations concurrentes",
+            "Croiser produit Symfony et une couche AI/Data Science utile",
+            "Livrer une installation reproductible (Docker + INSTALL.md)"
+        ],
+        features: [
+            "Compte unique, modes passager / conducteur",
+            "Recherche départ / arrivée / date et réservation multi-places",
+            "Carte Leaflet avec tracé routier OSRM",
+            "Suggestion de prix (ML ou estimation au km)",
+            "Contrôle photos véhicule et carte grise",
+            "Interface FR / EN / AR avec RTL"
+        ],
+        architecture: [
+            { label: "Back-end", text: "Symfony 7.4, Doctrine ORM, transactions et verrous pour BookingService." },
+            { label: "Front", text: "Twig, AssetMapper, Stimulus/Turbo, Leaflet." },
+            { label: "Géo", text: "Nominatim (géocodage) et OSRM (itinéraire / distance), avec cache et repli." },
+            { label: "ML", text: "Service Python local : Random Forest pour le prix ; YOLOv8n + EasyOCR pour la vision." },
+            { label: "Livraison", text: "compose.yaml, Dockerfile Apache/PHP 8.2, migrations et fixtures au premier boot." }
+        ],
+        sections: [
+            { title: "Vitrine", text: "La page d'accueil présente le service et une mini-carte des trajets à venir.", images: ["01-accueil"] },
+            { title: "Recherche & réservation", text: "Le passager cherche par villes et date, puis réserve une portion avec une ou plusieurs places.", images: ["02-recherche", "03-reservation"] },
+            { title: "IA embarquée", text: "Prix conseillé et contrôle automatique des photos véhicule / carte grise.", images: ["04-ml"] }
+        ],
+        challenges: [
+            { title: "Places par segment", text: "Calculer la disponibilité sur chaque tronçon et empêcher la double vente, y compris sous concurrence." },
+            { title: "APIs externes fiables", text: "Utiliser OSRM/Nominatim sans bloquer la publication si le réseau échoue (repli + cache)." },
+            { title: "Vision locale", text: "Proposer une détection utile sans dépendre uniquement d'une API cloud." }
+        ]
+    },
+clients: {
         stats: [
             { value: "CRUD", label: "Clients & villes" },
             { value: "2", label: "Tables liées" },
@@ -753,3 +797,4 @@ window.PROJECT_DETAILS = {
         ]
     }
 };
+

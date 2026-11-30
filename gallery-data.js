@@ -1,30 +1,5 @@
 ﻿window.PROJECT_GALLERIES = {
-    "covoiturage": {
-    "cover": "images/projects/covoiturage/thumbs/01-accueil.jpg",
-    "images": [
-      {
-        "src": "images/projects/covoiturage/01-accueil.jpg",
-        "thumb": "images/projects/covoiturage/thumbs/01-accueil.jpg",
-        "caption": "Accueil"
-      },
-      {
-        "src": "images/projects/covoiturage/02-recherche.jpg",
-        "thumb": "images/projects/covoiturage/thumbs/02-recherche.jpg",
-        "caption": "Recherche de trajets"
-      },
-      {
-        "src": "images/projects/covoiturage/03-reservation.jpg",
-        "thumb": "images/projects/covoiturage/thumbs/03-reservation.jpg",
-        "caption": "Réservation par portion"
-      },
-      {
-        "src": "images/projects/covoiturage/04-ml.jpg",
-        "thumb": "images/projects/covoiturage/thumbs/04-ml.jpg",
-        "caption": "IA prix & vision"
-      }
-    ]
-  },
-"anp": {
+  "anp": {
     "cover": "images/projects/anp/thumbs/03-admin-tableau-de-bord.jpg",
     "images": [
       {

@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio de Mehdi El khou — Étudiant ingénieur en Informatique et Réseaux (EMSI Marrakech), Développeur AI &amp; Data Science · Web.">
+    <title>Mehdi El khou — Développeur AI &amp; Data Science · Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=22">
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#accueil" class="nav-logo" aria-label="Accueil — Mehdi El khou">
+                <span class="logo-mark">ME</span>
+                <span class="logo-text">Mehdi El khou</span>
+            </a>
+
+            <nav class="nav-menu" aria-label="Navigation principale">
+                <a href="#apropos" class="nav-link">À propos</a>
+                <a href="#competences" class="nav-link">Compétences</a>
+                <a href="#projets" class="nav-link">Projets</a>
+                <a href="#certificats" class="nav-link">Certificats</a>
+                <a href="#contact" class="nav-cta">Me contacter</a>
+            </nav>
+
+            <div class="lang-switch" role="group" aria-label="Langue du site">
+                <a href="index.html" class="lang-btn" lang="en">EN</a>
+                <a href="fr.html" class="lang-btn active" lang="fr" aria-current="page">FR</a>
+            </div>
+
+            <button type="button" class="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section id="accueil" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-status">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>Disponible · Recherche de stage IA &amp; Data Science</span>
+                    </div>
+
+                    <h1 class="hero-title" id="hero-title">
+                        Mehdi El khou
+                    </h1>
+
+                    <p class="hero-role" data-translate="hero.subtitle">
+                        Développeur AI &amp; Data Science · Web
+                    </p>
+
+                    <p class="hero-description" data-translate="hero.description">
+                        Étudiant ingénieur en Informatique et Réseaux à l'EMSI Marrakech. Je conçois des plateformes web fiables et des systèmes d'intelligence artificielle pensés pour des besoins concrets en entreprise.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#projets" class="btn btn-primary" data-translate="hero.projects">
+                            <span>Découvrir mes projets</span>
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="#contact" class="btn btn-secondary" data-translate="hero.contact">
+                            Me contacter
+                        </a>
+                        <a href="cv/Mehdi_Elkhou_CV.pdf" class="btn btn-secondary cv-download" download>
+                            <i class="fas fa-download" aria-hidden="true"></i>
+                            <span>Télécharger mon CV</span>
+                        </a>
+                        <span class="hero-availability">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            Disponible à partir de février 2027
+                        </span>
+                    </div>
+
+                    <dl class="hero-metrics">
+                        <div class="hero-metric">
+                            <dt>Projets livrés</dt>
+                            <dd>17</dd>
+                        </div>
+                        <div class="hero-metric">
+                            <dt>Stages en entreprise</dt>
+                            <dd>02</dd>
+                        </div>
+                        <div class="hero-metric">
+                            <dt>Certificats Coursera</dt>
+                            <dd>12</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <aside class="hero-portrait-wrap">
+                    <figure class="portrait-card">
+                        <div class="portrait-frame">
+                            <img src="images/mehdi-portrait.jpg" alt="Portrait professionnel de Mehdi El khou" class="profile-image" width="1000" height="1000">
+                        </div>
+                        <figcaption class="portrait-caption">
+                            <div>
+                                <strong>EMSI Marrakech</strong>
+                                <span>Cycle Ingénieur · Informatique &amp; Réseaux</span>
+                            </div>
+                            <span class="portrait-loc"><i class="fas fa-location-dot" aria-hidden="true"></i> Marrakech, Maroc</span>
+                        </figcaption>
+                    </figure>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 01 · À propos -->
+        <section id="apropos" class="section section-alt about">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-index">01 / À propos</span>
+                    <h2 class="section-title" data-translate="section.about">Ingénierie logicielle, produit et IA appliquée.</h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-narrative">
+                        <p class="about-lead" data-translate="about.description1">
+                            Étudiant ingénieur en Informatique et Réseaux à l'EMSI Marrakech, je conçois des applications web complètes et maintenables — de l'architecture base de données et API jusqu'à l'interface utilisateur.
+                        </p>
+                        <p data-translate="about.description2">
+                            J'intègre des briques d'intelligence artificielle (machine learning, NLP, explicabilité SHAP, serving distribué) lorsque celles-ci apportent une vraie valeur métier. Mes stages à l'Agence Nationale des Ports (ANP) et à la SRM Marrakech-Safi m'ont appris à livrer des plateformes robustes dans un cadre professionnel exigeant.
+                        </p>
+                        <div class="about-links">
+                            <a href="https://www.linkedin.com/in/mehdi-el-khou-75277935a" target="_blank" rel="noopener" class="inline-link">
+                                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                                <span>Profil LinkedIn</span>
+                                <i class="fas fa-arrow-up-right-from-square link-ext" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://github.com/MehdiElkhou" target="_blank" rel="noopener" class="inline-link">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                                <span>GitHub</span>
+                                <i class="fas fa-arrow-up-right-from-square link-ext" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="about-ledger">
+                        <div class="ledger-row">
+                            <span class="ledger-label">Été 2026</span>
+                            <div class="ledger-value">
+                                <strong>Stage Développeur Web &amp; IA</strong>
+                                <span>Agence Nationale des Ports (ANP) · Plateforme de réclamations &amp; XGBoost</span>
+                            </div>
+                        </div>
+                        <div class="ledger-row">
+                            <span class="ledger-label">Été 2025</span>
+                            <div class="ledger-value">
+                                <strong>Stage Développeur Full-Stack</strong>
+                                <span>SRM Marrakech-Safi (SRM-MS) · Suivi des demandes techniques</span>
+                            </div>
+                        </div>
+                        <div class="ledger-row">
+                            <span class="ledger-label">Formation</span>
+                            <div class="ledger-value">
+                                <strong>Cycle Ingénieur Informatique &amp; Réseaux</strong>
+                                <span>École Marocaine des Sciences de l'Ingénieur · EMSI Marrakech</span>
+                            </div>
+                        </div>
+                        <div class="ledger-row">
+                            <span class="ledger-label">Focus</span>
+                            <div class="ledger-value">
+                                <strong>Web Full-Stack, Machine Learning &amp; Data</strong>
+                                <span>Laravel · React / Next.js · Python · FastAPI · Docker · SQL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 · Compétences -->
+        <section id="competences" class="section skills">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-index">02 / Compétences</span>
+                    <h2 class="section-title" data-translate="section.skills">Stack technique &amp; domaines d'expertise.</h2>
+                </div>
+
+                <div class="skills-matrix">
+                    <div class="skill-col">
+                        <div class="skill-col-head">
+                            <span class="skill-num">01</span>
+                            <h3>Frontend &amp; Interfaces</h3>
+                            <p>Interfaces réactives, accessibles et structurées pour le web moderne.</p>
+                        </div>
+                        <ul class="skill-list">
+                            <li>React</li>
+                            <li>Next.js</li>
+                            <li>TypeScript</li>
+                            <li>JavaScript</li>
+                            <li>Tailwind CSS</li>
+                            <li>HTML5 / CSS3</li>
+                            <li>Bootstrap</li>
+                            <li>Laravel Blade</li>
+                            <li>Symfony</li>
+                            <li>Streamlit</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-col">
+                        <div class="skill-col-head">
+                            <span class="skill-num">02</span>
+                            <h3>Backend &amp; Architecture</h3>
+                            <p>APIs robustes, bases relationnelles, sécurité et déploiement conteneurisé.</p>
+                        </div>
+                        <ul class="skill-list">
+                            <li>Laravel</li>
+                            <li>PHP</li>
+                            <li>Python</li>
+                            <li>FastAPI</li>
+                            <li>Node.js</li>
+                            <li>ASP.NET Core</li>
+                            <li>Docker</li>
+                            <li>Java / JavaFX</li>
+                            <li>C / C++</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-col">
+                        <div class="skill-col-head">
+                            <span class="skill-num">03</span>
+                            <h3>IA, Machine Learning &amp; Data</h3>
+                            <p>Modélisation prédictive, NLP, explicabilité et tableaux de bord analytiques.</p>
+                        </div>
+                        <ul class="skill-list">
+                            <li>Machine Learning</li>
+                            <li>Deep Learning</li>
+                            <li>scikit-learn</li>
+                            <li>Pandas</li>
+                            <li>Polars</li>
+                            <li>NumPy</li>
+                            <li>XGBoost</li>
+                            <li>DistilBERT / NLP</li>
+                            <li>BERT</li>
+                            <li>RAG</li>
+                            <li>YOLO</li>
+                            <li>SHAP</li>
+                            <li>TensorFlow</li>
+                            <li>Q-Learning</li>
+                            <li>Power BI &amp; OLAP</li>
+                            <li>Streamlit</li>
+                            <li>LLM / Prompt Eng.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="db-strip">
+                    <div class="skill-col-head">
+                        <span class="skill-num">04</span>
+                        <h3>Bases de données</h3>
+                        <p>Modélisation, requêtes et stockage, relationnel comme non relationnel.</p>
+                    </div>
+                    <ul class="skill-list">
+                        <li>MySQL</li>
+                        <li>Oracle</li>
+                        <li>PostgreSQL</li>
+                        <li>MongoDB</li>
+                        <li>SQLite</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 · Projets -->
+        <section id="projets" class="section section-alt projects">
+            <div class="container">
+                <div class="section-header section-header-row">
+                    <div>
+                        <span class="section-index">03 / Travaux sélectionnés</span>
+                        <h2 class="section-title" data-translate="section.projects">Projets &amp; réalisations</h2>
+                    </div>
+
+                    <div class="project-filters" role="tablist" aria-label="Filtrer les projets">
+                        <button type="button" class="filter-btn active" data-filter="all">Tous <span class="filter-count">22</span></button>
+                        <button type="button" class="filter-btn" data-filter="stage">Stages <span class="filter-count">2</span></button>
+                        <button type="button" class="filter-btn" data-filter="ia">IA &amp; Data <span class="filter-count">7</span></button>
+                        <button type="button" class="filter-btn" data-filter="web">Web &amp; Apps <span class="filter-count">13</span></button>
+                    </div>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- 1. Stage ANP -->
+                    <article class="project-card" data-category="stage" data-gallery-card="anp">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-stage">Stage</span>
+                                <span class="project-date">Été 2026</span>
+                            </div>
+                            <h3>Stage ANP – Gestion des réclamations</h3>
+                            <p>Plateforme de l'Agence Nationale des Ports pour déposer et suivre les réclamations : rôles multiples, workflow d'approbation, historique, export PDF et assistant IA qui rédige la réclamation et prédit sa priorité et sa catégorie.</p>
+                            <div class="project-tech">
+                                <span>Laravel</span>
+                                <span>MySQL</span>
+                                <span>Tailwind CSS</span>
+                                <span>Python</span>
+                                <span>XGBoost</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="anp" data-icon="fas fa-anchor">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 2. Stage SRM-MS -->
+                    <article class="project-card" data-category="stage" data-gallery-card="srm">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-stage">Stage</span>
+                                <span class="project-date">Été 2025</span>
+                            </div>
+                            <h3>Stage SRM-MS – Suivi des demandes techniques</h3>
+                            <p>Plateforme qui centralise les demandes techniques des clients (abonnement, changement de compteur, fuites…) jusqu'à leur résolution, avec affectation des techniciens, notifications, messagerie, statistiques et export PDF.</p>
+                            <div class="project-tech">
+                                <span>Laravel</span>
+                                <span>MySQL</span>
+                                <span>Tailwind CSS</span>
+                                <span>Alpine.js</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="srm" data-icon="fas fa-droplet">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 3. Système distribué ML -->
+                    <article class="project-card" data-category="ia" data-gallery-card="systeme-distribue">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">IA &amp; Data</span>
+                                <span class="project-date">Mai 2026</span>
+                            </div>
+                            <h3>Système distribué – Serving ML</h3>
+                            <p>Déploiement d'un modèle Random Forest en architecture distribuée : deux instances FastAPI derrière un répartiteur de charge Nginx, console web de scoring, métriques Prometheus et conteneurisation Docker.</p>
+                            <div class="project-tech">
+                                <span>FastAPI</span>
+                                <span>Docker</span>
+                                <span>Nginx</span>
+                                <span>scikit-learn</span>
+                                <span>Prometheus</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="systeme-distribue" data-icon="fas fa-network-wired">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 4. Analyse de sentiments -->
+                    <article class="project-card" data-category="ia" data-gallery-card="strategies">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">IA &amp; Data</span>
+                                <span class="project-date">Mai 2026</span>
+                            </div>
+                            <h3>Stratégies d'exploration de données – Analyse de sentiments</h3>
+                            <p>Analyse de sentiments d'avis e-commerce (Amazon Reviews) avec un modèle DistilBERT fine-tuné et un modèle TF-IDF, et un tableau de bord qui explique les prédictions grâce à SHAP.</p>
+                            <div class="project-tech">
+                                <span>Python</span>
+                                <span>DistilBERT</span>
+                                <span>scikit-learn</span>
+                                <span>SHAP</span>
+                                <span>Streamlit</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="strategies" data-icon="fas fa-comment-dots">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 5. Web Mining Foot -->
+                    <article class="project-card" data-category="ia" data-gallery-card="foot">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">IA &amp; Data</span>
+                                <span class="project-date">Avr. 2026</span>
+                            </div>
+                            <h3>Web Mining Foot – Coupe du Monde 2026</h3>
+                            <p>Pipeline de web mining qui collecte les données de SofaScore (sélections, derniers matchs, statistiques des joueurs, calendrier du Mondial 2026) et entraîne un modèle de prédiction des résultats, avec un dashboard interactif par équipe.</p>
+                            <div class="project-tech">
+                                <span>Python</span>
+                                <span>Playwright</span>
+                                <span>Pandas</span>
+                                <span>scikit-learn</span>
+                                <span>Streamlit</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="foot" data-icon="fas fa-trophy">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 6. BI Power BI & OLAP -->
+                    <article class="project-card" data-category="ia" data-gallery-card="bi">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">IA &amp; Data</span>
+                                <span class="project-date">Mai 2026</span>
+                            </div>
+                            <h3>Business Intelligence – Power BI &amp; OLAP</h3>
+                            <p>Entrepôt de données complet pour la plateforme e-commerce Olist : ETL Talend, modèle en étoile dans PostgreSQL, analyses OLAP (ROLLUP, CUBE), KPI et tableau de bord Power BI.</p>
+                            <div class="project-tech">
+                                <span>Power BI</span>
+                                <span>Talend</span>
+                                <span>PostgreSQL</span>
+                                <span>SQL</span>
+                                <span>OLAP</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="bi" data-icon="fas fa-chart-pie">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 7. SPHP -->
+                    <article class="project-card" data-category="web" data-gallery-card="sphp">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge">Web</span>
+                                <span class="project-date">Août 2026</span>
+                            </div>
+                            <h3>SPHP – Gestion des contrats clients</h3>
+                            <p>Plateforme de gestion des clients et contrats d'une société d'hygiène : calcul et planification automatiques des interventions, affectation des techniciens, espaces Admin, Manager, Technicien et Client, dashboard et génération de PDF.</p>
+                            <div class="project-tech">
+                                <span>PHP</span>
+                                <span>MySQL</span>
+                                <span>JavaScript</span>
+                                <span>Chart.js</span>
+                                <span>Dompdf</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="sphp" data-icon="fas fa-file-contract">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 8. Prison Escape 3D -->
+                    <article class="project-card" data-category="web" data-gallery-card="prison">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge">Jeu 3D</span>
+                                <span class="project-date">Juil. 2026</span>
+                            </div>
+                            <h3>Prison Escape – Jeu 3D</h3>
+                            <p>Jeu d'évasion en 3D à la troisième personne : le joueur récupère des clés pour s'échapper sans être repéré par des gardiens contrôlés par une IA, avec mode histoire, mini-carte, sons et menu d'options.</p>
+                            <div class="project-tech">
+                                <span>TypeScript</span>
+                                <span>Three.js</span>
+                                <span>React</span>
+                                <span>Vite</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="prison" data-icon="fas fa-dungeon">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 9. IA distribuée Q-learning -->
+                    <article class="project-card" data-category="ia" data-gallery-card="ia">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">IA &amp; Data</span>
+                                <span class="project-date">Avr. 2026</span>
+                            </div>
+                            <h3>IA distribuée – Gestion du trafic</h3>
+                            <p>Simulation d'un carrefour où un agent Q-learning pilote les feux de circulation, comparé à des feux à cycle fixe, avec une démo graphique en temps réel et une modélisation MDP.</p>
+                            <div class="project-tech">
+                                <span>Python</span>
+                                <span>Q-learning</span>
+                                <span>NumPy</span>
+                                <span>Matplotlib</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="ia" data-icon="fas fa-traffic-light">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 10. Emploi Public Mobile -->
+                    <article class="project-card" data-category="web" data-gallery-card="devmobile">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge">Mobile</span>
+                                <span class="project-date">Déc. 2025</span>
+                            </div>
+                            <h3>Emploi Public – Application mobile de recrutement</h3>
+                            <p>Application mobile qui relie candidats et employeurs : publication d'offres, recherche avec filtres avancés, candidatures avec lettre de motivation, notifications et génération automatique des contrats.</p>
+                            <div class="project-tech">
+                                <span>React Native</span>
+                                <span>Expo</span>
+                                <span>Laravel API</span>
+                                <span>JWT</span>
+                                <span>MySQL</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="devmobile" data-icon="fas fa-mobile-alt">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 11. Location de voitures -->
+                    <article class="project-card" data-category="web" data-gallery-card="location">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge">Web</span>
+                                <span class="project-date">Déc. 2025</span>
+                            </div>
+                            <h3>Location de voitures</h3>
+                            <p>Application web de location de véhicules : gestion du parc automobile, réservations, paiements, contrats PDF générés automatiquement, signalement d'incidents, notifications et tableau de bord administrateur.</p>
+                            <div class="project-tech">
+                                <span>ASP.NET Core MVC</span>
+                                <span>Entity Framework</span>
+                                <span>MySQL</span>
+                                <span>Bootstrap</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="location" data-icon="fas fa-car">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 12. Gestion d'école Java -->
+                    <article class="project-card" data-category="web" data-gallery-card="java">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge">Desktop</span>
+                                <span class="project-date">Déc. 2025</span>
+                            </div>
+                            <h3>Gestion d'école – Application Java</h3>
+                            <p>Application desktop de gestion académique avec authentification par rôle (admin, enseignant, étudiant) : étudiants, enseignants, modules, notes, calcul des moyennes et tableau de bord.</p>
+                            <div class="project-tech">
+                                <span>Java</span>
+                                <span>JavaFX</span>
+                                <span>Hibernate</span>
+                                <span>MySQL</span>
+                                <span>Maven</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="java" data-icon="fab fa-java">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 13. EduSpace (en cours) -->
+                    <article class="project-card project-card-wip" data-category="ia web">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">IA &amp; Data</span>
+                                <span class="project-badge">Web</span>
+                                <span class="project-date">En cours</span>
+                            </div>
+                            <h3>EduSpace – Plateforme étudiante</h3>
+                            <p>Plateforme tout-en-un pour les étudiants : QCM, résumés, flashcards, emploi du temps, notes, gestion de projets, groupes de travail, partage de cours et assistant IA intégré.</p>
+                            <div class="project-tech">
+                                <span>Next.js</span>
+                                <span>Tailwind CSS</span>
+                                <span>Prisma</span>
+                                <span>MySQL</span>
+                                <span>OpenAI API</span>
+                            </div>
+                            <div class="project-links">
+                                <span class="project-status-muted">En cours de développement</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 14. Cahier de Texte -->
+                    <article class="project-card" data-category="web" data-gallery-card="cahier">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge">Web</span>
+                                <span class="project-date">2024</span>
+                            </div>
+                            <h3>Cahier de Texte</h3>
+                            <p>Plateforme de gestion scolaire complète permettant aux professeurs d'ajouter, modifier et supprimer les étudiants, de consulter le bureau virtuel et de gérer tous les aspects pédagogiques de leur classe.</p>
+                            <div class="project-tech">
+                                <span>Laravel</span>
+                                <span>MySQL</span>
+                                <span>Bootstrap</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="cahier" data-icon="fas fa-book">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 15. Gestion des clients -->
+                    <article class="project-card" data-category="web" data-gallery-card="clients">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge">Web</span>
+                                <span class="project-date">Déc. 2024</span>
+                            </div>
+                            <h3>Gestion des clients</h3>
+                            <p>Système de gestion client complet avec base de données, interface d'administration et suivi des interactions.</p>
+                            <div class="project-tech">
+                                <span>Laravel</span>
+                                <span>MySQL</span>
+                                <span>Bootstrap</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="clients" data-icon="fas fa-users">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 16. Univer -->
+                    <article class="project-card" data-category="web">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge">Web</span>
+                                <span class="project-date">2023</span>
+                            </div>
+                            <h3>Univer – Plateforme éducative de QCM</h3>
+                            <p>Conception et développement d'une application web full-stack permettant de créer, gérer et passer des QCM en ligne, avec des rôles distincts (étudiants, enseignants, administrateurs). Développement de l'interface avec React (composants réutilisables, affichage dynamique des questions) et d'une API REST en PHP pour l'authentification et la gestion des quiz. Modélisation de la base de données MySQL et mise en place de la correction automatique avec suivi des scores et de la progression des étudiants.</p>
+                            <div class="project-tech">
+                                <span>React</span>
+                                <span>PHP</span>
+                                <span>REST API</span>
+                                <span>MySQL</span>
+                                <span>Authentification</span>
+                                <span>Correction automatique</span>
+                            </div>
+                            <div class="project-links">
+                                <span class="project-status-muted">En mise à jour</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 17. Sportof -->
+                    <article class="project-card" data-category="web" data-gallery-card="sportof">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge">Web</span>
+                                <span class="project-date">2022</span>
+                            </div>
+                            <h3>Sportof</h3>
+                            <p>Site e-commerce spécialisé dans la vente de maillots de football des grandes équipes européennes. Interface moderne avec navigation par ligues (Liga, Premier League, Bundesliga, Serie A) et galerie de produits détaillée.</p>
+                            <div class="project-tech">
+                                <span>HTML5</span>
+                                <span>CSS3</span>
+                                <span>JavaScript</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="sportof" data-icon="fas fa-futbol">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 17. Anapec (en cours) -->
+                    <article class="project-card project-card-wip" data-category="web ia">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">IA &amp; Data</span>
+                                <span class="project-badge">Web</span>
+                                <span class="project-date">En cours</span>
+                            </div>
+                            <h3>Plateforme intelligente Anapec – Matching CV / offres</h3>
+                            <p>Plateforme de placement professionnel avec trois espaces (candidat, entreprise, administrateur). Le CV est lu en PDF ou DOCX, avec OCR Tesseract pour les documents scannés. Les compétences sont alignées sur la taxonomie européenne ESCO (12 secteurs, 1 348 métiers, 9 893 compétences). Un modèle d'embeddings multilingue, MiniLM de Sentence-Transformers, est fine-tuné sur des paires métier/compétence ESCO. Il calcule un score de correspondance expliqué, avec les compétences validées. Sur le jeu de test (6 062 paires), le fine-tuning fait passer l'exactitude de 78 % à 84,5 % et le classement correct de 87 % à 92,7 %. L'API FastAPI est servie avec PostgreSQL, l'interface en React, l'ensemble sous Docker et analysé avec SonarQube.</p>
+                            <div class="project-tech">
+                                <span>React 19</span>
+                                <span>Vite</span>
+                                <span>FastAPI</span>
+                                <span>SQLAlchemy</span>
+                                <span>PostgreSQL</span>
+                                <span>Sentence-Transformers</span>
+                                <span>Fine-tuning NLP</span>
+                                <span>PyTorch</span>
+                                <span>ESCO</span>
+                                <span>Tesseract OCR</span>
+                                <span>JWT</span>
+                                <span>Docker</span>
+                                <span>SonarQube</span>
+                                <span>pytest</span>
+                            </div>
+                            <div class="project-links">
+                                <span class="project-status-muted">En cours de développement</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 18. Rihla (en cours) -->
+                    <article class="project-card project-card-wip" data-category="web ia">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">IA &amp; Data</span>
+                                <span class="project-badge">Web</span>
+                                <span class="project-date">En cours</span>
+                            </div>
+                            <h3>Rihla – Covoiturage entre villes marocaines</h3>
+                            <p>Plateforme de covoiturage régional entre villes marocaines (sujet 3 du PFE Challenge Education Media Company). Les trajets comportent des étapes : chaque passager ne paie que le tronçon qu'il effectue, et les places sont calculées segment par segment, sans surréservation. L'application Symfony 7.4 affiche le tracé routier OSRM sur une carte Leaflet, avec géocodage Nominatim. Un service Python propose un prix conseillé par place grâce à un Random Forest (scikit-learn), entraîné sur des données d'amorçage simulées et les trajets réels de la base. La validation des photos de véhicule combine YOLOv8n pour détecter la voiture, un détecteur de plaques marocaines fine-tuné sur YOLOv8n (mAP50 de 99,99 % sur le jeu de test) et EasyOCR pour lire la plaque et la carte grise. L'interface est disponible en français, anglais et arabe (RTL).</p>
+                            <div class="project-tech">
+                                <span>Symfony 7.4</span>
+                                <span>PHP 8.2</span>
+                                <span>Doctrine</span>
+                                <span>MySQL</span>
+                                <span>Twig</span>
+                                <span>Stimulus / Turbo</span>
+                                <span>Leaflet</span>
+                                <span>OSRM</span>
+                                <span>Python</span>
+                                <span>scikit-learn</span>
+                                <span>YOLOv8</span>
+                                <span>Fine-tuning YOLO</span>
+                                <span>EasyOCR</span>
+                                <span>Machine Learning</span>
+                                <span>Docker</span>
+                            </div>
+                            <div class="project-links">
+                                <span class="project-status-muted">En cours de développement</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 19. Road Damage AI (en cours) -->
+                    <article class="project-card project-card-wip" data-category="web ia">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">IA &amp; Data</span>
+                                <span class="project-badge">Web</span>
+                                <span class="project-date">En cours</span>
+                            </div>
+                            <h3>Road Damage AI – Détection des dégradations routières</h3>
+                            <p>À partir d'une photo de route, l'application détecte et encadre les dégradations de la chaussée. Un modèle YOLO est fine-tuné sur un jeu de données Kaggle d'images de routes annotées. Il est ainsi adapté à la détection des différents types de dégâts, avec une classe et un score de confiance pour chaque détection. React affiche l'image annotée. La priorité d'entretien est calculée selon plusieurs critères : classe du dommage, confiance du modèle, surface détectée, densité des défauts et position sur la route.</p>
+                            <div class="project-tech">
+                                <span>React</span>
+                                <span>Python</span>
+                                <span>YOLO</span>
+                                <span>Fine-tuning YOLO</span>
+                                <span>Deep Learning</span>
+                                <span>Vision par ordinateur</span>
+                                <span>Kaggle Dataset</span>
+                            </div>
+                            <div class="project-links">
+                                <span class="project-status-muted">En cours de développement</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 20. Générateur de contenu marketing (en cours) -->
+                    <article class="project-card project-card-wip" data-category="web ia">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">IA &amp; Data</span>
+                                <span class="project-badge">Web</span>
+                                <span class="project-date">En cours</span>
+                            </div>
+                            <h3>Générateur de contenu marketing pour entreprises</h3>
+                            <p>À partir de la demande et des informations d'une entreprise, l'outil génère des annonces, publications et scripts vidéo adaptés à Instagram, Facebook, LinkedIn et TikTok. NestJS orchestre l'API et les demandes, Python exécute le pipeline IA, le RAG retrouve les informations propres à l'entreprise, et le LLM rédige les textes, légendes, hashtags et scripts dans le ton de la marque.</p>
+                            <div class="project-tech">
+                                <span>NestJS</span>
+                                <span>TypeScript</span>
+                                <span>Python</span>
+                                <span>FastAPI</span>
+                                <span>RAG</span>
+                                <span>Embeddings</span>
+                                <span>LLM</span>
+                                <span>Génération vidéo</span>
+                            </div>
+                            <div class="project-links">
+                                <span class="project-status-muted">En cours de développement</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 21. Urban Map Gen (en cours) -->
+                    <article class="project-card project-card-wip" data-category="ia">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">IA &amp; Data</span>
+                                <span class="project-date">En cours</span>
+                            </div>
+                            <h3>UrbanMap Gen – Images aériennes vers cartes routières</h3>
+                            <p>Projet d'IA générative en groupe (EMSI) : transformer une image aérienne en carte routière stylisée avec Pix2Pix (générateur U-Net, discriminateur PatchGAN), puis vérifier que le réseau extrait est utilisable, sans ruptures ni routes inventées. J'ai réalisé la préparation des données (jeu Maps, 256 px, split train/val/test), les masques routiers par seuillage HSV validés manuellement, une baseline de vision classique (CLAHE, seuillage adaptatif, morphologie) et le modèle Pix2Pix de référence. Les variantes avec perte de contours puis régularisation de continuité (clDice) sont en cours, évaluées en IoU, F1 et taux de ruptures.</p>
+                            <div class="project-tech">
+                                <span>Pix2Pix</span>
+                                <span>GAN</span>
+                                <span>U-Net</span>
+                                <span>PatchGAN</span>
+                                <span>PyTorch</span>
+                                <span>OpenCV</span>
+                                <span>Google Colab</span>
+                                <span>clDice</span>
+                                <span>Python</span>
+                            </div>
+                            <div class="project-links">
+                                <span class="project-status-muted">En cours de développement</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 · Certificats -->
+        <section id="certificats" class="section certificats">
+            <div class="container">
+                <div class="section-header section-header-row">
+                    <div>
+                        <span class="section-index">04 / Formation continue</span>
+                        <h2 class="section-title">Certificats &amp; spécialisations</h2>
+                    </div>
+                    <p class="section-aside-note">12 certifications Coursera délivrées par Google, IBM, Duke, EPFL, Johns Hopkins, UCSD, HKUST &amp; University of Michigan.</p>
+                </div>
+
+                <div class="certificats-grid"></div>
+            </div>
+        </section>
+
+        <!-- 05 · Contact -->
+        <section id="contact" class="section contact">
+            <div class="container">
+                <div class="contact-panel">
+                    <div class="contact-intro">
+                        <span class="section-index section-index-dark">05 / Contact</span>
+                        <h2 class="contact-heading" data-translate="contact.title">Discutons de votre projet.</h2>
+                        <p data-translate="contact.description">
+                            À la recherche d'un stage en IA &amp; Data Science, avec une dimension Web, ou d'une collaboration technique ? Écrivez-moi directement.
+                        </p>
+                        <div class="contact-actions">
+                            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mehdi.elkhouu@gmail.com&amp;su=Contact%20depuis%20ton%20portfolio&amp;body=Bonjour%20Mehdi%2C%0A%0A" target="_blank" rel="noopener" class="btn btn-light">
+                                <span>Envoyer un email</span>
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                            <button type="button" class="btn btn-dark-outline" id="copy-email-btn" data-email="mehdi.elkhouu@gmail.com">
+                                <i class="far fa-copy" aria-hidden="true"></i>
+                                <span>Copier l'email</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="contact-list">
+                        <a href="mailto:mehdi.elkhouu@gmail.com?subject=Contact%20depuis%20ton%20portfolio&amp;body=Bonjour%20Mehdi%2C%0A%0A" class="contact-row">
+                            <span class="contact-row-label">Email</span>
+                            <span class="contact-row-value">mehdi.elkhouu@gmail.com</span>
+                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://wa.me/212642836100" target="_blank" rel="noopener" class="contact-row">
+                            <span class="contact-row-label">Téléphone</span>
+                            <span class="contact-row-value">+212 642 836 100</span>
+                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/mehdi-el-khou-75277935a" target="_blank" rel="noopener" class="contact-row">
+                            <span class="contact-row-label">LinkedIn</span>
+                            <span class="contact-row-value">in/mehdi-el-khou</span>
+                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://github.com/MehdiElkhou" target="_blank" rel="noopener" class="contact-row">
+                            <span class="contact-row-label">GitHub</span>
+                            <span class="contact-row-value">github.com/MehdiElkhou</span>
+                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                        <div class="contact-row contact-row-static">
+                            <span class="contact-row-label">Localisation</span>
+                            <span class="contact-row-value">Marrakech-Safi, Maroc</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="logo-mark logo-mark-sm">ME</span>
+                <span>Mehdi El khou · Développeur AI &amp; Data Science · Web</span>
+            </div>
+            <nav class="footer-links" aria-label="Pied de page">
+                <a href="#apropos">À propos</a>
+                <a href="#competences">Compétences</a>
+                <a href="#projets">Projets</a>
+                <a href="#certificats">Certificats</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <p class="footer-copy">&copy; <span id="footer-year">2026</span> Mehdi El khou</p>
+        </div>
+    </footer>
+
+    <script src="gallery-data.js?v=2"></script>
+    <script src="project-details.js?v=2"></script>
+    <script src="script.js?v=20"></script>
+</body>
+</html>

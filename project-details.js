@@ -1,4 +1,4 @@
-﻿window.PROJECT_DETAILS = {
+window.PROJECT_DETAILS = {
     clients: {
         stats: [
             { value: "CRUD", label: "Clients & villes" },
@@ -753,4 +753,3 @@
         ]
     }
 };
-

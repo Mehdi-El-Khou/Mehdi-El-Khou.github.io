@@ -1,4 +1,4 @@
-﻿window.PROJECT_GALLERIES = {
+window.PROJECT_GALLERIES = {
   "anp": {
     "cover": "images/projects/anp/thumbs/03-admin-tableau-de-bord.jpg",
     "images": [
@@ -988,4 +988,3 @@
     ]
   }
 };
-

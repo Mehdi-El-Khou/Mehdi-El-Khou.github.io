@@ -902,6 +902,13 @@ window.PROJECT_GALLERIES = {
   "certificats": {
     "images": [
       {
+        "src": "images/certificats/LBYKUJKKFMEN.jpg",
+        "thumb": "images/certificats/LBYKUJKKFMEN-thumb.jpg",
+        "caption": "Building Generative AI-Powered Applications with Python",
+        "issuer": "IBM",
+        "date": "Nov. 2026"
+      },
+      {
         "src": "images/certificats/J9LW1MSD0Z79.jpg",
         "thumb": "images/certificats/J9LW1MSD0Z79-thumb.jpg",
         "caption": "Agile Project Management",

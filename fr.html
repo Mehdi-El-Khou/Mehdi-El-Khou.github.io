@@ -840,6 +840,33 @@
                             </div>
                         </div>
                     </article>
+
+                    <!-- 22. ReviewForge (en cours) -->
+                    <article class="project-card project-card-wip" data-category="ia">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">IA &amp; Data</span>
+                                <span class="project-date">En cours</span>
+                            </div>
+                            <h3>ReviewForge – Détection de faux avis et fermes d'avis</h3>
+                            <p>Projet Big Data en groupe (EMSI, Processus décisionnel Big Data) : pipeline Spark pour scorer les avis suspects sur des produits et détecter les fermes d'avis coordonnées. L'analyse batch avec Spark SQL / DataFrames couvre la répartition des notes, la détection de pics d'activité et les profils utilisateurs. MLlib produit un score individuel de faux avis à partir de features (notes extrêmes, longueur du texte, âge du compte, horaires de publication). GraphX (ou GraphFrames) modélise les liens utilisateurs–produits pour identifier des communautés de comptes suspectes. Structured Streaming score les nouveaux avis en quasi temps réel et déclenche une alerte si le score dépasse un seuil, si une ferme connue est impliquée, ou si un produit subit un burst anormal. Les résultats sont exportés pour tableaux de bord et revue analyste.</p>
+                            <div class="project-tech">
+                                <span>Apache Spark</span>
+                                <span>Spark SQL</span>
+                                <span>DataFrames</span>
+                                <span>MLlib</span>
+                                <span>GraphX</span>
+                                <span>Structured Streaming</span>
+                                <span>Parquet</span>
+                                <span>Kafka</span>
+                                <span>Python</span>
+                                <span>Big Data</span>
+                            </div>
+                            <div class="project-links">
+                                <span class="project-status-muted">En cours de développement</span>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>

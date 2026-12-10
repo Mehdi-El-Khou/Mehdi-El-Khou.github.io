@@ -842,21 +842,27 @@
                     </article>
 
                     <!-- 22. ReviewForge (in progress) -->
-                    <article class="project-card project-card-wip" data-category="ia">
+                    <article class="project-card project-card-wip" data-category="ia web">
                         <div class="project-content">
                             <div class="project-meta">
                                 <span class="project-badge badge-ia">AI &amp; Data</span>
+                                <span class="project-badge">Web</span>
                                 <span class="project-date">In progress</span>
                             </div>
                             <h3>ReviewForge – Fake review &amp; review-farm detection</h3>
-                            <p>Big Data group project (EMSI, Processus décisionnel Big Data): a Spark pipeline that scores suspicious product reviews and detects coordinated review farms. Batch analysis with Spark SQL / DataFrames covers rating distributions, burst detection and user profiles. MLlib builds an individual fake-review score from features such as extreme ratings, text length, account age and posting patterns. GraphX (or GraphFrames) models user–product links to find suspicious account communities. Structured Streaming scores new reviews in near real time and raises alerts when a score exceeds a threshold, a known farm is involved, or a product sees an abnormal burst. Results are exported for dashboards and analyst review.</p>
+                            <p>Big Data group project (EMSI, Processus décisionnel Big Data): a Spark pipeline that scores suspicious product reviews and detects coordinated review farms. Batch analysis with Spark SQL / DataFrames covers rating distributions, burst detection and user profiles. A Random Forest classifier trained from scratch with Spark MLlib produces an individual fake-review score from TF-IDF text features, ratings, verified purchase and account signals; an LLM layer helps analyse review text for linguistic patterns typical of fake content. GraphX (or GraphFrames) models user–product links to find suspicious account communities. Structured Streaming scores new reviews in near real time and raises alerts when a score exceeds a threshold, a known farm is involved, or a product sees an abnormal burst. Results feed an interactive Dash (Plotly) decision dashboard: KPIs, suspect reviews, detected farms and live alerts.</p>
                             <div class="project-tech">
                                 <span>Apache Spark</span>
                                 <span>Spark SQL</span>
                                 <span>DataFrames</span>
                                 <span>MLlib</span>
+                                <span>Random Forest</span>
+                                <span>Machine Learning</span>
+                                <span>LLM</span>
                                 <span>GraphX</span>
                                 <span>Structured Streaming</span>
+                                <span>Dash</span>
+                                <span>Plotly</span>
                                 <span>Parquet</span>
                                 <span>Kafka</span>
                                 <span>Python</span>

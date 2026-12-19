@@ -1,3 +1,28 @@
+// Interface strings, chosen from the page language
+const T = document.documentElement.lang === 'fr' ? {
+    copied: 'Adresse email copiée dans le presse-papiers.',
+    more: 'Lire la suite', less: 'Réduire',
+    allProjects: n => `Voir les ${n} projets`,
+    close: 'Fermer', prevImage: 'Image précédente', nextImage: 'Image suivante',
+    back: 'Retour aux projets', gallery: n => `Galerie complète (${n} captures)`,
+    overview: 'Présentation', objectives: 'Objectifs', features: 'Fonctionnalités clés',
+    architecture: 'Architecture technique', tour: 'Visite guidée',
+    challenges: 'Défis et solutions', learnings: 'Résultats et apprentissages',
+    prevProject: 'Projet précédent', nextProject: 'Projet suivant',
+    certificates: 'Certificats Coursera'
+} : {
+    copied: 'Email address copied to the clipboard.',
+    more: 'Read more', less: 'Show less',
+    allProjects: n => `See all ${n} projects`,
+    close: 'Close', prevImage: 'Previous image', nextImage: 'Next image',
+    back: 'Back to projects', gallery: n => `Full gallery (${n} screenshots)`,
+    overview: 'Overview', objectives: 'Objectives', features: 'Key features',
+    architecture: 'Technical architecture', tour: 'Guided tour',
+    challenges: 'Challenges and solutions', learnings: 'Results and lessons learned',
+    prevProject: 'Previous project', nextProject: 'Next project',
+    certificates: 'Coursera certificates'
+};
+
 // Navigation & scroll state
 const navbar = document.querySelector('.navbar');
 const hamburger = document.querySelector('.hamburger');
@@ -35,6 +60,33 @@ const sectionObserver = new IntersectionObserver(entries => {
 }, { rootMargin: '-40% 0px -55% 0px' });
 
 document.querySelectorAll('section[id]').forEach(section => sectionObserver.observe(section));
+
+// Short project list on phones (the CSS applies it below 720px)
+const projectsGrid = document.querySelector('.projects-grid');
+if (projectsGrid) {
+    const moreProjects = document.createElement('button');
+    moreProjects.type = 'button';
+    moreProjects.className = 'btn btn-secondary projects-more';
+    moreProjects.textContent = T.allProjects(projectsGrid.querySelectorAll('.project-card').length);
+    moreProjects.addEventListener('click', () => projectsGrid.classList.remove('folded'));
+    projectsGrid.classList.add('folded');
+    projectsGrid.after(moreProjects);
+}
+
+// "Read more" on cards that have no case study
+document.querySelectorAll('.project-card:not([data-gallery-card])').forEach(card => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'project-action';
+    button.textContent = T.more;
+    button.setAttribute('aria-expanded', 'false');
+    button.addEventListener('click', () => {
+        const open = card.classList.toggle('expanded');
+        button.textContent = open ? T.less : T.more;
+        button.setAttribute('aria-expanded', String(open));
+    });
+    card.querySelector('.project-links').appendChild(button);
+});
 
 // Subtle scroll reveal
 const revealObserver = new IntersectionObserver(entries => {
@@ -74,7 +126,7 @@ if (copyEmailBtn) {
         const email = copyEmailBtn.dataset.email;
         try {
             await navigator.clipboard.writeText(email);
-            showToast('Adresse email copiée dans le presse-papiers.');
+            showToast(T.copied);
         } catch {
             showToast(email);
         }
@@ -96,6 +148,7 @@ updateFilterCounts();
 document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
         const filter = btn.dataset.filter;
+        projectsGrid?.classList.toggle('folded', filter === 'all' && projectsGrid.classList.contains('folded'));
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
         document.querySelectorAll('.project-card').forEach(card => {
             const matches = filter === 'all' || card.dataset.category.split(' ').includes(filter);
@@ -119,15 +172,15 @@ lightbox.innerHTML = `
     <div class="lightbox-header">
         <h3 class="lightbox-title"></h3>
         <span class="lightbox-counter"></span>
-        <button type="button" class="lightbox-close" aria-label="Fermer"><i class="fas fa-times"></i></button>
+        <button type="button" class="lightbox-close" aria-label="${T.close}"><i class="fas fa-times"></i></button>
     </div>
     <div class="lightbox-stage">
-        <button type="button" class="lightbox-nav lightbox-prev" aria-label="Image précédente"><i class="fas fa-chevron-left"></i></button>
+        <button type="button" class="lightbox-nav lightbox-prev" aria-label="${T.prevImage}"><i class="fas fa-chevron-left"></i></button>
         <figure class="lightbox-figure">
             <img class="lightbox-image" alt="">
             <figcaption class="lightbox-caption"></figcaption>
         </figure>
-        <button type="button" class="lightbox-nav lightbox-next" aria-label="Image suivante"><i class="fas fa-chevron-right"></i></button>
+        <button type="button" class="lightbox-nav lightbox-next" aria-label="${T.nextImage}"><i class="fas fa-chevron-right"></i></button>
     </div>
     <div class="lightbox-thumbs"></div>
 `;
@@ -234,9 +287,9 @@ projectView.setAttribute('aria-modal', 'true');
 projectView.innerHTML = `
     <div class="pv-topbar">
         <div class="container pv-topbar-inner">
-            <button type="button" class="pv-back"><i class="fas fa-arrow-left"></i> Retour aux projets</button>
+            <button type="button" class="pv-back"><i class="fas fa-arrow-left"></i> ${T.back}</button>
             <span class="pv-topbar-title"></span>
-            <button type="button" class="pv-close" aria-label="Fermer"><i class="fas fa-times"></i></button>
+            <button type="button" class="pv-close" aria-label="${T.close}"><i class="fas fa-times"></i></button>
         </div>
     </div>
     <div class="pv-body"></div>`;
@@ -309,7 +362,7 @@ function openProject(slug, push) {
                     <p class="pv-lead">${project.description}</p>
                     <div class="pv-tech">${project.techs.map(t => `<span>${t}</span>`).join('')}</div>
                     <button type="button" class="btn btn-primary pv-open-gallery">
-                        <span>Galerie complète (${images.length} captures)</span>
+                        <span>${T.gallery(images.length)}</span>
                         <i class="fas fa-arrow-right" aria-hidden="true"></i>
                     </button>
                 </div>
@@ -324,44 +377,44 @@ function openProject(slug, push) {
             ${details.context ? `
             <section class="pv-block pv-overview">
                 <div>
-                    <h2>Présentation</h2>
+                    <h2>${T.overview}</h2>
                     ${[].concat(details.context).map(p => `<p>${p}</p>`).join('')}
                     ${details.objectives ? `
-                    <h3 class="pv-subtitle">Objectifs</h3>
+                    <h3 class="pv-subtitle">${T.objectives}</h3>
                     <ul class="pv-objectives">${details.objectives.map(o => `<li>${o}</li>`).join('')}</ul>` : ''}
                 </div>
                 ${details.features ? `
                 <div class="pv-features-card">
-                    <h2>Fonctionnalités clés</h2>
+                    <h2>${T.features}</h2>
                     <ul class="pv-features">${details.features.map(f => `<li><i class="fas fa-check"></i><span>${f}</span></li>`).join('')}</ul>
                 </div>` : ''}
             </section>` : ''}
             ${details.architecture ? `
             <section class="pv-block">
-                <h2>Architecture technique</h2>
+                <h2>${T.architecture}</h2>
                 <div class="pv-arch">${details.architecture.map(a => `<div class="pv-arch-item"><h3>${a.label}</h3><p>${a.text}</p></div>`).join('')}</div>
             </section>` : ''}
             <section class="pv-block">
-                <h2>Visite guidée</h2>
+                <h2>${T.tour}</h2>
                 <div class="pv-steps">${sections.join('')}</div>
             </section>
             ${details.challenges ? `
             <section class="pv-block">
-                <h2>Défis et solutions</h2>
+                <h2>${T.challenges}</h2>
                 <div class="pv-challenges">${details.challenges.map(c => `<div class="pv-challenge"><h3>${c.title}</h3><p>${c.text}</p></div>`).join('')}</div>
             </section>` : ''}
             ${details.learnings ? `
             <section class="pv-block pv-learnings">
-                <h2>Résultats et apprentissages</h2>
+                <h2>${T.learnings}</h2>
                 <ul>${details.learnings.map(l => `<li><i class="fas fa-arrow-right"></i><span>${l}</span></li>`).join('')}</ul>
             </section>` : ''}
             <nav class="pv-pager">
                 <button type="button" class="pv-pager-btn" data-slug="${prev.slug}">
-                    <span>Projet précédent</span>
+                    <span>${T.prevProject}</span>
                     <strong>${prev.title}</strong>
                 </button>
                 <button type="button" class="pv-pager-btn next" data-slug="${next.slug}">
-                    <span>Projet suivant</span>
+                    <span>${T.nextProject}</span>
                     <strong>${next.title}</strong>
                 </button>
             </nav>
@@ -441,7 +494,7 @@ if (certificatsGrid && certificats) {
     certificatsGrid.querySelectorAll('.certificat-card').forEach(card => {
         revealObserver.observe(card);
         card.addEventListener('click', () => {
-            openGallery('certificats', 'Certificats Coursera');
+            openGallery('certificats', T.certificates);
             showGalleryImage(Number(card.dataset.index));
         });
     });

@@ -1,0 +1,755 @@
+window.PROJECT_DETAILS = {
+    clients: {
+        stats: [
+            { value: "CRUD", label: "Customers & cities" },
+            { value: "2", label: "Linked tables" },
+            { value: "5", label: "Customers per page" },
+            { value: "Laravel 11", label: "Framework" }
+        ],
+        context: [
+            "Customer management is one of my first Laravel projects. The goal was to move from a “classic” PHP application, where each page mixes HTML and SQL queries, to a real MVC architecture with a professional framework.",
+            "The application manages a list of customers, each linked to a city. Users can browse the paginated list, add a customer through a registration form and open a customer record to edit it. Cities are stored in their own table and offered in a drop-down list, which avoids typing errors.",
+            "I used this project to learn the fundamentals of Laravel: routes, controllers, Eloquent models, migrations, seeders, factories and Blade views."
+        ],
+        objectives: [
+            "Understand the MVC pattern with Laravel",
+            "Model a one-to-many relationship (a city has many customers)",
+            "Generate realistic test data with Faker",
+            "Build a clean interface with Bootstrap"
+        ],
+        features: [
+            "Paginated customer list (5 per page)",
+            "Add form with city selection",
+            "Pre-filled customer record for editing",
+            "Confirmation message after each addition",
+            "Automatically generated test data"
+        ],
+        architecture: [
+            { label: "Back end", text: "Laravel 11 and PHP 8.2: web routes, ClientController and CityController, Client and City Eloquent models." },
+            { label: "Database", text: "Migrations for the cities and clients tables (first name, last name, unique email, password, city). City hasMany Client / Client belongsTo City." },
+            { label: "Test data", text: "ClientFactory with Faker and ClientSeeder, which creates 10 customers with a single command." },
+            { label: "Interface", text: "Blade views and Bootstrap 5: customer table, pagination links, forms and flash messages." }
+        ],
+        sections: [
+            { title: "Customer list", text: "The main screen shows customers in a table (ID, first name, last name, email). Laravel pagination splits the list into pages of 5, so the page stays fast and readable as the database grows.", images: ["01-liste-clients", "02-liste-clients-pagination"] },
+            { title: "Customer record", text: "Clicking a customer opens their record with a pre-filled form. This is the basis of the edit feature.", images: ["03-fiche-client"] },
+            { title: "Adding a customer", text: "The registration form asks for first name, last name, email, password and city. The city is picked from a list fed by the cities table. After saving, the user is redirected to the list with a success message.", images: ["04-ajouter-client"] }
+        ],
+        challenges: [
+            { title: "Table relationships", text: "Linking each customer to a city with a foreign key, then showing the cities in the form through Eloquent relationships." },
+            { title: "From plain PHP to Laravel", text: "Replacing separate PHP pages with routes and controllers, and learning how a Laravel project is organized." }
+        ],
+        learnings: [
+            "Laravel fundamentals: routes, controllers, Eloquent, Blade",
+            "Migrations and seeders to version the database",
+            "Pagination and flash messages",
+            "This project prepared me for the larger platforms I built later (ANP and SRM-MS internships)"
+        ]
+    },
+
+    cahier: {
+        stats: [
+            { value: "2", label: "Roles (Admin, Teacher)" },
+            { value: "13", label: "Routes" },
+            { value: "5", label: "Demo classes" },
+            { value: "Laravel 11", label: "Framework" }
+        ],
+        context: [
+            "In many schools, the class logbook (cahier de texte) is still a paper register in which each teacher records what was covered in class. It is hard to consult or check, and it can get lost.",
+            "Cahier de Texte is a web platform that digitizes this register. The administration manages teacher accounts and timetables. Each teacher has a personal space to see their timetable and classes, and to write the report and logbook entry for each class.",
+            "After login, the application automatically redirects each user to the space that matches their role."
+        ],
+        objectives: [
+            "Replace the paper logbook with an online solution",
+            "Give the administration a view of teachers and timetables",
+            "Give each teacher a simple space to record their classes",
+            "Protect access with role-based authentication"
+        ],
+        features: [
+            "Login with redirection by role (admin or teacher)",
+            "Registration of new teachers",
+            "Admin: add, edit and delete teachers",
+            "Admin: view and edit timetables",
+            "Teacher: timetable, classes and reports in tabs",
+            "Teacher: write and edit the class logbook"
+        ],
+        architecture: [
+            { label: "Back end", text: "Laravel 11: AuthController, AdminController and ProfController. Routes protected by the auth middleware." },
+            { label: "Database", text: "classes, schedules (day, time, session) and reports (report and logbook) tables, plus the prof_classe pivot table for the many-to-many relationship between teachers and classes." },
+            { label: "Security", text: "Laravel authentication (Auth::attempt), bcrypt password hashing, CSRF protection and server-side form validation." },
+            { label: "Interface", text: "Blade views with custom CSS. The teacher dashboard is organized in JavaScript-driven tabs." }
+        ],
+        sections: [
+            { title: "Login and registration", text: "Users log in with their email and password and land on the administrator dashboard or the teacher space, depending on their role. A new teacher can also create an account from the registration page.", images: ["01-connexion", "02-inscription"] },
+            { title: "Administrator space", text: "The administrator sees the list of teachers, adds new ones (name, unique email, password) and edits their details directly in the table. They can also view each teacher's timetable and change the day, time or subject of a session.", images: ["03-admin-professeurs", "04-admin-ajout-professeur", "05-admin-emplois-du-temps", "06-admin-emplois-du-temps-suite"] },
+            { title: "Teacher space", text: "Teachers have three tabs: their weekly timetable, their list of classes, and the reports with the logbook for each class. The edit button opens a form where they write the session content and the logbook entry.", images: ["07-prof-tableau-de-bord", "08-prof-classes", "09-prof-rapports-cahier", "10-prof-modifier-cahier"] }
+        ],
+        challenges: [
+            { title: "Teacher / class relationship", text: "A teacher teaches several classes and a class has several teachers, which required a pivot table and Eloquent belongsToMany relationships." },
+            { title: "Separate spaces by role", text: "Redirecting each user to the right dashboard after login and preventing teachers from reaching the administration pages." }
+        ],
+        learnings: [
+            "Modeling many-to-many relationships with Laravel",
+            "Setting up authentication with several roles",
+            "Building seeders for a ready-to-use demo (classes and timetables)"
+        ]
+    },
+
+    sportof: {
+        stats: [
+            { value: "20", label: "HTML pages" },
+            { value: "4", label: "Leagues" },
+            { value: "12", label: "Clubs" },
+            { value: "0", label: "Frameworks" }
+        ],
+        context: [
+            "Sportof is an online store selling jerseys from major European football clubs, with prices in dirhams. It is my first complete web project, built with HTML, CSS and JavaScript only, without any framework.",
+            "The aim was to design a modern, pleasant storefront: the visitor picks a league, then a club, then sees the jersey page with size selection and an order form.",
+            "The site has 20 pages: home, league menu, 4 league pages, 12 product pages, plus login and account creation pages."
+        ],
+        objectives: [
+            "Master HTML5 and CSS3 on a real multi-page project",
+            "Design clear navigation by category",
+            "Create a consistent visual identity",
+            "Add interactivity with JavaScript (sign-up and login)"
+        ],
+        features: [
+            "Home page with banner, introduction and contact",
+            "Browsing by league: LaLiga, Premier League, Bundesliga, Serie A",
+            "12 product pages (Real Madrid, Barça, Man City, Liverpool, Bayern, Inter…)",
+            "Size selection (S to XXL) and order form",
+            "Sign-up and login in JavaScript with localStorage",
+            "“Show password” option"
+        ],
+        architecture: [
+            { label: "Structure", text: "Semantic HTML5: one page per league and per club, with a fixed header shared across the site." },
+            { label: "Styling", text: "Custom CSS3 with Flexbox, the Google “Overpass” font, orange as the main color (#fb911f) and button hover effects." },
+            { label: "Interactivity", text: "Vanilla JavaScript: password check at sign-up, account saved in the browser's localStorage and verified at login." }
+        ],
+        sections: [
+            { title: "Home and navigation", text: "The home page introduces the store with a large banner, an “About” section and a contact form. The menu leads to the four major European leagues.", images: ["01-accueil", "02-menu-ligues"] },
+            { title: "Leagues and clubs", text: "Each league shows three clubs. Clicking a club opens the jersey page: photo, price in dirhams, size selection from S to XXL, and a form with phone number and delivery address.", images: ["03-laliga", "04-real-madrid", "05-premier-league", "06-manchester-city", "07-bundesliga", "08-serie-a"] },
+            { title: "Customer account", text: "Visitors can create an account (username, email, password, phone, date of birth). JavaScript checks that both passwords match, saves the account, then redirects to the login page.", images: ["09-connexion", "10-creer-compte"] }
+        ],
+        challenges: [
+            { title: "Consistency across 20 pages", text: "Keeping the same header, colors and layout on every page without a framework, thanks to a shared stylesheet." },
+            { title: "Logic without a server", text: "Simulating sign-up and login entirely in the browser with localStorage." }
+        ],
+        learnings: [
+            "Solid foundations in HTML, CSS and JavaScript",
+            "Organizing a multi-page website",
+            "The limits of a site without a back end, which led me to learn PHP and Laravel next"
+        ]
+    },
+
+    foot: {
+        stats: [
+            { value: "48", label: "Teams tracked" },
+            { value: "104", label: "Matches predicted" },
+            { value: "1,615", label: "Players analyzed" },
+            { value: "58%", label: "Accuracy (test)" }
+        ],
+        context: [
+            "Web Mining Foot (code name “ArenA Intelligence”) is a data science project about the 2026 World Cup. It automatically collects data on the 48 qualified national teams, builds form indicators and trains a model that predicts the outcome of each match: win, draw or loss.",
+            "The data comes from the SofaScore API (schedule, last 15 matches of each team, squads and player statistics) and the official FIFA ranking. SofaScore blocks simple requests (403 error), so I used Playwright to open a real browser, get the cookies and then call the API.",
+            "The whole pipeline runs with one command and can restart automatically every 3 hours. Results are shown in a Streamlit dashboard with 4 tabs."
+        ],
+        objectives: [
+            "Automatically collect up-to-date sports data (web mining)",
+            "Build relevant features without data leakage",
+            "Predict the win/draw/loss results of the 104 World Cup matches",
+            "Make the predictions understandable in an interactive dashboard"
+        ],
+        features: [
+            "SofaScore scraping with Playwright (working around the 403 block)",
+            "Live retrieval of the FIFA ranking",
+            "48 features per match: form, FIFA ranking, squad quality",
+            "Calibrated Random Forest with repeated cross-validation",
+            "“Upset” detection (model favorite ranked lower by FIFA)",
+            "Streamlit dashboard: predictions, teams, insights, comparison"
+        ],
+        architecture: [
+            { label: "Collection", text: "Python and Playwright (headless Chromium) for the SofaScore API, FIFA public API for the ranking. 580 historical matches, 1,615 players and 211 ranked teams." },
+            { label: "Preparation", text: "Pandas: for each match, only strictly earlier matches are used (no data leakage). Form over 15 matches, FIFA rank and points gaps, average age, market value and average squad rating." },
+            { label: "Model", text: "scikit-learn: RandomForestClassifier (200 trees, depth 12, balanced classes), chronological split, probability calibration and 5 × 5 cross-validation." },
+            { label: "Visualization", text: "Streamlit with a custom dark theme: match cards with flags, probability bars, filters, sorting by confidence and CSV export." },
+            { label: "Automation", text: "A script chaining collection, feature building, training, prediction and audit report, with an automatic update every 3 hours." }
+        ],
+        sections: [
+            { title: "Dashboard home", text: "A home page introduces the project before entering the main interface, organized in four tabs.", images: ["01-accueil"] },
+            { title: "World Cup predictions", text: "Each upcoming match is shown as a card: flags, date, stadium local time, host city and win, draw or loss probabilities. You can filter by team, sort by date, confidence or uncertainty, and export the predictions to CSV. A table flags the “upset” matches.", images: ["03-predictions-cdm-2026", "04-predictions-matchs", "05-predictions-matchs-suite"] },
+            { title: "National teams", text: "Each team page gathers its FIFA rank and points, its last 15 matches and squad indicators (average age, market value in millions of euros). A players tab filters by position and number of caps.", images: ["07-equipes-nationales", "08-equipes-15-derniers-matchs", "09-equipes-suite"] },
+            { title: "Insights and comparison", text: "The insights center shows the model's average confidence, the distribution of forecasts, and the safest and most uncertain matches. The comparison tool pits two teams against each other on all indicators and gives a verdict, with the model's prediction if they meet.", images: ["10-centre-insights", "11-centre-insights-suite", "12-comparateur-equipes", "13-comparateur-equipes-suite"] }
+        ],
+        challenges: [
+            { title: "Scraping block", text: "SofaScore returns a 403 error to ordinary requests. Solution: drive a real browser with Playwright to obtain the session cookies." },
+            { title: "Avoiding data leakage", text: "For each match, features are computed only from earlier matches, otherwise the model would “cheat” by seeing the future." },
+            { title: "Little labeled data", text: "Only 157 usable matches: I used repeated cross-validation (25 training runs) to get a reliable measure." }
+        ],
+        learnings: [
+            "58% accuracy on test matches and 54% in cross-validation, against 42% when always predicting the most frequent result",
+            "The model predicts wins well but draws very poorly, which remain the hardest result to anticipate",
+            "Designing an end-to-end data pipeline, from collection to dashboard"
+        ]
+    },
+
+    anp: {
+        stats: [
+            { value: "3", label: "Roles" },
+            { value: "~70", label: "Routes" },
+            { value: "40", label: "Views" },
+            { value: "AI", label: "Built-in XGBoost" }
+        ],
+        context: [
+            "I built this project during my internship at the National Ports Agency (ANP). Staff in the various divisions reported problems (equipment, safety, infrastructure, IT, operations) in scattered ways, which made follow-up and traceability difficult.",
+            "I developed an internal web platform that centralizes all complaints. Each employee files a complaint and follows its status in real time. The administrator processes it and, once it is completed, signs it electronically: an official PDF with the ANP logo is then generated and archived.",
+            "To help employees word their requests well, I added an AI assistant. From a few keywords, it drafts a complaint in four parts (context, problem, impact, request) and automatically predicts its category and priority with an XGBoost model."
+        ],
+        objectives: [
+            "Centralize complaints from all divisions",
+            "Provide transparent tracking with clear statuses",
+            "Keep a record of every action (audit) and archive cases as signed PDFs",
+            "Help employees write complete complaints with AI"
+        ],
+        features: [
+            "Three roles: Administrator, Director and Staff (5 grades)",
+            "Registration approved by the administrator, who assigns division and grade",
+            "Life cycle: Pending, In progress, Rejected, Completed",
+            "Mouse-drawn signature and automatically generated archive PDF",
+            "AI assistant: structured drafting and category / priority prediction",
+            "Internal notifications, full history and Excel / PDF exports",
+            "Real-time tracking (automatic refresh every 5 seconds)"
+        ],
+        architecture: [
+            { label: "Back end", text: "Laravel 12 and PHP 8.2: 20 controllers organized by space (Admin, Director, User, Auth, AI), 3 services and 3 custom middlewares (role, active account, mandatory password change)." },
+            { label: "Database", text: "MySQL: divisions, users, complaints, notifications and activity log. Complaints also store the AI data and archive details (PDF, signer, date, signature)." },
+            { label: "Artificial intelligence", text: "Python: scikit-learn TF-IDF + XGBoost pipelines for priority (4 classes) and category (5 classes), plus a multi-label model that checks whether the complaint states the place, date, impact and request. Laravel calls the Python script and exchanges data as JSON." },
+            { label: "PDF and signature", text: "Dompdf generates the A4 archive PDF with the ANP logo. The signature is drawn on an HTML5 canvas and embedded in the document." },
+            { label: "Interface", text: "Blade, Tailwind CSS 4 and Vite. Dashboards tailored to each role, notification bell and search filters." }
+        ],
+        sections: [
+            { title: "Platform access", text: "An employee creates an account, which stays pending until the administrator approves it. When the administrator creates an account, the user must change the password at first login.", images: ["01-connexion", "02-inscription"] },
+            { title: "Administrator space", text: "The administrator oversees all activity: approving or rejecting registrations, managing users, and viewing and filtering all complaints. On a complaint page they change the status with a note, and to close it they draw their signature: the signed PDF is generated and filed in the archives. Every action is recorded in the history, which can be exported to Excel or PDF.", images: ["03-admin-tableau-de-bord", "04-admin-utilisateurs", "05-admin-demandes-inscription", "06-admin-reclamations", "07-admin-detail-reclamation", "08-admin-detail-reclamation-suite", "09-admin-archives", "10-admin-historique"] },
+            { title: "Director space", text: "The director has an overview of activity, with read access to all complaints, report exports, and access to the archives and history.", images: ["11-directeur-tableau-de-bord", "12-directeur-reclamations"] },
+            { title: "Staff space", text: "Employees see their complaints and their status, updated automatically without reloading the page. They are notified of every change, download the PDF when a case is closed and manage their profile. A division head also sees all complaints from their division.", images: ["13-utilisateur-tableau-de-bord", "14-utilisateur-mes-reclamations", "17-utilisateur-suivi-reclamation", "18-profil"] },
+            { title: "AI writing assistant", text: "The employee types a few keywords, for example “water leak office 3 since Monday”. The assistant extracts the place, subject and date, drafts a structured complaint, predicts category and priority with XGBoost, then points out missing information. The employee reviews, adjusts and sends.", images: ["15-nouvelle-reclamation-assistant-ia", "19-assistant-ia-reclamation-generee", "20-assistant-ia-reclamation-generee-suite"] }
+        ],
+        challenges: [
+            { title: "Connecting Laravel and Python", text: "The model is in Python and the application in PHP. Laravel runs the Python script and exchanges JSON, with a fallback (FastAPI API, then a rules engine) if Python is unavailable." },
+            { title: "Full traceability", text: "Every creation, status change or deletion is logged, and a completed complaint is locked to guarantee the integrity of the archives." },
+            { title: "Access security", text: "Custom middlewares, account approval by the administrator, ownership checks on every complaint and mandatory password change." }
+        ],
+        learnings: [
+            "Building a complete application for a real client, inside a company",
+            "Integrating a machine learning model into a web application",
+            "Designing the project in UML (use case, class, state, sequence diagrams) before coding",
+            "Writing an internship report and presenting the project to my supervisor"
+        ]
+    },
+
+    sphp: {
+        stats: [
+            { value: "4", label: "User spaces" },
+            { value: "26", label: "Pages" },
+            { value: "10", label: "Tables" },
+            { value: "Auto", label: "Intervention scheduling" }
+        ],
+        context: [
+            "SPHP is a management platform for a hygiene company offering pest control, rodent control, disinfection, cleaning and food hygiene services. It manages clients that may have several sites, and contracts that set a number of interventions per month.",
+            "The core of the project is automation. When a contract is created, the platform computes the intervention schedule for its whole duration, spreading visits evenly within each month. It then assigns technicians automatically according to their availability and workload.",
+            "The project is written in plain PHP without a framework, so I had to build authentication, roles, security and code organization myself."
+        ],
+        objectives: [
+            "Centralize clients, sites, contracts and interventions",
+            "Generate the schedule from the contract's duration and frequency",
+            "Assign technicians without time conflicts",
+            "Give clients an online space (subscriptions, requests, contracts)"
+        ],
+        features: [
+            "Four spaces: Admin, Manager, Technician and Client",
+            "Automatically computed intervention schedule",
+            "Automatic technician assignment (8 am, 12 pm and 4 pm slots)",
+            "Online subscription with electronic signature by client and admin",
+            "Automatically generated PDF contract (Dompdf)",
+            "Intervention report with photos",
+            "Automatic alerts: expiring contracts, next-day interventions, delays",
+            "Statistics with Chart.js"
+        ],
+        architecture: [
+            { label: "Back end", text: "Plain PHP 8 organized by role (one folder of pages per space), centralized business functions and access control on every page." },
+            { label: "Database", text: "MySQL: users, clients, sites, services, contracts, requests, interventions, photos, alerts and subscription requests. Access through PDO with prepared statements." },
+            { label: "Scheduling algorithm", text: "For each contract month and a frequency N, interventions are placed on days “number of days in the month / (N + 1) × i”. Example: 2 interventions a month fall around the 10th and the 20th." },
+            { label: "Automatic assignment", text: "For each intervention, the algorithm tests every technician on every free slot (no other intervention within 4 hours) and picks the one with the lowest workload. The manager then confirms to lock it." },
+            { label: "Tools", text: "Dompdf for PDF contracts, Chart.js for charts, signatures drawn on an HTML5 canvas." }
+        ],
+        sections: [
+            { title: "Public site and access", text: "A home page presents the company and its services. A client can sign up: the platform creates both the account and the client record, then gives access to the client space.", images: ["01-accueil", "02-accueil-suite", "03-connexion", "04-inscription-client"] },
+            { title: "Administration", text: "The administrator runs the business from a dashboard with charts (planned and completed interventions over 12 months, most requested services, technician performance). They confirm subscriptions by checking payment and signing: the contract, its schedule and the assignments are then created automatically. They also follow interventions, alerts and staff.", images: ["05-admin-dashboard", "07-admin-abonnements", "08-admin-contrats", "09-admin-detail-contrat", "10-admin-suivi-interventions", "12-admin-alertes", "13-admin-personnel"] },
+            { title: "Manager space", text: "The manager organizes the work: viewing the schedule in a monthly calendar, checking and confirming the suggested assignments, scheduling one-off requests and managing clients.", images: ["14-manager-dashboard", "15-manager-calendrier", "16-manager-interventions", "17-manager-clients"] },
+            { title: "Technician space", text: "Technicians view their interventions and calendar. After each visit they fill in the report: arrival and departure times, products used, work done, observations and photos. The intervention is then marked as completed.", images: ["18-technicien-dashboard", "19-technicien-interventions", "20-technicien-calendrier"] },
+            { title: "Client space", text: "Clients view their contracts and download the PDF. They can request a new subscription by choosing the service, duration and frequency, then signing with the mouse. They can also request a one-off intervention, accept or decline the proposed date, and rate completed interventions.", images: ["21-client-espace", "22-client-contrats", "23-client-demande-abonnement", "24-client-demande-intervention"] }
+        ],
+        challenges: [
+            { title: "Automatic scheduling", text: "Spreading interventions evenly over months of 28 to 31 days, respecting the contract's start and end dates, and allowing the schedule to be regenerated." },
+            { title: "Avoiding time conflicts", text: "A technician cannot have two interventions too close together: the algorithm checks availability, balances the workload and fixes conflicts." },
+            { title: "Security without a framework", text: "PDO prepared statements against SQL injection, hashed passwords, escaping against XSS and a role check on every page." }
+        ],
+        learnings: [
+            "Designing business algorithms (scheduling and assignment)",
+            "Structuring a large PHP application without a framework",
+            "Using SQL transactions to guarantee consistency (contract, schedule and assignments created together)"
+        ]
+    },
+
+    location: {
+        stats: [
+            { value: "3", label: "Roles" },
+            { value: "10", label: "Controllers" },
+            { value: "26", label: "Razor views" },
+            { value: ".NET 9", label: "Framework" }
+        ],
+        context: [
+            "Car rental is a platform connecting customers who want to rent a car with owners who offer their vehicles, under the supervision of an administrator.",
+            "The whole process is automated: the customer books online with their ID and a photo of their driving licence, the owner accepts or declines, then an official rental contract is generated as a PDF. Rental statuses change automatically according to the dates.",
+            "The project is built with ASP.NET Core MVC, Entity Framework Core and MySQL. It is my most complete project in the Microsoft .NET ecosystem."
+        ],
+        objectives: [
+            "Digitize the whole rental journey, from booking to contract",
+            "Manage three types of users with different permissions",
+            "Automatically generate professional PDF contracts",
+            "Allow incidents to be reported and handled"
+        ],
+        features: [
+            "Car catalog with filters (brand, price, year)",
+            "Booking with dates, ID and driving licence photo",
+            "Price computed server side (daily rate × number of days)",
+            "Acceptance or refusal by the owner",
+            "10-clause PDF contract generated with QuestPDF",
+            "Automatic statuses: Pending, Accepted, Ongoing, Completed, Cancelled",
+            "Incident reports and notifications to the administrator"
+        ],
+        architecture: [
+            { label: "Back end", text: "ASP.NET Core MVC (.NET 9): 10 controllers, a status update service and a contract generation service." },
+            { label: "Database", text: "Entity Framework Core with MySQL (Pomelo), 7 migrations. Tables: users, cars, rentals, contracts, reports, notifications and payments." },
+            { label: "PDF contracts", text: "QuestPDF generates a complete A4 contract: parties, identity check, vehicle, period, total price and terms. Each contract has a unique number." },
+            { label: "Security", text: "BCrypt password hashing, 30-minute secure session, anti-forgery (CSRF) protection on all forms and ownership checks on every car, rental and contract." },
+            { label: "Interface", text: "Razor views, Bootstrap 5 and jQuery Validation for client-side checks." }
+        ],
+        sections: [
+            { title: "Login and registration", text: "Users sign up as a customer or an owner, then land in the space that matches their role.", images: ["01-connexion", "02-inscription"] },
+            { title: "Customer journey", text: "The customer browses the catalog and filters by brand, price or year, with available cars first. To book, they choose the dates, enter their ID number and upload a photo of their driving licence. They then follow their rentals, download their contracts and can report a problem with a vehicle.", images: ["03-client-voitures-disponibles", "04-client-catalogue-voitures", "05-client-reservation", "06-client-historique", "07-client-mes-contrats", "08-client-signalement"] },
+            { title: "Owner space", text: "Owners add and manage their cars (brand, model, year, daily rate, photo). They receive booking requests and accept or decline them. Once a rental is accepted, the PDF contract is generated automatically with the details of both parties.", images: ["09-locataire-tableau-de-bord", "10-locataire-tableau-de-bord-suite", "11-locataire-detail-location", "12-contrat-de-location", "13-locataire-ajouter-voiture"] },
+            { title: "Administration", text: "The administrator oversees the whole platform: rentals, customers, owners, car availability and contracts. They are notified of each incident report, handle it and can create other administrator accounts.", images: ["14-admin-tableau-de-bord", "15-admin-tableau-de-bord-suite", "17-admin-notifications", "18-profil"] }
+        ],
+        challenges: [
+            { title: "Automatic statuses", text: "A request left unanswered for 3 days is cancelled, a rental starts on the planned date, and on the return date it ends and the car becomes available again." },
+            { title: "Reliable pricing", text: "The price shown in JavaScript is only an estimate: the final amount is always recomputed server side to prevent tampering." },
+            { title: "Secure upload", text: "The licence photo is checked (jpg, png or pdf, 5 MB maximum) and renamed with a unique identifier." }
+        ],
+        learnings: [
+            "Mastering ASP.NET Core MVC and Entity Framework Core",
+            "Generating professional PDF documents",
+            "Modeling a complete business process with its statuses"
+        ]
+    },
+
+    srm: {
+        stats: [
+            { value: "4", label: "Roles" },
+            { value: "20", label: "Request types" },
+            { value: "48", label: "Views" },
+            { value: "48 h", label: "Processing target" }
+        ],
+        context: [
+            "I built this project during my internship at SRM-MS (Société Régionale Multiservices), which distributes water and electricity in the Safi region. Customers file many technical requests: subscription, meter change, leak, outage, inspection… Following them up was difficult and not very transparent.",
+            "I developed a platform that tracks each request from the moment the customer files it until a technician completes it. It covers 20 request types and measures processing time, with a 48-hour target.",
+            "Once a request is completed, the customer rates the technician. These ratings feed a ranking and statistics that help management steer the service."
+        ],
+        objectives: [
+            "Centralize all customer technical requests",
+            "Track each request with precise statuses and dates",
+            "Measure performance (turnaround times, technician ratings)",
+            "Ease communication between customers, agents and technicians"
+        ],
+        features: [
+            "Four roles: Administrator, Agent, Technician and Customer",
+            "Life cycle: Pending, In progress, Completed, Cancelled",
+            "Technician assignment and intervention calendar",
+            "Customer rating of the technician (score, quality, punctuality, courtesy)",
+            "Internal messaging with role-based rules",
+            "Statistics, charts and archived PDF / CSV reports",
+            "News bulletins and notifications"
+        ],
+        architecture: [
+            { label: "Back end", text: "Laravel 10: 21 controllers, 10 models, 4 policies and about thirty authorization rules (Gates) controlling exactly who can do what." },
+            { label: "Database", text: "MySQL, 10 business tables: users, request types, requests, comments, ratings, notifications, conversations, messages, bulletins and archives." },
+            { label: "Reports", text: "Dompdf for 4 PDF report templates (requests, ratings, technicians, statistics) and CSV exports, all archived." },
+            { label: "Interface", text: "Tailwind CSS, Alpine.js, Chart.js for charts and FullCalendar for the intervention calendar." },
+            { label: "Security", text: "Session authentication, hashed passwords, CSRF protection, Laravel policies, SQL transactions and API rate limiting." }
+        ],
+        sections: [
+            { title: "Home and login", text: "A home page presents the service. Each user logs in and lands on a dashboard tailored to their role.", images: ["01-accueil", "02-connexion"] },
+            { title: "Managing requests", text: "The administrator and agents see all requests with their status. When a technician is assigned, the request moves to in progress and the technician is notified. Statistics show average turnaround, the share handled within 48 hours and the breakdown by request type.", images: ["03-admin-dashboard", "04-admin-dashboard-suite", "05-admin-demandes", "06-admin-detail-demande", "07-admin-statistiques", "08-admin-statistiques-graphiques"] },
+            { title: "Administration and follow-up", text: "The administrator manages users, views the technician ranking based on customer ratings, generates PDF reports, plans interventions in a calendar, browses the archives and publishes news bulletins.", images: ["09-admin-utilisateurs", "10-admin-evaluations-techniciens", "11-admin-rapports", "12-admin-calendrier-interventions", "13-admin-archives", "14-bulletins-information"] },
+            { title: "Technicians and customers", text: "Technicians only see the requests assigned to them. They mark them as completed with an intervention report and can ask a colleague for help. Customers file requests (type, address, urgency, description), follow their progress, exchange messages and rate the technician.", images: ["15-technicien-dashboard", "16-technicien-interventions", "17-client-dashboard", "18-client-mes-demandes", "19-client-nouvelle-demande", "20-messagerie"] }
+        ],
+        challenges: [
+            { title: "Fine-grained permissions", text: "Four roles with very different rights: I used Laravel policies and Gates to centralize the access rules." },
+            { title: "Measuring performance", text: "Automatically computing processing and completion times, and each technician's average rating." },
+            { title: "Controlled messaging", text: "A customer can only write to administrators and to the technicians on their requests; a technician only to their customers and administrators." }
+        ],
+        learnings: [
+            "My first experience in a company on a real project",
+            "Gathering user needs and turning them into features",
+            "Mastering advanced authorization in Laravel (policies and Gates)"
+        ]
+    },
+
+    ia: {
+        stats: [
+            { value: "1,500", label: "Training episodes" },
+            { value: "1,835", label: "States learned" },
+            { value: "−25%", label: "Queue length during training" },
+            { value: "3", label: "Team members" }
+        ],
+        context: [
+            "This distributed artificial intelligence project, built by a team of three, tackles a concrete urban problem: congestion at intersections. Conventional traffic lights switch at fixed intervals, even when one road is empty and the other is jammed.",
+            "We modeled a four-way intersection as a Markov decision process (MDP), then coded from scratch a Q-learning agent that learns to control the lights. At each step, the agent observes the queues and decides to keep or change the light phase, aiming to reduce the total waiting.",
+            "The agent is compared with a conventional fixed-cycle light on two traffic scenarios. A Tkinter graphical interface shows the simulation in real time."
+        ],
+        objectives: [
+            "Formalize a real problem as an MDP (states, actions, rewards)",
+            "Implement Q-learning without a reinforcement learning library",
+            "Compare the agent with a conventional solution on several scenarios",
+            "Visualize the agent's behavior in real time"
+        ],
+        features: [
+            "North / South / East / West intersection simulation",
+            "Random vehicle arrivals (Poisson distribution)",
+            "Q-learning agent with ε-greedy exploration",
+            "Balanced and asymmetric traffic scenarios",
+            "Comparison with a fixed-cycle light",
+            "Animated graphical interface with speed control"
+        ],
+        architecture: [
+            { label: "State", text: "Length of the four queues (0 to 4 and more) and light phase (North-South green, East-West green or amber): 1,875 possible states." },
+            { label: "Actions and reward", text: "Two actions: keep the phase or change it (going through amber). The reward is minus the total number of waiting vehicles, with a small penalty for each change." },
+            { label: "Agent", text: "Tabular Q-learning: learning rate α = 0.1, discount factor γ = 0.95, exploration ε decaying from 1 to 0.05." },
+            { label: "Tools", text: "Python, NumPy, Pandas, Matplotlib and Seaborn for the curves, Tkinter for the graphical demo, LaTeX for the report." }
+        ],
+        sections: [
+            { title: "Intersection simulation", text: "The interface shows the intersection, lights and animated cars. You choose the policy (Q-learning or fixed cycle) and the scenario, then start, pause or step through. Live metrics show the phase, chosen action, reward and total waiting.", images: ["01-interface-initiale", "02-simulation-qlearning", "03-simulation-qlearning-trafic"] },
+            { title: "Test scenarios", text: "Two scenarios are tested: balanced traffic, where all four directions receive as many cars, and asymmetric traffic, where the North-South axis is much busier. The fixed-cycle light changes phase every 10 steps.", images: ["04-scenario-asymetrique", "05-baseline-cycle-fixe"] },
+            { title: "Agent training", text: "Over 1,500 episodes, the reward rises and the average queue falls by about 25% between the start and end of training: the agent does learn a strategy.", images: ["06-courbe-recompense-entrainement", "07-courbe-attente-entrainement"] },
+            { title: "Comparison with the fixed light", text: "Over 100 evaluation episodes, the fixed-cycle light remains slightly better in both scenarios (about 70 waiting vehicles against 76). We analyzed this result: the simplified state (queues capped at 4) prevents the agent from telling a medium queue from a very long one.", images: ["08-comparaison-qlearning-vs-baseline-equilibre", "09-comparaison-qlearning-vs-baseline-asymetrique"] }
+        ],
+        challenges: [
+            { title: "State space size", text: "A queue can hold up to 50 vehicles: values had to be grouped to keep the Q-table at a reasonable size." },
+            { title: "Balancing exploration and exploitation", text: "Tuning the decay of ε so that the agent explores enough at first, then exploits what it has learned." }
+        ],
+        learnings: [
+            "A learning agent is not necessarily better than a well-chosen simple rule: always compare against a baseline",
+            "Identified improvements: a richer state, more episodes, or a Deep Q-Network",
+            "This work prepares part 2 of the project: several coordinated intersections as a multi-agent system"
+        ]
+    },
+
+    strategies: {
+        stats: [
+            { value: "1.2 M", label: "Reviews in the corpus" },
+            { value: "20,000", label: "Reviews analyzed" },
+            { value: "12", label: "Themes detected" },
+            { value: "3", label: "Team members" }
+        ],
+        context: [
+            "This web mining project, built by a team of three, answers a marketing question: what makes customers of an e-commerce site unhappy, and which actions should come first?",
+            "We started from the multilingual Amazon Reviews corpus (1.2 million reviews) and kept a balanced sample of 20,000 reviews in French. Each review is cleaned, then labeled negative, neutral or positive according to its rating.",
+            "We then grouped the reviews by theme with clustering, measured the link between themes and satisfaction, and built a Streamlit dashboard. A SHAP explainability module shows which words make a review negative."
+        ],
+        objectives: [
+            "Identify customers' main pain points",
+            "Link each theme to satisfaction (average rating, share of negative reviews)",
+            "Prioritize concrete marketing actions",
+            "Make the model's predictions explainable"
+        ],
+        features: [
+            "Text cleaning: HTML, URLs, emojis, duplicates",
+            "Detection of 12 themes with TF-IDF and K-Means clustering",
+            "χ² statistical test between themes and ratings",
+            "Theme × rating heat maps",
+            "Top problems with urgency level and recommended action",
+            "Word-by-word explanation of predictions with SHAP",
+            "Fine-tuning trial of multilingual DistilBERT"
+        ],
+        architecture: [
+            { label: "Data", text: "Multilingual Amazon Reviews (Kaggle): 1.2 million reviews. French filtering and balanced sampling by rating, giving about 20,000 training and 5,000 test reviews." },
+            { label: "Themes", text: "TF-IDF (5,000 terms, single words and word pairs), then MiniBatchKMeans with 12 groups. The χ² test confirms a very strong link between theme and rating (χ² = 966.85)." },
+            { label: "Explainability", text: "Logistic regression on TF-IDF to detect negative reviews, explained with SHAP (LinearExplainer): risk words and reassuring words for each review." },
+            { label: "Deep learning", text: "Fine-tuning of distilbert-base-multilingual-cased with Hugging Face Transformers on 3 classes." },
+            { label: "Dashboard", text: "Streamlit and Plotly: filters by category and product, key indicators, interactive charts." }
+        ],
+        sections: [
+            { title: "Key indicators", text: "The dashboard sums up the analysis: number of reviews, average rating (2.99 out of 5), share of negative reviews (40%) and number of critical problems, with a color alert by severity. Filters target a category or a product.", images: ["01-dashboard-kpis"] },
+            { title: "Analysis by theme", text: "The heat maps cross the 12 themes with the ratings, by volume or percentage. The most problematic themes stand out at once: 6 of the 12 have an average rating below 3. Real review examples illustrate each theme.", images: ["02-heatmap-theme-note", "03-heatmap-pourcentage", "04-exemples-avis-clients"] },
+            { title: "Explainability with SHAP", text: "For a given review, SHAP gives the risk that it is negative and shows the words that weighed in the decision: in red those pushing towards negative, in green the reassuring ones. The model is no longer a black box.", images: ["05-explications-shap", "07-lecture-rapide-shap"] }
+        ],
+        challenges: [
+            { title: "Training a Transformer without a GPU", text: "Fine-tuning DistilBERT on a laptop gave weak results (F1 of 0.19) for lack of computing power. We documented it as a lead to pursue on a GPU (Google Colab)." },
+            { title: "Noisy text", text: "Reviews with HTML, emojis, typos and duplicates: thorough cleaning was essential before any analysis." }
+        ],
+        learnings: [
+            "A simple but explainable model (TF-IDF + SHAP) is often more useful for decisions than a complex one",
+            "The worst theme (products that do not work) has an average rating of 2.55 and 54% negative reviews",
+            "Writing a scientific report and presenting the results on video"
+        ]
+    },
+
+    prison: {
+        stats: [
+            { value: "~7,500", label: "Lines of TypeScript" },
+            { value: "3", label: "Playable levels" },
+            { value: "4", label: "Guard AI states" },
+            { value: "3D", label: "Three.js" }
+        ],
+        context: [
+            "Prison Escape is a third-person 3D stealth game. The player is inmate no. 456: they must collect three keys, open the doors and the exit gate, then reach the EXIT zone without being caught by the guards.",
+            "I developed the whole game in TypeScript, with Three.js for 3D rendering and React for the menus and interface. It runs in the browser or as a desktop application thanks to Electron.",
+            "The highlight of the project is the guards' artificial intelligence: they patrol, become suspicious, chase the player by coordinating their roles and search when they lose sight."
+        ],
+        objectives: [
+            "Create a complete 3D game in the browser",
+            "Program a believable, coordinated guard AI",
+            "Cleanly separate game logic from 3D rendering",
+            "Polish the atmosphere: menus, sounds, music and interface"
+        ],
+        features: [
+            "Third-person movement with a follow camera",
+            "AI guards: patrol, suspicion, chase and search",
+            "Other inmates with their own behavior (wander, flee, hide)",
+            "Alert gauge that makes guards more vigilant",
+            "Story mode: 3 playable levels with saved progress",
+            "Radar minimap, music, sound effects and options menu"
+        ],
+        architecture: [
+            { label: "Game logic", text: "2D engine independent of rendering (1,178 lines): map grid, movement, collisions, AI, keys, doors, win and lose conditions." },
+            { label: "3D rendering", text: "Three.js: scene, lights, shadows, spring-arm camera, procedurally animated FBX models (leg and arm bones) and scenery generated in code." },
+            { label: "Interface", text: "React 19: game state machine (menu, loading, playing, caught, escaped), HUD with keys and alert gauge, minimap and options." },
+            { label: "Audio", text: "Ambient music and sound effects (footsteps, jumps, doors) with WebAudio for minimal latency." },
+            { label: "Tools", text: "TypeScript in strict mode, Vite for development and Electron for the desktop application." }
+        ],
+        sections: [
+            { title: "Menus", text: "The main menu sets the mood with searchlights, a watchtower, a surveillance camera effect and dedicated music. Options control camera sensitivity and music and effects volume, saved in the browser.", images: ["01-menu-principal", "02-credits", "03-options"] },
+            { title: "Choosing a game", text: "Story mode progresses level by level: the Yard (outdoors, 6 guards), Block A and the Showers (indoors). Each win unlocks the next level. A loading screen shows progress while the 3D models are prepared.", images: ["04-modes-de-jeu", "05-selection-stages", "06-chargement"] },
+            { title: "Gameplay", text: "The player starts in their cell and moves with ZQSD or the arrow keys, jumps with Space and opens doors with E. Guards spot the player in their field of view or hear them when running too close. They share roles during a chase: one follows, another cuts off the route, a third flanks. Hiding in a cell makes them lose the trail.", images: ["07-stage-1-cellule", "08-deplacement-joueur", "09-exploration-prison", "11-exploration-suite"] }
+        ],
+        challenges: [
+            { title: "Coordinated AI", text: "Four states (patrol, suspicion, chase, search) and three chase roles. Nearby guards are alerted by “radio” when one of them spots the player." },
+            { title: "Performance", text: "Grid-based collisions instead of a physics engine, capped resolution, simplified shadows and scenery animated every other frame to stay smooth." },
+            { title: "3D models", text: "The FBX models were exported lying down and without usable animation: I stood them up and animated them in code." }
+        ],
+        learnings: [
+            "Programming a game loop and behavioral AI",
+            "Mastering Three.js and real-time 3D rendering",
+            "Architecting a large TypeScript project"
+        ]
+    },
+
+    devmobile: {
+        stats: [
+            { value: "15", label: "Mobile screens" },
+            { value: "28", label: "API endpoints" },
+            { value: "2", label: "Profiles" },
+            { value: "JWT", label: "Authentication" }
+        ],
+        context: [
+            "Emploi Public is a mobile recruitment app connecting candidates and employers. Employers publish job offers; candidates search them, apply with a cover letter and follow their applications.",
+            "When an employer accepts an application, a contract is created automatically and both parties are notified. A rejection must be justified, so the candidate knows why.",
+            "The mobile app is built with React Native, Expo and TypeScript. It talks to a Laravel REST API secured with JWT tokens."
+        ],
+        objectives: [
+            "Simplify job search and recruitment on mobile",
+            "Automate the step from application to contract",
+            "Secure the exchanges between the app and the server",
+            "Offer a smooth experience (instant search, refresh, notifications)"
+        ],
+        features: [
+            "Sign-up as a candidate or an employer",
+            "Job search with filters (category, location, type, remote work, salary)",
+            "Application with cover letter",
+            "Favorites and application tracking",
+            "Employer: publish, edit and close offers",
+            "Accept (contract generated) or reject an application with a reason",
+            "Notifications with unread badge"
+        ],
+        architecture: [
+            { label: "Mobile app", text: "React Native 0.81, Expo 54, React 19 and TypeScript. Tab navigation (Home, Notifications, Contracts, Employer, Profile), 15 screens and 9 API services." },
+            { label: "API", text: "Laravel 10: 7 controllers, 28 REST endpoints with a uniform response format and messages in French." },
+            { label: "Database", text: "MySQL: users, categories, offers, applications, favorites, notifications and contracts." },
+            { label: "Security", text: "JWT authentication: the token is stored on the phone and added to every request by an Axios interceptor. Ownership checks on offers, applications and contracts." }
+        ],
+        sections: [
+            { title: "Authentication", text: "Users log in or create an account by choosing their profile. An employer must give their company name. After login, the app shows the tabs that match the profile.", images: ["01-authentification"] },
+            { title: "Candidate space", text: "The candidate browses and filters offers; the search updates as they type. On an offer, they apply with a cover letter. The app checks that they have not already applied and that the offer is still open. They then follow their applications and manage their profile.", images: ["02-candidat-offres", "03-candidat-candidature", "04-candidat-profil"] },
+            { title: "Employer space", text: "The employer publishes offers (salary, contract type, level, location, remote work, deadline) and reviews the applications received. On acceptance, a contract is created automatically with a unique number and a start date. On rejection, they must write a justification that is sent to the candidate.", images: ["05-employeur-offres", "06-employeur-candidatures-contrats", "07-employeur-profil"] }
+        ],
+        challenges: [
+            { title: "Securing a mobile API", text: "Setting up JWT, storing the token on the phone and logging out automatically when it expires." },
+            { title: "Data consistency", text: "Acceptance, notification and contract creation happen in one transaction: either everything succeeds or nothing is saved." }
+        ],
+        learnings: [
+            "Developing a cross-platform mobile app with React Native",
+            "Designing and securing a REST API",
+            "Writing complete technical documentation in LaTeX"
+        ]
+    },
+
+    java: {
+        stats: [
+            { value: "24", label: "Java classes" },
+            { value: "5", label: "Entities" },
+            { value: "3", label: "Roles" },
+            { value: "PDF", label: "Report card" }
+        ],
+        context: [
+            "School management is a desktop application handling a school's academic life: students, teachers, modules with their coefficients, and grades.",
+            "It automatically computes each student's weighted average, assigns a status (passed, resit or repeat year) and generates a PDF report card.",
+            "The application is built with Java 21, JavaFX for the interface and Hibernate for MySQL access. It follows a layered architecture: model, data access (DAO), services and controllers."
+        ],
+        objectives: [
+            "Apply object-oriented programming to a real project",
+            "Use an ORM (Hibernate) for data persistence",
+            "Build a desktop interface with JavaFX",
+            "Automate average calculation and report cards"
+        ],
+        features: [
+            "Login with three roles: administrator, teacher and student",
+            "Management of students, teachers and modules with search",
+            "Grade entry by teachers on their own modules",
+            "Overall average weighted by coefficients",
+            "Status: Passed (≥ 10), Resit, Repeat year",
+            "PDF report card generated with iText"
+        ],
+        architecture: [
+            { label: "Model", text: "5 JPA entities: Etudiant (student), Enseignant (teacher), Module, Inscription (enrollment) and Note (grade). An enrollment links a student to a module and holds their grades." },
+            { label: "Data access", text: "Hibernate 5.6 with a generic DAO (save, delete, find) and 5 specialized DAOs, with transaction management." },
+            { label: "Services", text: "AuthService for login and SchoolService for business logic: enrollments, grades, averages and checking that all grades are entered." },
+            { label: "Interface", text: "JavaFX 21: 8 FXML views with their controllers and a CSS stylesheet. Tabs are enabled according to the user's role." },
+            { label: "Tools", text: "Maven for dependencies and builds, MySQL for the database and iText 7 for PDFs." }
+        ],
+        sections: [
+            { title: "Login", text: "Users log in and the application adapts the tabs to their role. The administrator manages everything, the teacher goes straight to grade entry, and the student only sees their averages and dashboard.", images: ["01-connexion"] },
+            { title: "Academic management", text: "Each tab shows a table with a detail form: select a row, edit, save. A search box filters quickly. A module that already has grades cannot be deleted, to protect the data.", images: ["02-etudiants", "03-enseignants", "04-modules"] },
+            { title: "Averages and dashboard", text: "The overall average weights each module average by its coefficient. The dashboard shows each student's status in color: green for passed, yellow for resit, red for repeat year. The administrator generates the PDF report card only once all grades have been entered.", images: ["06-moyennes", "07-tableau-de-bord"] }
+        ],
+        challenges: [
+            { title: "Data loading with Hibernate", text: "Relationships between entities caused lazy loading errors. I adjusted the loading strategies for grades." },
+            { title: "Reliable report card", text: "Before generating a report card, the application checks that no grade is missing and lists the pending modules with their teacher." }
+        ],
+        learnings: [
+            "Structuring a layered Java application (MVC and DAO)",
+            "Mastering Hibernate and object-relational mapping",
+            "Generating PDF documents with iText"
+        ]
+    },
+
+    "systeme-distribue": {
+        stats: [
+            { value: "2", label: "API instances" },
+            { value: "3", label: "Docker containers" },
+            { value: "7", label: "Endpoints" },
+            { value: "Group 7", label: "Team project" }
+        ],
+        context: [
+            "This distributed systems project answers a question every company doing AI faces: how do you put a machine learning model into production reliably, and able to handle many requests?",
+            "We trained a Random Forest model and exposed it through a FastAPI API. The API runs as two identical instances behind an Nginx gateway that spreads the requests. If one instance is overloaded, the other takes over.",
+            "A web console lets you send data to score and displays the results, along with the name of the server that answered. The whole infrastructure starts with a single Docker Compose command."
+        ],
+        objectives: [
+            "Serve a machine learning model through a REST API",
+            "Balance the load across several instances",
+            "Containerize the whole infrastructure",
+            "Monitor the service (health, metrics, latency)"
+        ],
+        features: [
+            "Random Forest model trained with scikit-learn",
+            "FastAPI API with automatic Swagger documentation",
+            "Two instances behind an Nginx load balancer",
+            "Batch scoring from CSV or JSON",
+            "Health endpoints and Prometheus metrics",
+            "Rate limiting and optional API key",
+            "Web scoring console"
+        ],
+        architecture: [
+            { label: "Model", text: "RandomForestClassifier (50 trees, depth 8) trained on 12 features. Saved with its metadata (version, number of features, SHA-256 fingerprint)." },
+            { label: "API", text: "FastAPI: /predict, /predict/from-text (CSV, JSON or business format), /health, /ready and /metrics. Each response states which server handled it and a request ID." },
+            { label: "Load balancing", text: "Nginx 1.27 with the “least_conn” strategy: each request goes to the instance with the fewest active connections." },
+            { label: "Containers", text: "Docker Compose with 3 services: the Nginx gateway and two API instances built from the same image. The model is trained during the image build." },
+            { label: "Observability", text: "Prometheus metrics (request count, latency histogram) and logging of each request's response time." }
+        ],
+        sections: [
+            { title: "Scoring console", text: "The web console presents the architecture and accepts data as CSV or JSON. Ready-made examples make demos easy: short batch, business batch (age, salary, experience) and mixed classes.", images: ["01-console-scoring", "02-donnees-exemple-court"] },
+            { title: "Prediction results", text: "Each row gets a probability score shown with a gauge. A badge shows which server answered (serving-1 or serving-2), which shows load balancing in action.", images: ["03-resultats-exemple-court", "05-resultats-lot-metier", "07-resultats-classes-variees"] },
+            { title: "API documentation", text: "FastAPI automatically generates interactive Swagger documentation: every endpoint can be tested from the browser.", images: ["08-api-swagger", "09-api-endpoint-predict"] }
+        ],
+        challenges: [
+            { title: "Load balancing", text: "Choosing the right Nginx strategy and forwarding the right headers to know which server handled each request." },
+            { title: "Varied input formats", text: "Accepting CSV with different separators, JSON or a business format, and adapting the number of features automatically." },
+            { title: "Load testing", text: "An asynchronous benchmark script sends hundreds of requests in parallel and measures throughput and latencies (median, p95)." }
+        ],
+        learnings: [
+            "MLOps basics: going from a model in a notebook to a production service",
+            "Containerizing an architecture with Docker Compose",
+            "Understanding load balancing and observability"
+        ]
+    },
+
+    bi: {
+        stats: [
+            { value: "112,650", label: "Fact rows" },
+            { value: "6", label: "Dimensions" },
+            { value: "8", label: "Talend jobs" },
+            { value: "3", label: "Currencies" }
+        ],
+        context: [
+            "This Business Intelligence project, built by a team of three, creates a complete data warehouse for Olist, a Brazilian e-commerce platform. The raw data (orders, products, customers, reviews, geolocation) is spread across several CSV files, some with more than a million rows.",
+            "We designed a star schema fed by Talend ETL jobs and loaded everything into PostgreSQL. The warehouse analyzes sales by product, category, period and region, tracks delivery times and converts amounts into several currencies.",
+            "The OLAP analyses are written in SQL (ROLLUP and CUBE) and the results are presented in a Power BI dashboard connected directly to the warehouse."
+        ],
+        objectives: [
+            "Design a star schema data warehouse",
+            "Automate extraction, transformation and loading (ETL)",
+            "Keep the history of product category changes",
+            "Provide key indicators for decision making"
+        ],
+        features: [
+            "7 Talend jobs for the dimensions and the fact table",
+            "Product history tracking (SCD type 2)",
+            "Amount conversion into reais, dollars and euros",
+            "Sales, customer, delivery and satisfaction KPIs",
+            "OLAP analyses: ROLLUP year / quarter / month, CUBE category / state",
+            "Power BI dashboard"
+        ],
+        architecture: [
+            { label: "Sources", text: "Olist dataset: about 99,000 orders, 112,650 order lines, 32,951 products, 1 million geolocation points, plus exchange rates in JSON." },
+            { label: "Star schema", text: "Sales fact table (one row per ordered item) with quantity, price, shipping cost and amounts in 3 currencies. 6 dimensions: time, product, category, customer, location and currency." },
+            { label: "ETL", text: "Talend Open Studio 7.3: reading CSV and JSON, tMap transformations, deduplication, key lookups in the dimensions and loading into PostgreSQL." },
+            { label: "Warehouse", text: "PostgreSQL (olist_dw database), managed with pgAdmin. The product dimension keeps history with start and end dates and a current-version flag." },
+            { label: "Reporting", text: "OLAP queries in SQL and a Power BI dashboard connected directly to PostgreSQL." }
+        ],
+        sections: [
+            { title: "Dashboard", text: "The Power BI dashboard shows the key indicators: total revenue, number of sales, average basket and number of customers. It also tracks monthly revenue and its breakdown by Brazilian state.", images: ["01-indicateurs-cles", "02-ca-par-mois-et-etat"] },
+            { title: "OLAP analysis", text: "ROLLUP computes revenue at every level of the time hierarchy (year, quarter, month) in a single query: you can drill down from the yearly total to the monthly detail.", images: ["03-cube-olap-annee-trimestre-mois"] },
+            { title: "Modeling and ETL", text: "The star schema puts the fact table at the center, linked to the 6 dimensions. The Talend jobs load the dimensions first, then the fact table by looking up the right keys. The final result is checked in PostgreSQL.", images: ["04-modele-en-etoile", "05-etl-talend-chargement-faits", "06-etl-talend-dimensions", "07-entrepot-postgresql"] }
+        ],
+        challenges: [
+            { title: "Row explosion", text: "A badly configured join produced 2.3 million rows instead of 112,650. We fixed it with Talend's “Unique Match” option." },
+            { title: "Dirty data", text: "Quotes in identifiers, invalid number formats in reviews, duplicates: each problem needed its own cleaning rule." },
+            { title: "History tracking", text: "Implementing a slowly changing dimension (SCD 2) to keep the history of product categories." }
+        ],
+        learnings: [
+            "Designing a data warehouse from start to finish",
+            "Mastering a professional ETL tool (Talend)",
+            "Turning raw data into indicators that support decisions"
+        ]
+    }
+};

@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=25">
+    <link rel="stylesheet" href="style.css?v=27">
 </head>
 <body>
     <!-- Navigation -->
@@ -287,7 +287,7 @@
 
                 <div class="projects-grid">
                     <!-- 1. Stage ANP -->
-                    <article class="project-card" data-category="stage" data-gallery-card="anp">
+                    <article class="project-card project-featured" data-category="stage" data-gallery-card="anp">
                         <div class="project-content">
                             <div class="project-meta">
                                 <span class="project-badge badge-stage">Internship</span>
@@ -312,7 +312,7 @@
                     </article>
 
                     <!-- 2. Stage SRM-MS -->
-                    <article class="project-card" data-category="stage" data-gallery-card="srm">
+                    <article class="project-card project-featured" data-category="stage" data-gallery-card="srm">
                         <div class="project-content">
                             <div class="project-meta">
                                 <span class="project-badge badge-stage">Internship</span>
@@ -328,6 +328,31 @@
                             </div>
                             <div class="project-links">
                                 <button type="button" class="project-action" data-gallery="srm" data-icon="fas fa-droplet">
+                                    <span>View case study</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 4. Sentiment analysis -->
+                    <article class="project-card project-featured" data-category="ia" data-gallery-card="strategies">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">AI &amp; Data</span>
+                                <span class="project-date">May 2026</span>
+                            </div>
+                            <h3>Data exploration strategies – Sentiment analysis</h3>
+                            <p>Sentiment analysis of e-commerce reviews (Amazon Reviews) with a fine-tuned DistilBERT model and a TF-IDF model, plus a dashboard that explains predictions with SHAP.</p>
+                            <div class="project-tech">
+                                <span>Python</span>
+                                <span>DistilBERT</span>
+                                <span>scikit-learn</span>
+                                <span>SHAP</span>
+                                <span>Streamlit</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="strategies" data-icon="fas fa-comment-dots">
                                     <span>View case study</span>
                                     <i class="fas fa-arrow-right" aria-hidden="true"></i>
                                 </button>
@@ -353,31 +378,6 @@
                             </div>
                             <div class="project-links">
                                 <button type="button" class="project-action" data-gallery="systeme-distribue" data-icon="fas fa-network-wired">
-                                    <span>View case study</span>
-                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- 4. Sentiment analysis -->
-                    <article class="project-card" data-category="ia" data-gallery-card="strategies">
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-badge badge-ia">AI &amp; Data</span>
-                                <span class="project-date">May 2026</span>
-                            </div>
-                            <h3>Data exploration strategies – Sentiment analysis</h3>
-                            <p>Sentiment analysis of e-commerce reviews (Amazon Reviews) with a fine-tuned DistilBERT model and a TF-IDF model, plus a dashboard that explains predictions with SHAP.</p>
-                            <div class="project-tech">
-                                <span>Python</span>
-                                <span>DistilBERT</span>
-                                <span>scikit-learn</span>
-                                <span>SHAP</span>
-                                <span>Streamlit</span>
-                            </div>
-                            <div class="project-links">
-                                <button type="button" class="project-action" data-gallery="strategies" data-icon="fas fa-comment-dots">
                                     <span>View case study</span>
                                     <i class="fas fa-arrow-right" aria-hidden="true"></i>
                                 </button>
@@ -963,6 +963,6 @@
 
     <script src="gallery-data.en.js?v=1"></script>
     <script src="project-details.en.js?v=1"></script>
-    <script src="script.js?v=23"></script>
+    <script src="script.js?v=24"></script>
 </body>
 </html>

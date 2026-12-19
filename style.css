@@ -2126,6 +2126,17 @@ a.contact-row:hover i {
     display: none;
 }
 
+/* Only the first nine projects until "See all" is clicked (six on phones) */
+.projects-grid.folded .project-card:nth-of-type(n+10) {
+    display: none;
+}
+
+.projects-grid.folded + .projects-more {
+    display: flex;
+    width: fit-content;
+    margin: 2rem auto 0;
+}
+
 @media (max-width: 720px) {
     /* Hero: small round photo above the name */
     .hero {
@@ -2205,16 +2216,8 @@ a.contact-row:hover i {
         flex: 0 0 auto;
     }
 
-    /* Only the first six projects until "See all" is tapped */
     .projects-grid.folded .project-card:nth-of-type(n+7) {
         display: none;
-    }
-
-    .projects-grid.folded + .projects-more {
-        display: flex;
-        width: 100%;
-        justify-content: center;
-        margin-top: 1.25rem;
     }
 
     .certificats-grid {
@@ -2233,4 +2236,54 @@ a.contact-row:hover i {
     .certificat-meta {
         font-size: 0.64rem;
     }
+}
+
+/* ==========================================================================
+   Featured projects
+   ========================================================================== */
+
+.projects-grid .project-featured {
+    grid-column: 1 / -1;
+}
+
+.project-featured .project-content {
+    padding: 2rem;
+}
+
+.project-featured h3 {
+    font-size: 1.45rem;
+}
+
+@media (max-width: 900px) {
+    .project-featured .project-content {
+        padding: 1.25rem;
+    }
+
+    .project-featured h3 {
+        font-size: 1.15rem;
+    }
+}
+
+/* ==========================================================================
+   Accent color
+   ========================================================================== */
+
+.section-index:not(.section-index-dark),
+.inline-link,
+.inline-link i,
+.project-action {
+    color: var(--accent);
+}
+
+.project-card {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+.project-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 10px 28px rgba(29, 78, 216, 0.12);
+}
+
+.project-card:hover h3 {
+    color: var(--accent);
 }

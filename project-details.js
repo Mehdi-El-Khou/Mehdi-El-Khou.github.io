@@ -756,6 +756,187 @@ window.PROJECT_DETAILS = {
         ]
     },
 
+    "urbanmap-gen": {
+        stats: [
+            { value: "3", label: "Modèles comparés (A, B, C)" },
+            { value: "0,433", label: "Meilleur IoU routes (test)" },
+            { value: "1 098", label: "Images de test" },
+            { value: "Groupe de 4", label: "Projet d'équipe EMSI" }
+        ],
+        context: [
+            "Une carte est dessinée à partir de photos aériennes, mais un modèle peut-il apprendre à la dessiner ? Ce projet EMSI (fiche 06) entraîne Pix2Pix, un GAN conditionnel, à transformer une image aérienne de 256 × 256 en carte routière stylisée, puis vérifie que les routes de la carte générée sont réellement exploitables.",
+            "Cette vérification est l'essentiel : une carte peut sembler réussie alors que ses routes sont coupées ou inventées. Chaque carte générée passe donc par la même extraction de routes que la vraie carte, et les deux masques sont comparés avec l'IoU et le F1.",
+            "Trois modèles ont été comparés : A, le Pix2Pix de référence ; B, avec une perte de contours supplémentaire ; et C, qui ajoute un terme de continuité des routes. L'entraînement s'est fait sur Google Colab, et une démo Streamlit permet d'essayer les trois modèles sur une image aérienne.",
+            "Ma part dans ce projet de groupe : la préparation des données, les masques routiers, la baseline de vision par ordinateur classique et le modèle Pix2Pix de référence."
+        ],
+        objectives: [
+            "Générer une carte routière à partir d'une image aérienne avec Pix2Pix",
+            "Construire une vérité terrain fiable des routes à partir des cartes",
+            "Mesurer si les routes générées sont exploitables, et pas seulement jolies",
+            "Comparer un modèle de référence avec deux variantes améliorées",
+            "Présenter le résultat dans une démo simple"
+        ],
+        features: [
+            "Jeu de données préparé en 256 px : 987 images d'entraînement, 109 de validation et 1 098 de test, avec une graine fixe",
+            "Masques routiers obtenus par seuillage HSV de la carte, vérifiés à la main sur 30 tuiles (30 sur 30 corrects)",
+            "Baseline de vision par ordinateur classique (CLAHE, seuillage adaptatif, morphologie) comme point de comparaison",
+            "Pix2Pix avec un générateur U-Net et un discriminateur PatchGAN",
+            "Variante B avec une perte de contours (poids 15) et variante C avec un terme de continuité en plus (poids 8)",
+            "Évaluation par exactitude, IoU et F1 sur les masques de routes extraits",
+            "Démo Streamlit avec le choix entre les modèles A, B et C"
+        ],
+        architecture: [
+            { label: "Données", text: "Jeu de données Maps (une photo aérienne et sa carte), découpé en 256 px. Graine fixe, 987 images d'entraînement, 109 de validation et 1 098 de test." },
+            { label: "Masque routier", text: "Seuillage HSV de la carte (bas 0, 0, 245 et haut 180, 40, 255), suivi d'une petite ouverture et fermeture. Une vérification manuelle de 30 tuiles en a trouvé 30 correctes." },
+            { label: "Baseline", text: "Approche classique sur l'image aérienne seule : contraste CLAHE, seuillage adaptatif et morphologie. Elle n'atteint qu'un IoU de 0,079 sur le jeu de test." },
+            { label: "Modèles", text: "Pix2Pix avec un générateur U-Net et un discriminateur PatchGAN, 100 époques. B ajoute une perte de contours, et C ajoute un terme de continuité en plus." },
+            { label: "Évaluation", text: "Les routes de chaque carte générée sont extraites comme la vérité terrain, puis comparées par exactitude, IoU et F1 sur 1 098 images de test. L'entraînement sur Colab a pris 2 h 04, 2 h 10 et 2 h 22." },
+            { label: "Démo", text: "Une application Streamlit charge le point de contrôle d'un modèle et génère la carte d'une image aérienne, avec les autres modèles affichés pour comparer." }
+        ],
+        sections: [
+            { title: "Pipeline et masque routier", text: "Une image aérienne passe par Pix2Pix pour donner une carte, et les routes sont extraites de cette carte sous forme de masque binaire. La même extraction sur la vraie carte donne la référence. Le seuil HSV conserve les pixels blancs des routes.", images: ["01-pipeline-masque-routier"] },
+            { title: "Ce que le modèle génère", text: "Cartes générées à côté de l'image aérienne et de la vraie carte. L'eau, les espaces verts et les routes principales sont bien reproduits, les détails fins sont moins nets.", images: ["02-generation-carte"] },
+            { title: "Réussite et échec", text: "Les quartiers denses sont le cas difficile : la carte générée ne garde que les rues principales et estompe le reste, alors que les scènes plus simples sont bien rendues.", images: ["03-reussite-et-echec"] },
+            { title: "Comparaison des modèles", text: "Sur 1 098 images de test, B (perte de contours) est le meilleur avec un IoU routes de 0,433, devant C à 0,427 et la référence A à 0,413. La baseline classique n'atteint que 0,079.", images: ["04-comparaison-modeles"] },
+            { title: "Démo Streamlit", text: "La démo affiche l'image aérienne, la carte générée par le modèle choisi et une comparaison rapide avec les autres modèles.", images: ["05-demo-streamlit"] }
+        ],
+        challenges: [
+            { title: "Une vérité terrain fiable", text: "Le jeu de données n'a pas de masque routier. Il est construit à partir des couleurs de la carte par un seuil HSV et vérifié à la main sur 30 tuiles avant d'être utilisé." },
+            { title: "Joli ne veut pas dire exploitable", text: "Une carte générée peut paraître juste alors que ses routes sont coupées. Mesurer l'IoU et le F1 des routes, et pas seulement la qualité visuelle, rend la comparaison utile." },
+            { title: "De petits gains", text: "Les deux variantes n'ajoutent qu'environ 0,01 à 0,02 d'IoU, et le terme de continuité n'a pas dépassé la perte de contours seule. C'est un résultat à présenter tel quel." }
+        ],
+        learnings: [
+            "Entraîner et comparer des GAN conditionnels (Pix2Pix, U-Net et PatchGAN)",
+            "Construire une évaluation mesurable autour d'un modèle génératif",
+            "Travailler en équipe sur un découpage de données partagé et reproductible"
+        ]
+    },
+
+    "rihla": {
+        stats: [
+            { value: "5 / 5", label: "Niveaux du challenge réalisés" },
+            { value: "3", label: "Langues (FR, EN, AR)" },
+            { value: "99,99 %", label: "mAP50 du détecteur de plaques (test)" },
+            { value: "82", label: "Fonctions de test PHP" }
+        ],
+        context: [
+            "Rihla est une plateforme de covoiturage régional entre villes marocaines, réalisée pour le sujet 3 du PFE Challenge d'Education Media Company. Un conducteur publie un trajet avec plusieurs étapes, et un passager peut réserver seulement la partie de route dont il a besoin.",
+            "La difficulté centrale, ce sont les segments. Un trajet de Casablanca à Marrakech avec une étape au milieu forme en réalité deux segments : les places sont comptées pour chacun, une place libérée sur la première partie peut être revendue, et un passager ne paie que les segments qu'il parcourt.",
+            "Autour de ce cœur, la plateforme ajoute l'itinéraire routier OSRM sur une carte Leaflet, une suggestion de prix par un petit service Python de machine learning, un contrôle automatique des photos du véhicule, des avis après un trajet et une interface en français, anglais et arabe.",
+            "Toutes les données visibles sur les captures sont des données de démonstration fictives."
+        ],
+        objectives: [
+            "Permettre à un conducteur de publier un trajet avec étapes et aux passagers de réserver un segment",
+            "Ne jamais vendre plus de places que la voiture n'en a, même avec des réservations simultanées",
+            "Afficher l'itinéraire routier réel et tarifer équitablement chaque portion du trajet",
+            "Suggérer un prix par place avec un modèle de machine learning",
+            "Contrôler automatiquement les photos du véhicule avec un modèle local",
+            "Proposer une interface complète en français, anglais et arabe"
+        ],
+        features: [
+            "Trajets avec étapes : chaque passager paie la somme des prix des segments qu'il parcourt",
+            "Places comptées par segment, une place libérée sur une partie de la route peut être revendue",
+            "Verrou d'écriture pessimiste à la réservation pour empêcher la survente",
+            "Itinéraire dessiné avec OSRM sur une carte Leaflet, géocodage avec Nominatim",
+            "Politique de remboursement : 100 % à plus de 24 h, 50 % entre 24 h et 2 h, 0 % après ; une annulation par le conducteur rembourse 100 %",
+            "Avis seulement après un trajet terminé : le passager note le conducteur et le conducteur note chaque passager",
+            "Un seul compte avec un mode passager et un mode conducteur",
+            "Photos du véhicule et carte grise exigées avant la publication",
+            "Interface en français, anglais et arabe avec affichage de droite à gauche",
+            "Configuration Docker, guide INSTALL et 82 fonctions de test PHP"
+        ],
+        architecture: [
+            { label: "Application web", text: "Symfony 7.4 sur PHP 8.2 avec Doctrine et MySQL. Gabarits Twig avec AssetMapper et Stimulus / Turbo pour les interactions." },
+            { label: "Cartes", text: "Leaflet pour la carte, OSRM pour l'itinéraire et la distance, Nominatim pour le géocodage. Si OSRM est indisponible, une ligne droite multipliée par 1,25 est utilisée à la place." },
+            { label: "Suggestion de prix", text: "Un service Python avec une forêt aléatoire (scikit-learn) suggère un prix par place. Il est entraîné sur 8 000 trajets simulés plus les vrais segments de la base, avec une erreur absolue moyenne de 7,4 MAD sur le jeu simulé. Si le service est arrêté, la plateforme revient à une estimation basée sur la distance." },
+            { label: "Contrôle des photos", text: "Une chaîne de contrôles : heuristiques simples sur l'image, puis un modèle local avec YOLOv8n pour détecter la voiture et EasyOCR pour lire la plaque et la carte grise. Un détecteur de plaques marocaines affiné à partir de YOLOv8n atteint un mAP50 de 99,99 % sur son jeu de test. Un modèle OpenAI peut prendre le relais en option si une clé est définie." },
+            { label: "Règles métier", text: "Documentées dans un fichier de décisions : comptage des places par segment, tarification par portion, verrouillage, remboursement, avis et confirmation du départ et de l'arrivée par le conducteur." },
+            { label: "Qualité", text: "82 fonctions de test PHP couvrent la politique de remboursement, le calcul des places, le service de réservation et les clients OSRM et Nominatim. Le projet se lance avec Docker." }
+        ],
+        sections: [
+            { title: "Page d'accueil", text: "La page d'accueil affiche une carte du Maroc et l'entrée pour chercher un trajet. La recherche, la réservation et l'espace conducteur sont accessibles depuis la barre du haut.", images: ["01-carte-accueil"] },
+            { title: "Rechercher un trajet", text: "Le passager choisit un départ, une arrivée et une date. Les trajets qui passent par les deux villes sont trouvés, même si le trajet du conducteur est plus long.", images: ["02-recherche-trajets"] },
+            { title: "Détail d'un trajet", text: "La page montre l'itinéraire sur la carte, les étapes et le prix de chaque segment. Les places restantes dépendent du segment choisi par le passager.", images: ["03-detail-trajet"] },
+            { title: "Réservations du passager", text: "Un passager suit ses réservations et peut les annuler. Le remboursement dépend du temps restant avant le départ au moment de l'annulation.", images: ["04-reservations"] },
+            { title: "Espace conducteur", text: "Le conducteur voit ses trajets, les réservations reçues et les véhicules enregistrés. Le même compte peut passer du mode passager au mode conducteur.", images: ["05-espace-conducteur"] },
+            { title: "Publier un trajet", text: "Un trajet est publié avec ses étapes et son prix. Une suggestion de prix est proposée ; sans le service Python, elle revient à une estimation basée sur la distance.", images: ["06-publier-trajet"] },
+            { title: "Interface en arabe", text: "Toute l'interface est aussi disponible en arabe avec un affichage de droite à gauche, à côté du français et de l'anglais.", images: ["07-interface-arabe"] }
+        ],
+        challenges: [
+            { title: "Les places par segment", text: "Une place n'est pas seulement prise ou libre : cela dépend de la partie de la route. Compter les places segment par segment et verrouiller l'écriture à la réservation évite la survente." },
+            { title: "Un prix juste pour une portion", text: "Un passager qui ne fait qu'une partie de la route paie la somme des prix des segments, pas le trajet entier." },
+            { title: "Un modèle ML utile avec peu de données réelles", text: "Il y a encore peu de vrais trajets, donc le modèle de prix est entraîné surtout sur des données simulées et les vrais segments. Son erreur sur données simulées dit peu de choses sur l'usage réel, et le projet l'indique." },
+            { title: "Une démo qui ne dépend pas du cloud", text: "Le contrôle du véhicule fonctionne hors ligne avec YOLOv8n et EasyOCR, et un modèle cloud n'est qu'une option." }
+        ],
+        learnings: [
+            "Modéliser des règles métier (segments, remboursements, avis) et les tester",
+            "Gérer la concurrence avec un verrou pessimiste",
+            "Associer une application Symfony à un service ML Python avec un repli propre en cas d'arrêt",
+            "Affiner un détecteur YOLOv8n et construire une interface multilingue de droite à gauche"
+        ]
+    },
+
+    "marketgen-ai": {
+        stats: [
+            { value: "6", label: "Critères du score explicable" },
+            { value: "24", label: "Publicités de référence (base RAG)" },
+            { value: "4", label: "Langues (FR, EN, AR, darija)" },
+            { value: "0,84", label: "R² du modèle d'engagement (jeu de test simulé)" }
+        ],
+        context: [
+            "MarketGen AI aide une petite entreprise à transformer une courte demande (une offre, un lancement, un conseil) en publicités prêtes à publier, chacune au format natif de sa plateforme : texte, visuel et bouton d'action.",
+            "L'outil garde un Brand Kit de l'entreprise (activité, public, ton, couleurs, produits) et l'utilise à chaque génération, pour que les textes ressemblent à la marque. Les publicités sont écrites pour Instagram, Facebook, LinkedIn, TikTok et les sites web, en français, anglais, arabe ou darija.",
+            "Ce qui en fait plus qu'une simple requête à un modèle de langage, c'est ce qui l'entoure : une étape de recherche qui retrouve des publicités de référence proches, un score de qualité explicable, un modèle de machine learning qui prédit l'engagement, et un moteur local qui garde l'application utilisable sans clé LLM.",
+            "Les captures ci-dessous ont été prises en mode démo local, sans clé LLM, avec une marque fictive (Atlas Botanica). Dans ce mode, les textes viennent du moteur local, plus simple que Gemini."
+        ],
+        objectives: [
+            "Générer des publicités adaptées à chaque plateforme à partir d'une courte demande",
+            "Garder chaque texte cohérent avec la marque grâce à un Brand Kit",
+            "Donner un score de qualité qui s'explique, et pas un simple chiffre",
+            "Montrer comment l'IA fonctionne (recherche, score, métriques du modèle)",
+            "Planifier et exporter des campagnes, pas seulement des posts isolés",
+            "Garder l'application utilisable sans aucune clé d'API payante"
+        ],
+        features: [
+            "Brand Kit et catalogue de produits, avec pré-remplissage assisté par l'IA",
+            "Studio IA multi-plateformes avec quatre directions créatives et les méthodes AIDA, PAS, Storytelling et Hook-Valeur-CTA",
+            "Jusqu'à 3 variantes par plateforme, avec un aperçu réaliste de chaque réseau",
+            "Affinage en un clic avec score recalculé automatiquement",
+            "Score explicable sur 6 critères, avec des conseils et la publicité de référence utilisée",
+            "Moteur de visuels : images au bon format, affiche exportable, storyboard vidéo avec voix off",
+            "Bibliothèque de contenus, calendrier éditorial, plan de campagne généré par l'IA et export CSV",
+            "Tableau de bord avec une carte de transparence IA qui affiche les vraies métriques du modèle",
+            "Interface et publicités en français, anglais, arabe et darija"
+        ],
+        architecture: [
+            { label: "Application web", text: "Next.js 15 avec React 19, TypeScript et Tailwind CSS 4. Prisma 6 avec une base SQLite (5 tables). Les sessions sont des cookies signés et chaque page et API exige une connexion." },
+            { label: "Service IA", text: "Un service FastAPI en Python, appelé par l'application web avec un jeton interne. Il expose la génération, l'affinage, le score et la planification de campagne." },
+            { label: "Recherche (RAG)", text: "Une base de 24 publicités de référence, une par secteur. Le score de recherche mélange un TF-IDF sur les mots (55 %) et sur les caractères (45 %), avec une expansion de la requête par des synonymes métier." },
+            { label: "Modèle de langage", text: "Google Gemini écrit les publicités en JSON strict, avec des modèles de secours puis un moteur local en dernier recours. Les données utilisateur sont isolées entre balises pour résister à l'injection de prompt. Sans clé, le mode démo utilise seulement le moteur local." },
+            { label: "Score et ML", text: "Un score NLP explicable sur 6 critères (accroche 25, originalité 20, lisibilité 20, appel à l'action 20, hashtags 10, marque 5) et un modèle de machine learning d'engagement. Le score final est moitié NLP, moitié ML." },
+            { label: "Qualité", text: "18 tests Python couvrent le score, le modèle, la recherche, la sécurité de l'API et le mode démo, en plus de la vérification TypeScript." }
+        ],
+        sections: [
+            { title: "Page d'accueil", text: "Une page publique présente le produit, les plateformes et les langues, avec des pages d'inscription et de connexion qui valident les formulaires.", images: ["01-page-accueil"] },
+            { title: "Tableau de bord", text: "Le tableau de bord résume les contenus créés, planifiés et publiés, l'avancement de chaque campagne et la répartition par plateforme. Des actions rapides lancent un post, un script vidéo, une fiche produit ou une campagne d'une semaine.", images: ["02-tableau-de-bord"] },
+            { title: "Studio IA", text: "L'utilisateur décrit le sujet, choisit le format, les plateformes, la direction créative et la langue. Le studio renvoie plusieurs publicités par plateforme, chacune avec son visuel, son texte et son bouton d'action, présentées comme sur le réseau. Le bandeau du haut indique que, sans clé LLM, c'est le moteur local qui a écrit ces variantes.", images: ["03-studio-ia"] },
+            { title: "Bibliothèque de contenus", text: "Chaque publicité enregistrée se recherche et se filtre par plateforme, type et statut. Elle peut être modifiée, prévisualisée, copiée ou supprimée.", images: ["04-bibliotheque"] },
+            { title: "Calendrier et campagnes", text: "Les contenus sont planifiés par date et plateforme dans un calendrier mensuel, et les campagnes affichent leur avancement. Le calendrier s'exporte en CSV.", images: ["05-calendrier-campagnes"] }
+        ],
+        challenges: [
+            { title: "Un score explicable", text: "Un chiffre seul ne sert à rien. Le score est découpé en six critères avec des conseils, et un texte faible reçoit une note faible, sans plancher artificiel." },
+            { title: "Les données d'entraînement", text: "Il n'existe pas de données d'engagement françaises publiques, donc le modèle d'engagement est entraîné sur un jeu simulé documenté, plus de vraies publicités TikTok pour une partie du pipeline. Ses métriques disent s'il apprend bien ces règles, pas l'engagement réel, et le projet l'indique." },
+            { title: "Jamais d'écran bloqué", text: "Gemini peut être lent ou indisponible. Un budget de temps, des modèles de secours et un moteur local garantissent que l'utilisateur obtient toujours un résultat." },
+            { title: "Sécurité avec du texte utilisateur", text: "Les données utilisateur entrent dans les prompts : elles sont isolées entre balises, et l'API est protégée par un jeton interne et un CORS restreint." }
+        ],
+        learnings: [
+            "Combiner recherche, LLM, score et machine learning dans un même pipeline",
+            "Concevoir un produit d'IA qui se dégrade proprement sans clé d'API",
+            "Construire une application full-stack avec Next.js, Prisma et un microservice Python",
+            "Rester honnête sur ce que des données d'entraînement simulées peuvent ou non prouver"
+        ]
+    },
+
     bi: {
         stats: [
             { value: "112 650", label: "Lignes de faits" },

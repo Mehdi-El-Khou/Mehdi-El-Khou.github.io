@@ -934,6 +934,106 @@ window.PROJECT_GALLERIES = {
       }
     ]
   },
+  "urbanmap-gen": {
+    "cover": "images/projects/urbanmap-gen/thumbs/04-comparaison-modeles.jpg",
+    "images": [
+      {
+        "src": "images/projects/urbanmap-gen/01-pipeline-masque-routier.jpg",
+        "thumb": "images/projects/urbanmap-gen/thumbs/01-pipeline-masque-routier.jpg",
+        "caption": "Pipeline et masque routier"
+      },
+      {
+        "src": "images/projects/urbanmap-gen/02-generation-carte.jpg",
+        "thumb": "images/projects/urbanmap-gen/thumbs/02-generation-carte.jpg",
+        "caption": "Carte générée (modèle B)"
+      },
+      {
+        "src": "images/projects/urbanmap-gen/03-reussite-et-echec.jpg",
+        "thumb": "images/projects/urbanmap-gen/thumbs/03-reussite-et-echec.jpg",
+        "caption": "Cas de réussite et d'échec"
+      },
+      {
+        "src": "images/projects/urbanmap-gen/04-comparaison-modeles.jpg",
+        "thumb": "images/projects/urbanmap-gen/thumbs/04-comparaison-modeles.jpg",
+        "caption": "Comparaison des modèles sur le jeu de test"
+      },
+      {
+        "src": "images/projects/urbanmap-gen/05-demo-streamlit.jpg",
+        "thumb": "images/projects/urbanmap-gen/thumbs/05-demo-streamlit.jpg",
+        "caption": "Démo Streamlit"
+      }
+    ]
+  },
+  "rihla": {
+    "cover": "images/projects/rihla/thumbs/03-detail-trajet.jpg",
+    "images": [
+      {
+        "src": "images/projects/rihla/01-carte-accueil.jpg",
+        "thumb": "images/projects/rihla/thumbs/01-carte-accueil.jpg",
+        "caption": "Page d'accueil avec la carte"
+      },
+      {
+        "src": "images/projects/rihla/02-recherche-trajets.jpg",
+        "thumb": "images/projects/rihla/thumbs/02-recherche-trajets.jpg",
+        "caption": "Recherche de trajets"
+      },
+      {
+        "src": "images/projects/rihla/03-detail-trajet.jpg",
+        "thumb": "images/projects/rihla/thumbs/03-detail-trajet.jpg",
+        "caption": "Détail du trajet avec étapes et segments"
+      },
+      {
+        "src": "images/projects/rihla/04-reservations.jpg",
+        "thumb": "images/projects/rihla/thumbs/04-reservations.jpg",
+        "caption": "Réservations du passager"
+      },
+      {
+        "src": "images/projects/rihla/05-espace-conducteur.jpg",
+        "thumb": "images/projects/rihla/thumbs/05-espace-conducteur.jpg",
+        "caption": "Espace conducteur"
+      },
+      {
+        "src": "images/projects/rihla/06-publier-trajet.jpg",
+        "thumb": "images/projects/rihla/thumbs/06-publier-trajet.jpg",
+        "caption": "Publication d'un trajet"
+      },
+      {
+        "src": "images/projects/rihla/07-interface-arabe.jpg",
+        "thumb": "images/projects/rihla/thumbs/07-interface-arabe.jpg",
+        "caption": "Interface en arabe (de droite à gauche)"
+      }
+    ]
+  },
+  "marketgen-ai": {
+    "cover": "images/projects/marketgen-ai/thumbs/03-studio-ia.jpg",
+    "images": [
+      {
+        "src": "images/projects/marketgen-ai/01-page-accueil.jpg",
+        "thumb": "images/projects/marketgen-ai/thumbs/01-page-accueil.jpg",
+        "caption": "Page d'accueil"
+      },
+      {
+        "src": "images/projects/marketgen-ai/02-tableau-de-bord.jpg",
+        "thumb": "images/projects/marketgen-ai/thumbs/02-tableau-de-bord.jpg",
+        "caption": "Tableau de bord"
+      },
+      {
+        "src": "images/projects/marketgen-ai/03-studio-ia.jpg",
+        "thumb": "images/projects/marketgen-ai/thumbs/03-studio-ia.jpg",
+        "caption": "Studio IA avec les publicités générées (mode démo local)"
+      },
+      {
+        "src": "images/projects/marketgen-ai/04-bibliotheque.jpg",
+        "thumb": "images/projects/marketgen-ai/thumbs/04-bibliotheque.jpg",
+        "caption": "Bibliothèque de contenus"
+      },
+      {
+        "src": "images/projects/marketgen-ai/05-calendrier-campagnes.jpg",
+        "thumb": "images/projects/marketgen-ai/thumbs/05-calendrier-campagnes.jpg",
+        "caption": "Calendrier éditorial et campagnes"
+      }
+    ]
+  },
   "certificats": {
     "images": [
       {

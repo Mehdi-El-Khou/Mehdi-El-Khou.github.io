@@ -934,6 +934,106 @@ window.PROJECT_GALLERIES = {
       }
     ]
   },
+  "urbanmap-gen": {
+    "cover": "images/projects/urbanmap-gen/thumbs/04-comparaison-modeles.jpg",
+    "images": [
+      {
+        "src": "images/projects/urbanmap-gen/01-pipeline-masque-routier.jpg",
+        "thumb": "images/projects/urbanmap-gen/thumbs/01-pipeline-masque-routier.jpg",
+        "caption": "Pipeline and road mask"
+      },
+      {
+        "src": "images/projects/urbanmap-gen/02-generation-carte.jpg",
+        "thumb": "images/projects/urbanmap-gen/thumbs/02-generation-carte.jpg",
+        "caption": "Generated map (model B)"
+      },
+      {
+        "src": "images/projects/urbanmap-gen/03-reussite-et-echec.jpg",
+        "thumb": "images/projects/urbanmap-gen/thumbs/03-reussite-et-echec.jpg",
+        "caption": "Success and failure cases"
+      },
+      {
+        "src": "images/projects/urbanmap-gen/04-comparaison-modeles.jpg",
+        "thumb": "images/projects/urbanmap-gen/thumbs/04-comparaison-modeles.jpg",
+        "caption": "Model comparison on the test set"
+      },
+      {
+        "src": "images/projects/urbanmap-gen/05-demo-streamlit.jpg",
+        "thumb": "images/projects/urbanmap-gen/thumbs/05-demo-streamlit.jpg",
+        "caption": "Streamlit demo"
+      }
+    ]
+  },
+  "rihla": {
+    "cover": "images/projects/rihla/thumbs/03-detail-trajet.jpg",
+    "images": [
+      {
+        "src": "images/projects/rihla/01-carte-accueil.jpg",
+        "thumb": "images/projects/rihla/thumbs/01-carte-accueil.jpg",
+        "caption": "Home page with the road map"
+      },
+      {
+        "src": "images/projects/rihla/02-recherche-trajets.jpg",
+        "thumb": "images/projects/rihla/thumbs/02-recherche-trajets.jpg",
+        "caption": "Trip search"
+      },
+      {
+        "src": "images/projects/rihla/03-detail-trajet.jpg",
+        "thumb": "images/projects/rihla/thumbs/03-detail-trajet.jpg",
+        "caption": "Trip details with stops and segments"
+      },
+      {
+        "src": "images/projects/rihla/04-reservations.jpg",
+        "thumb": "images/projects/rihla/thumbs/04-reservations.jpg",
+        "caption": "Passenger bookings"
+      },
+      {
+        "src": "images/projects/rihla/05-espace-conducteur.jpg",
+        "thumb": "images/projects/rihla/thumbs/05-espace-conducteur.jpg",
+        "caption": "Driver dashboard"
+      },
+      {
+        "src": "images/projects/rihla/06-publier-trajet.jpg",
+        "thumb": "images/projects/rihla/thumbs/06-publier-trajet.jpg",
+        "caption": "Publishing a trip"
+      },
+      {
+        "src": "images/projects/rihla/07-interface-arabe.jpg",
+        "thumb": "images/projects/rihla/thumbs/07-interface-arabe.jpg",
+        "caption": "Arabic interface (right to left)"
+      }
+    ]
+  },
+  "marketgen-ai": {
+    "cover": "images/projects/marketgen-ai/thumbs/03-studio-ia.jpg",
+    "images": [
+      {
+        "src": "images/projects/marketgen-ai/01-page-accueil.jpg",
+        "thumb": "images/projects/marketgen-ai/thumbs/01-page-accueil.jpg",
+        "caption": "Landing page"
+      },
+      {
+        "src": "images/projects/marketgen-ai/02-tableau-de-bord.jpg",
+        "thumb": "images/projects/marketgen-ai/thumbs/02-tableau-de-bord.jpg",
+        "caption": "Dashboard"
+      },
+      {
+        "src": "images/projects/marketgen-ai/03-studio-ia.jpg",
+        "thumb": "images/projects/marketgen-ai/thumbs/03-studio-ia.jpg",
+        "caption": "AI studio with generated ads (local demo mode)"
+      },
+      {
+        "src": "images/projects/marketgen-ai/04-bibliotheque.jpg",
+        "thumb": "images/projects/marketgen-ai/thumbs/04-bibliotheque.jpg",
+        "caption": "Content library"
+      },
+      {
+        "src": "images/projects/marketgen-ai/05-calendrier-campagnes.jpg",
+        "thumb": "images/projects/marketgen-ai/thumbs/05-calendrier-campagnes.jpg",
+        "caption": "Editorial calendar and campaigns"
+      }
+    ]
+  },
   "certificats": {
     "images": [
       {

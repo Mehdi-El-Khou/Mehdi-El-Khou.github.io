@@ -394,6 +394,118 @@
                         </div>
                     </article>
 
+                    <!-- 21. Urban Map Gen -->
+                    <article class="project-card" data-category="ia" data-gallery-card="urbanmap-gen">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">IA &amp; Data</span>
+                                <span class="project-date">Déc. 2026</span>
+                            </div>
+                            <h3>UrbanMap Gen – Images aériennes vers cartes routières</h3>
+                            <p>Projet d'IA générative en groupe (EMSI) : transformer une image aérienne en carte routière stylisée avec Pix2Pix (générateur U-Net, discriminateur PatchGAN), puis vérifier que les routes de la carte générée sont exploitables. Je me suis occupé de la préparation des données (jeu Maps, 256 px, découpage train/val/test), des masques routiers par seuillage HSV validé manuellement, d'une baseline de vision par ordinateur classique et du modèle Pix2Pix de référence. L'équipe l'a comparé à une variante avec perte de contours et à une autre ajoutant la continuité des routes : le modèle à perte de contours est le meilleur, avec un IoU routes de 0,433 contre 0,413 pour la référence. Une démo Streamlit permet d'essayer les trois modèles.</p>
+                            <div class="project-tech">
+                                <span>Pix2Pix</span>
+                                <span>GAN</span>
+                                <span>U-Net</span>
+                                <span>PatchGAN</span>
+                                <span>PyTorch</span>
+                                <span>OpenCV</span>
+                                <span>Google Colab</span>
+                                <span>clDice</span>
+                                <span>Python</span>
+                                <span>Streamlit</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="urbanmap-gen" data-icon="fas fa-map">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                                <a class="project-action" href="https://github.com/Mehdi-El-Khou/urban-map-gen" target="_blank" rel="noopener">
+                                    <span>Voir sur GitHub</span>
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 18. Rihla -->
+                    <article class="project-card" data-category="web ia" data-gallery-card="rihla">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">IA &amp; Data</span>
+                                <span class="project-badge">Web</span>
+                                <span class="project-date">Déc. 2026</span>
+                            </div>
+                            <h3>Rihla – Covoiturage entre villes marocaines</h3>
+                            <p>Plateforme de covoiturage régional entre villes marocaines (sujet 3 du PFE Challenge d'Education Media Company). Les trajets ont des étapes : chaque passager ne paie que les segments qu'il parcourt, et les places sont comptées segment par segment avec un verrou d'écriture contre la survente. L'application Symfony 7.4 affiche l'itinéraire OSRM sur une carte Leaflet. Un service Python suggère un prix par place avec une forêt aléatoire entraînée surtout sur des données simulées, et les photos du véhicule sont contrôlées en local avec YOLOv8n, EasyOCR et un détecteur de plaques marocaines affiné à partir de YOLOv8n (mAP50 de 99,99 % sur son jeu de test). L'interface est disponible en français, anglais et arabe (RTL).</p>
+                            <div class="project-tech">
+                                <span>Symfony 7.4</span>
+                                <span>PHP 8.2</span>
+                                <span>Doctrine</span>
+                                <span>MySQL</span>
+                                <span>Twig</span>
+                                <span>Stimulus / Turbo</span>
+                                <span>Leaflet</span>
+                                <span>OSRM</span>
+                                <span>Python</span>
+                                <span>scikit-learn</span>
+                                <span>YOLOv8</span>
+                                <span>Fine-tuning YOLO</span>
+                                <span>EasyOCR</span>
+                                <span>Machine Learning</span>
+                                <span>Docker</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="rihla" data-icon="fas fa-car-side">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                                <a class="project-action" href="https://github.com/Mehdi-El-Khou/covoiturage-emc-sujet-3" target="_blank" rel="noopener">
+                                    <span>Voir sur GitHub</span>
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 20. Générateur de contenu marketing -->
+                    <article class="project-card" data-category="web ia" data-gallery-card="marketgen-ai">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">IA &amp; Data</span>
+                                <span class="project-badge">Web</span>
+                                <span class="project-date">Déc. 2026</span>
+                            </div>
+                            <h3>Générateur de contenu marketing pour entreprises</h3>
+                            <p>Plateforme web qui transforme une courte demande d'une entreprise en publicités prêtes à publier, au format natif d'Instagram, Facebook, LinkedIn, TikTok et des sites web, en français, anglais, arabe et darija. Un Brand Kit garde les textes fidèles à la marque. Derrière l'interface Next.js, un service Python FastAPI combine une recherche hybride TF-IDF sur 24 publicités de référence, Google Gemini (avec un moteur local sans clé), un score explicable sur 6 critères et un modèle de machine learning d'engagement entraîné sur des données simulées. Il comprend aussi une bibliothèque de contenus, un calendrier éditorial, la planification de campagnes et l'export CSV.</p>
+                            <div class="project-tech">
+                                <span>Next.js 15</span>
+                                <span>React 19</span>
+                                <span>TypeScript</span>
+                                <span>Tailwind CSS</span>
+                                <span>Prisma</span>
+                                <span>SQLite</span>
+                                <span>Python</span>
+                                <span>FastAPI</span>
+                                <span>RAG</span>
+                                <span>TF-IDF</span>
+                                <span>Gemini</span>
+                                <span>Machine Learning</span>
+                                <span>scikit-learn</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="marketgen-ai" data-icon="fas fa-bullhorn">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                                <a class="project-action" href="https://github.com/Mehdi-El-Khou/dev_app_marketing_ai" target="_blank" rel="noopener">
+                                    <span>Voir sur GitHub</span>
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
                     <!-- 3. Système distribué ML -->
                     <article class="project-card" data-category="ia" data-gallery-card="systeme-distribue">
                         <div class="project-content">
@@ -763,91 +875,6 @@
                         </div>
                     </article>
 
-                    <!-- 18. Rihla (en cours) -->
-                    <article class="project-card project-card-wip" data-category="web ia">
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-badge badge-ia">IA &amp; Data</span>
-                                <span class="project-badge">Web</span>
-                                <span class="project-date">En cours</span>
-                            </div>
-                            <h3>Rihla – Covoiturage entre villes marocaines</h3>
-                            <p>Plateforme de covoiturage régional entre villes marocaines (sujet 3 du PFE Challenge Education Media Company). Les trajets comportent des étapes : chaque passager ne paie que le tronçon qu'il effectue, et les places sont calculées segment par segment, sans surréservation. L'application Symfony 7.4 affiche le tracé routier OSRM sur une carte Leaflet, avec géocodage Nominatim. Un service Python propose un prix conseillé par place grâce à un Random Forest (scikit-learn), entraîné sur des données d'amorçage simulées et les trajets réels de la base. La validation des photos de véhicule combine YOLOv8n pour détecter la voiture, un détecteur de plaques marocaines fine-tuné sur YOLOv8n (mAP50 de 99,99 % sur le jeu de test) et EasyOCR pour lire la plaque et la carte grise. L'interface est disponible en français, anglais et arabe (RTL).</p>
-                            <div class="project-tech">
-                                <span>Symfony 7.4</span>
-                                <span>PHP 8.2</span>
-                                <span>Doctrine</span>
-                                <span>MySQL</span>
-                                <span>Twig</span>
-                                <span>Stimulus / Turbo</span>
-                                <span>Leaflet</span>
-                                <span>OSRM</span>
-                                <span>Python</span>
-                                <span>scikit-learn</span>
-                                <span>YOLOv8</span>
-                                <span>Fine-tuning YOLO</span>
-                                <span>EasyOCR</span>
-                                <span>Machine Learning</span>
-                                <span>Docker</span>
-                            </div>
-                            <div class="project-links">
-                                <span class="project-status-muted">En cours de développement</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- 20. Générateur de contenu marketing (en cours) -->
-                    <article class="project-card project-card-wip" data-category="web ia">
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-badge badge-ia">IA &amp; Data</span>
-                                <span class="project-badge">Web</span>
-                                <span class="project-date">En cours</span>
-                            </div>
-                            <h3>Générateur de contenu marketing pour entreprises</h3>
-                            <p>À partir de la demande et des informations d'une entreprise, l'outil génère des annonces, publications et scripts vidéo adaptés à Instagram, Facebook, LinkedIn et TikTok. NestJS orchestre l'API et les demandes, Python exécute le pipeline IA, le RAG retrouve les informations propres à l'entreprise, et le LLM rédige les textes, légendes, hashtags et scripts dans le ton de la marque.</p>
-                            <div class="project-tech">
-                                <span>NestJS</span>
-                                <span>TypeScript</span>
-                                <span>Python</span>
-                                <span>FastAPI</span>
-                                <span>RAG</span>
-                                <span>Embeddings</span>
-                                <span>LLM</span>
-                                <span>Génération vidéo</span>
-                            </div>
-                            <div class="project-links">
-                                <span class="project-status-muted">En cours de développement</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- 21. Urban Map Gen (en cours) -->
-                    <article class="project-card project-card-wip" data-category="ia">
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-badge badge-ia">IA &amp; Data</span>
-                                <span class="project-date">En cours</span>
-                            </div>
-                            <h3>UrbanMap Gen – Images aériennes vers cartes routières</h3>
-                            <p>Projet d'IA générative en groupe (EMSI) : transformer une image aérienne en carte routière stylisée avec Pix2Pix (générateur U-Net, discriminateur PatchGAN), puis vérifier que le réseau extrait est utilisable, sans ruptures ni routes inventées. J'ai réalisé la préparation des données (jeu Maps, 256 px, split train/val/test), les masques routiers par seuillage HSV validés manuellement, une baseline de vision classique (CLAHE, seuillage adaptatif, morphologie) et le modèle Pix2Pix de référence. Les variantes avec perte de contours puis régularisation de continuité (clDice) sont en cours, évaluées en IoU, F1 et taux de ruptures.</p>
-                            <div class="project-tech">
-                                <span>Pix2Pix</span>
-                                <span>GAN</span>
-                                <span>U-Net</span>
-                                <span>PatchGAN</span>
-                                <span>PyTorch</span>
-                                <span>OpenCV</span>
-                                <span>Google Colab</span>
-                                <span>clDice</span>
-                                <span>Python</span>
-                            </div>
-                            <div class="project-links">
-                                <span class="project-status-muted">En cours de développement</span>
-                            </div>
-                        </div>
-                    </article>
-
                     <!-- 22. ReviewForge (en cours) -->
                     <article class="project-card project-card-wip" data-category="ia web">
                         <div class="project-content">
@@ -970,8 +997,8 @@
         </div>
     </footer>
 
-    <script src="gallery-data.js?v=4"></script>
-    <script src="project-details.js?v=3"></script>
+    <script src="gallery-data.js?v=5"></script>
+    <script src="project-details.js?v=4"></script>
     <script src="script.js?v=24"></script>
 </body>
 </html>

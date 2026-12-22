@@ -394,6 +394,118 @@
                         </div>
                     </article>
 
+                    <!-- 21. UrbanMap Gen -->
+                    <article class="project-card" data-category="ia" data-gallery-card="urbanmap-gen">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">AI &amp; Data</span>
+                                <span class="project-date">Dec. 2026</span>
+                            </div>
+                            <h3>UrbanMap Gen – Aerial images to road maps</h3>
+                            <p>Group generative AI project (EMSI): turning an aerial image into a stylized road map with Pix2Pix (U-Net generator, PatchGAN discriminator), then checking that the roads of the generated map are usable. I handled the data preparation (Maps dataset, 256 px, train/val/test split), the road masks by manually validated HSV thresholding, a classical computer vision baseline and the reference Pix2Pix model. The team compared it with a variant using an edge loss and one adding road continuity: the edge-loss model is the best, with a road IoU of 0.433 against 0.413 for the reference. A Streamlit demo lets you try the three models.</p>
+                            <div class="project-tech">
+                                <span>Pix2Pix</span>
+                                <span>GAN</span>
+                                <span>U-Net</span>
+                                <span>PatchGAN</span>
+                                <span>PyTorch</span>
+                                <span>OpenCV</span>
+                                <span>Google Colab</span>
+                                <span>clDice</span>
+                                <span>Python</span>
+                                <span>Streamlit</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="urbanmap-gen" data-icon="fas fa-map">
+                                    <span>View case study</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                                <a class="project-action" href="https://github.com/Mehdi-El-Khou/urban-map-gen" target="_blank" rel="noopener">
+                                    <span>View on GitHub</span>
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 18. Rihla -->
+                    <article class="project-card" data-category="web ia" data-gallery-card="rihla">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">AI &amp; Data</span>
+                                <span class="project-badge">Web</span>
+                                <span class="project-date">Dec. 2026</span>
+                            </div>
+                            <h3>Rihla – Carpooling between Moroccan cities</h3>
+                            <p>Regional carpooling platform between Moroccan cities (subject 3 of the PFE Challenge by Education Media Company). Trips have stops: each passenger pays only for the segments they travel, and seats are counted segment by segment with a write lock to prevent overbooking. The Symfony 7.4 application shows the OSRM road route on a Leaflet map. A Python service suggests a price per seat with a Random Forest trained mostly on simulated data, and vehicle photos are checked locally with YOLOv8n, EasyOCR and a Moroccan plate detector fine-tuned from YOLOv8n (mAP50 of 99.99% on its test set). The interface is available in French, English and Arabic (RTL).</p>
+                            <div class="project-tech">
+                                <span>Symfony 7.4</span>
+                                <span>PHP 8.2</span>
+                                <span>Doctrine</span>
+                                <span>MySQL</span>
+                                <span>Twig</span>
+                                <span>Stimulus / Turbo</span>
+                                <span>Leaflet</span>
+                                <span>OSRM</span>
+                                <span>Python</span>
+                                <span>scikit-learn</span>
+                                <span>YOLOv8</span>
+                                <span>YOLO fine-tuning</span>
+                                <span>EasyOCR</span>
+                                <span>Machine Learning</span>
+                                <span>Docker</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="rihla" data-icon="fas fa-car-side">
+                                    <span>View case study</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                                <a class="project-action" href="https://github.com/Mehdi-El-Khou/covoiturage-emc-sujet-3" target="_blank" rel="noopener">
+                                    <span>View on GitHub</span>
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 20. Marketing content generator -->
+                    <article class="project-card" data-category="web ia" data-gallery-card="marketgen-ai">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">AI &amp; Data</span>
+                                <span class="project-badge">Web</span>
+                                <span class="project-date">Dec. 2026</span>
+                            </div>
+                            <h3>Marketing content generator for businesses</h3>
+                            <p>Web platform that turns a short request from a business into ads ready to publish, in the native format of Instagram, Facebook, LinkedIn, TikTok and websites, in French, English, Arabic and Darija. A Brand Kit keeps the texts on brand. Behind the Next.js interface, a Python FastAPI service combines a hybrid TF-IDF retrieval over 24 reference ads, Google Gemini (with a local engine when no key is set), an explainable score on 6 criteria and a machine learning engagement model trained on simulated data. It also includes a content library, an editorial calendar, campaign planning and CSV export.</p>
+                            <div class="project-tech">
+                                <span>Next.js 15</span>
+                                <span>React 19</span>
+                                <span>TypeScript</span>
+                                <span>Tailwind CSS</span>
+                                <span>Prisma</span>
+                                <span>SQLite</span>
+                                <span>Python</span>
+                                <span>FastAPI</span>
+                                <span>RAG</span>
+                                <span>TF-IDF</span>
+                                <span>Gemini</span>
+                                <span>Machine Learning</span>
+                                <span>scikit-learn</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="marketgen-ai" data-icon="fas fa-bullhorn">
+                                    <span>View case study</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                                <a class="project-action" href="https://github.com/Mehdi-El-Khou/dev_app_marketing_ai" target="_blank" rel="noopener">
+                                    <span>View on GitHub</span>
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
                     <!-- 3. Distributed ML system -->
                     <article class="project-card" data-category="ia" data-gallery-card="systeme-distribue">
                         <div class="project-content">
@@ -763,91 +875,6 @@
                         </div>
                     </article>
 
-                    <!-- 18. Rihla (in progress) -->
-                    <article class="project-card project-card-wip" data-category="web ia">
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-badge badge-ia">AI &amp; Data</span>
-                                <span class="project-badge">Web</span>
-                                <span class="project-date">In progress</span>
-                            </div>
-                            <h3>Rihla – Carpooling between Moroccan cities</h3>
-                            <p>Regional carpooling platform between Moroccan cities (subject 3 of the PFE Challenge by Education Media Company). Trips have stops: each passenger pays only for the segment they travel, and seats are computed segment by segment, with no overbooking. The Symfony 7.4 application shows the OSRM road route on a Leaflet map, with Nominatim geocoding. A Python service suggests a price per seat using a Random Forest (scikit-learn), trained on simulated bootstrap data and the real trips in the database. Vehicle photo validation combines YOLOv8n to detect the car, a Moroccan license plate detector fine-tuned from YOLOv8n (mAP50 of 99.99% on the test set) and EasyOCR to read the plate and the registration card. The interface is available in French, English and Arabic (RTL).</p>
-                            <div class="project-tech">
-                                <span>Symfony 7.4</span>
-                                <span>PHP 8.2</span>
-                                <span>Doctrine</span>
-                                <span>MySQL</span>
-                                <span>Twig</span>
-                                <span>Stimulus / Turbo</span>
-                                <span>Leaflet</span>
-                                <span>OSRM</span>
-                                <span>Python</span>
-                                <span>scikit-learn</span>
-                                <span>YOLOv8</span>
-                                <span>YOLO fine-tuning</span>
-                                <span>EasyOCR</span>
-                                <span>Machine Learning</span>
-                                <span>Docker</span>
-                            </div>
-                            <div class="project-links">
-                                <span class="project-status-muted">In development</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- 20. Marketing content generator (in progress) -->
-                    <article class="project-card project-card-wip" data-category="web ia">
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-badge badge-ia">AI &amp; Data</span>
-                                <span class="project-badge">Web</span>
-                                <span class="project-date">In progress</span>
-                            </div>
-                            <h3>Marketing content generator for businesses</h3>
-                            <p>From a company's request and information, the tool generates ads, posts and video scripts tailored to Instagram, Facebook, LinkedIn and TikTok. NestJS orchestrates the API and requests, Python runs the AI pipeline, RAG retrieves the information specific to the company, and the LLM writes the texts, captions, hashtags and scripts in the brand's tone.</p>
-                            <div class="project-tech">
-                                <span>NestJS</span>
-                                <span>TypeScript</span>
-                                <span>Python</span>
-                                <span>FastAPI</span>
-                                <span>RAG</span>
-                                <span>Embeddings</span>
-                                <span>LLM</span>
-                                <span>Video generation</span>
-                            </div>
-                            <div class="project-links">
-                                <span class="project-status-muted">In development</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- 21. UrbanMap Gen (in progress) -->
-                    <article class="project-card project-card-wip" data-category="ia">
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-badge badge-ia">AI &amp; Data</span>
-                                <span class="project-date">In progress</span>
-                            </div>
-                            <h3>UrbanMap Gen – Aerial images to road maps</h3>
-                            <p>Group generative AI project (EMSI): turning an aerial image into a stylized road map with Pix2Pix (U-Net generator, PatchGAN discriminator), then checking that the extracted network is usable, with no breaks and no invented roads. I handled the data preparation (Maps dataset, 256 px, train/val/test split), road masks by manually validated HSV thresholding, a classical computer vision baseline (CLAHE, adaptive thresholding, morphology) and the reference Pix2Pix model. The variants with a contour loss and then a road continuity regularization (clDice) are in progress, evaluated with IoU, F1 and break rate.</p>
-                            <div class="project-tech">
-                                <span>Pix2Pix</span>
-                                <span>GAN</span>
-                                <span>U-Net</span>
-                                <span>PatchGAN</span>
-                                <span>PyTorch</span>
-                                <span>OpenCV</span>
-                                <span>Google Colab</span>
-                                <span>clDice</span>
-                                <span>Python</span>
-                            </div>
-                            <div class="project-links">
-                                <span class="project-status-muted">In development</span>
-                            </div>
-                        </div>
-                    </article>
-
                     <!-- 22. ReviewForge (in progress) -->
                     <article class="project-card project-card-wip" data-category="ia web">
                         <div class="project-content">
@@ -970,8 +997,8 @@
         </div>
     </footer>
 
-    <script src="gallery-data.en.js?v=2"></script>
-    <script src="project-details.en.js?v=2"></script>
+    <script src="gallery-data.en.js?v=3"></script>
+    <script src="project-details.en.js?v=3"></script>
     <script src="script.js?v=24"></script>
 </body>
 </html>

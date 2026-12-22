@@ -812,70 +812,6 @@ window.PROJECT_DETAILS = {
         ]
     },
 
-    "rihla": {
-        stats: [
-            { value: "5 / 5", label: "Challenge levels completed" },
-            { value: "3", label: "Languages (FR, EN, AR)" },
-            { value: "99.99%", label: "mAP50 of the plate detector (test)" },
-            { value: "82", label: "PHP test functions" }
-        ],
-        context: [
-            "Rihla is a regional carpooling platform between Moroccan cities, built for subject 3 of the PFE Challenge by Education Media Company. A driver publishes a trip with several stops, and a passenger can book only the part of the road they need.",
-            "The core difficulty is the segments. A trip from Casablanca to Marrakech with a stop in the middle is really two segments: seats are counted for each one, a seat freed on the first part can be sold again, and a passenger pays only for the segments they travel.",
-            "Around this core, the platform adds the OSRM road route on a Leaflet map, a price suggestion made by a small Python machine learning service, an automatic check of vehicle photos, ratings after a trip, and an interface in French, English and Arabic.",
-            "All data shown in the screenshots is fictional demo data."
-        ],
-        objectives: [
-            "Let a driver publish a trip with stops and let passengers book a segment",
-            "Never sell more seats than the car has, even with simultaneous bookings",
-            "Show the real road route and price each portion of the trip fairly",
-            "Suggest a price per seat with a machine learning model",
-            "Check vehicle photos automatically with a local model",
-            "Offer a complete interface in French, English and Arabic"
-        ],
-        features: [
-            "Trips with stops: each passenger pays the sum of the segment prices they travel",
-            "Seats counted per segment, so a seat freed on one part of the road can be sold again",
-            "Pessimistic write lock when booking to prevent overbooking",
-            "Road route drawn with OSRM on a Leaflet map, with Nominatim geocoding",
-            "Refund policy: 100% more than 24 h before, 50% between 24 h and 2 h, 0% after; a driver cancellation refunds 100%",
-            "Reviews only after a completed trip: the passenger rates the driver and the driver rates each passenger",
-            "One account with a passenger mode and a driver mode",
-            "Vehicle photos and registration card required before publishing",
-            "Interface in French, English and Arabic with right-to-left layout",
-            "Docker setup, an INSTALL guide and 82 PHP test functions"
-        ],
-        architecture: [
-            { label: "Web application", text: "Symfony 7.4 on PHP 8.2 with Doctrine and MySQL. Twig templates with AssetMapper and Stimulus / Turbo for the interactions." },
-            { label: "Maps", text: "Leaflet for the map, OSRM for the road route and the distance, Nominatim for geocoding. If OSRM is unavailable, a straight line multiplied by 1.25 is used instead." },
-            { label: "Price suggestion", text: "A Python service with a Random Forest (scikit-learn) suggests a price per seat. It is trained on 8,000 simulated trips plus the real segments from the database, with a mean absolute error of 7.4 MAD on the simulated set. If the service is down, the platform falls back to a distance-based estimate." },
-            { label: "Vehicle photo check", text: "A chain of checks: simple image heuristics, then a local model with YOLOv8n to detect the car and EasyOCR to read the plate and the registration card. A Moroccan plate detector fine-tuned from YOLOv8n reaches an mAP50 of 99.99% on its test set. An OpenAI model can optionally take over if a key is set." },
-            { label: "Business rules", text: "Documented in a decisions file: segment seat counting, portion pricing, locking, refund policy, reviews and the driver start and arrival confirmation." },
-            { label: "Quality", text: "82 PHP test functions cover the refund policy, seat calculation, booking service and the OSRM and Nominatim clients. The project runs with Docker." }
-        ],
-        sections: [
-            { title: "Home page", text: "The home page shows a map of Morocco and the entry to search a trip. Search, booking and the driver space are reachable from the top bar.", images: ["01-carte-accueil"] },
-            { title: "Searching a trip", text: "The passenger chooses a departure, an arrival and a date. Trips that go through both cities are found, even if the driver's trip is longer.", images: ["02-recherche-trajets"] },
-            { title: "Trip details", text: "The page shows the road route on the map, the stops and the price of each segment. The seats left depend on the segment the passenger picks.", images: ["03-detail-trajet"] },
-            { title: "Passenger bookings", text: "A passenger follows their bookings and can cancel them. The refund depends on how long before the departure the cancellation is made.", images: ["04-reservations"] },
-            { title: "Driver space", text: "The driver sees their trips, the bookings received and the vehicles registered. The same account can switch between passenger and driver mode.", images: ["05-espace-conducteur"] },
-            { title: "Publishing a trip", text: "A trip is published with its stops and its price. A price suggestion is offered; without the Python service it falls back to a distance-based estimate.", images: ["06-publier-trajet"] },
-            { title: "Arabic interface", text: "The whole interface is also available in Arabic with a right-to-left layout, next to French and English.", images: ["07-interface-arabe"] }
-        ],
-        challenges: [
-            { title: "Seats per segment", text: "A seat is not just taken or free: it depends on the part of the road. Counting seats segment by segment, and locking the write when booking, is what prevents overbooking." },
-            { title: "A fair price for a portion", text: "A passenger who travels only a part of the road pays the sum of the segment prices, not the whole trip." },
-            { title: "A useful ML model with little real data", text: "There are few real trips yet, so the price model is trained mostly on simulated data and the real segments. Its error on simulated data says little about real use, and the project says so." },
-            { title: "A demo that does not depend on the cloud", text: "The vehicle check works offline with YOLOv8n and EasyOCR, and a cloud model is only an option." }
-        ],
-        learnings: [
-            "Modeling business rules (segments, refunds, reviews) and testing them",
-            "Handling concurrency with a pessimistic lock",
-            "Combining a Symfony application with a Python ML service and falling back cleanly when it is down",
-            "Fine-tuning a YOLOv8n detector and building a multilingual, right-to-left interface"
-        ]
-    },
-
     "marketgen-ai": {
         stats: [
             { value: "6", label: "Explainable score criteria" },
@@ -934,6 +870,79 @@ window.PROJECT_DETAILS = {
             "Designing an AI product that degrades gracefully without an API key",
             "Building a full-stack app with Next.js, Prisma and a Python microservice",
             "Being honest about what simulated training data can and cannot prove"
+        ]
+    },
+
+    "rihla": {
+        stats: [
+            { value: "5 / 5", label: "Challenge levels completed" },
+            { value: "99.99%", label: "mAP50 of the plate detector (test set)" },
+            { value: "82", label: "PHP test functions" },
+            { value: "3", label: "Languages (FR, EN, AR)" }
+        ],
+        context: [
+            "Rihla is a regional carpooling platform between Moroccan cities, built for subject 3 of the PFE Challenge by Education Media Company. A driver publishes a trip with several stops, and a passenger books only the portion of the road they need and pays only for it.",
+            "The core difficulty is the segments. A trip from Agadir to Marrakech with a stop in Essaouira is really two segments: seats are counted for each one, a seat freed on the first part can be sold again, and the price of a portion is the sum of its segment prices.",
+            "Around this core, the platform covers the whole journey: search, booking, refunds, reviews after the trip, a driver space, a price suggestion made by a machine learning model, and a strict vehicle check by an AI service that compares the plate on the car photo, the plate typed by the driver and the number on the registration card.",
+            "The screenshots show the real application running locally with demo data (fictional accounts, in French). The vehicle photos of the AI check are fictional demo data, and the payment is simulated: no real payment is made."
+        ],
+        objectives: [
+            "Let a driver publish a trip with stops and let passengers book a portion of it",
+            "Never sell more seats than the car has, even with simultaneous bookings",
+            "Show the real road route and price each portion fairly",
+            "Suggest a price per seat with a machine learning model, without ever imposing it",
+            "Check that a vehicle is real and consistent with its registration card before it can be used",
+            "Build trust with reviews on both sides, only after a completed trip",
+            "Offer the whole interface in French, English and Arabic"
+        ],
+        features: [
+            "Search by departure, arrival, date and number of seats: trips that go through both cities are found, even when the driver's trip is longer",
+            "Trips with stops: each passenger pays the sum of the segment prices they travel, and seats are counted per segment",
+            "Pessimistic write lock when booking, so two simultaneous bookings cannot take the same seat",
+            "Road route drawn with OSRM on a Leaflet map, with Nominatim geocoding; a straight line multiplied by 1.25 is the fallback",
+            "Simulated payment with a reference, and a refund policy: 100% more than 24 h before, 50% between 24 h and 2 h, 0% after; a driver cancellation refunds 100%",
+            "Driver confirms the departure and the arrival of the trip; reviews open once the trip is completed",
+            "Reviews on both sides: the passenger rates the driver and the driver rates each passenger, with a public profile showing the average and the comments",
+            "One account with a passenger mode and a driver mode",
+            "Price suggestion per segment by a Random Forest, applied in one click and never imposed",
+            "AI vehicle check: front and rear photos, plate read on the rear photo, registration card recto and verso",
+            "Optional ID card (CNIE) and driving licence photos in the profile, kept private",
+            "Interface in French, English and Arabic with right-to-left layout, Docker setup and an INSTALL guide"
+        ],
+        architecture: [
+            { label: "Web application", text: "Symfony 7.4 on PHP 8.2 with Doctrine and MySQL. Twig templates with AssetMapper and Stimulus / Turbo for the interactions. A single account switches between passenger and driver modes." },
+            { label: "Booking rules", text: "Seats are a stock per segment, not per trip. Booking runs in a transaction with a pessimistic write lock on the trip, and free seats are recomputed per segment while the lock is held. The refund policy and the seat calculator are separate domain classes covered by tests." },
+            { label: "Maps", text: "Leaflet for the map, OSRM for the road route and the distance, Nominatim for geocoding. Results are cached, and the publication never depends on these APIs." },
+            { label: "Price suggestion", text: "A small Python service (port 5001) with a Random Forest from scikit-learn, trained on 8,000 simulated segments plus the real segments of the database (weighted 3 times). Mean absolute error of 7.4 MAD on the simulated hold-out set. If the service is down, slow or inconsistent, Symfony falls back to 0.33 MAD per km and says so." },
+            { label: "Vehicle check", text: "The same Python service exposes /validate-vehicle. Backends in order: an optional OpenAI model, then local models (YOLOv8n for the car, a fine-tuned YOLOv8n for the plate, EasyOCR for the text), then simple image rules. Symfony is strict: without the AI service, no vehicle photo is accepted." },
+            { label: "Plate detector", text: "YOLOv8n fine-tuned on a public CC0 dataset of 1,596 photos of Moroccan plates (1,278 train, 159 validation, 159 test), 30 epochs at 512 px. Test set: precision 99.2%, recall 100%, mAP50 99.99%, mAP50-95 83.3%." },
+            { label: "Quality", text: "82 PHP test functions cover the refund policy, seat calculation, booking service, OSRM and Nominatim clients, the price suggester, the registration match and the vision checker, plus Python tests for the ML service." }
+        ],
+        sections: [
+            { title: "Home and search", text: "The home page shows the map and the search form. The passenger picks a departure, an arrival, a date and a number of seats, and gets the offers that go through both cities.", images: ["01-carte-accueil", "02-recherche-trajets"] },
+            { title: "Trip details: stops, segments and price", text: "The page draws the road route on the map, lists the stops with their times and shows the price and the free seats of each segment. The passenger picks where to get on and off, and the total is the sum of the segments they travel.", images: ["03-detail-trajet-segments"] },
+            { title: "Bookings, refunds and reviews", text: "Passengers follow their bookings and cancel them, with a refund that depends on the time left before departure. After a completed trip, they can rate the driver with stars and a comment, and the driver can rate each passenger. Ratings feed the public profile.", images: ["04-reservations-passager", "05-avis-apres-trajet", "06-profil-public-et-avis"] },
+            { title: "Driver space", text: "The driver sees their trips, the seats booked and the expected revenue. On each trip, the passengers are listed with their portion and their phone number, and the driver confirms the departure and then the arrival. Only then do reviews open.", images: ["07-espace-conducteur", "08-trajet-conducteur-passagers"] },
+            { title: "Publishing a trip with a suggested price", text: "The driver picks a vehicle, the stops and the times. For each segment, the model suggests a price with a range and the estimated distance, applied in one click. The driver stays free to type another price.", images: ["09-publier-prix-conseille"] },
+            { title: "AI check of the vehicle", text: "To add a vehicle, the driver gives the brand, model and plate, front and rear photos and both sides of the registration card. If the plate typed does not match the number read on the card, the vehicle is refused with a clear message. When everything is consistent, it is added to the list.", images: ["10-vehicule-refuse-par-ia", "11-vehicule-accepte"] },
+            { title: "How the vehicle check works", text: "The service checks that the front and rear photos show a real car, locates the plate on the rear photo with the fine-tuned detector, reads it with EasyOCR and compares it with the plate typed by the driver. It then reads the registration card and compares the number again. The Arabic letter of a Moroccan plate cannot be read by the Latin OCR, so the digits and the region code are compared. The brand only raises a warning.", images: ["12-controle-ia-du-vehicule-en"] },
+            { title: "The plate detector", text: "YOLOv8n pre-trained on COCO finds cars but has no plate class. It was fine-tuned on a public dataset of Moroccan plates. The curves show the losses going down over 30 epochs while precision, recall and mAP50 reach about 1.0 on validation. The dataset is homogeneous, so a high score here does not guarantee the same result on any photo.", images: ["13-detecteur-plaques-entrainement"] },
+            { title: "Profile and identity documents", text: "The profile holds the name, the phone number, a short presentation, and optional photos of the ID card (CNIE) and of the driving licence, recto and verso. They stay private on the account. They are stored but not analysed by the AI.", images: ["14-compte-cnie-permis"] },
+            { title: "Three languages, right to left", text: "The whole interface switches between French, English and Arabic, and the Arabic version mirrors the layout from right to left.", images: ["15-interface-arabe"] }
+        ],
+        challenges: [
+            { title: "Seats per segment", text: "A seat is not just taken or free: it depends on the part of the road. Counting seats per segment and locking the write when booking is what prevents overbooking." },
+            { title: "Trusting a vehicle without a human", text: "Checking a car, a plate and a registration card automatically needs several models working together. The result is strict where it is reliable (plate against card) and only a warning where it is not (the brand read by OCR)." },
+            { title: "Reading Moroccan plates", text: "The central letter of a Moroccan plate is Arabic and the OCR reads Latin text. A dedicated plate detector localizes the plate first, and the comparison uses the digits and the region code." },
+            { title: "A useful price model with little real data", text: "There are few real trips yet, so the model is trained mostly on simulated data. Its error measures how well it follows the documented rules, not the market, and the project says so." },
+            { title: "A demo that does not depend on the cloud", text: "The vehicle check and the price suggestion run locally. An OpenAI model is only an option." }
+        ],
+        learnings: [
+            "Modeling business rules (segments, refunds, reviews) and testing them",
+            "Handling concurrency with a pessimistic lock",
+            "Combining object detection, OCR and business rules in a single check",
+            "Fine-tuning a YOLOv8n detector on a public dataset and reading its metrics honestly",
+            "Connecting a Symfony application to a Python ML service with a clean fallback"
         ]
     },
 

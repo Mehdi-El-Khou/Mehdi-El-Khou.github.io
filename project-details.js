@@ -812,70 +812,6 @@ window.PROJECT_DETAILS = {
         ]
     },
 
-    "rihla": {
-        stats: [
-            { value: "5 / 5", label: "Niveaux du challenge réalisés" },
-            { value: "3", label: "Langues (FR, EN, AR)" },
-            { value: "99,99 %", label: "mAP50 du détecteur de plaques (test)" },
-            { value: "82", label: "Fonctions de test PHP" }
-        ],
-        context: [
-            "Rihla est une plateforme de covoiturage régional entre villes marocaines, réalisée pour le sujet 3 du PFE Challenge d'Education Media Company. Un conducteur publie un trajet avec plusieurs étapes, et un passager peut réserver seulement la partie de route dont il a besoin.",
-            "La difficulté centrale, ce sont les segments. Un trajet de Casablanca à Marrakech avec une étape au milieu forme en réalité deux segments : les places sont comptées pour chacun, une place libérée sur la première partie peut être revendue, et un passager ne paie que les segments qu'il parcourt.",
-            "Autour de ce cœur, la plateforme ajoute l'itinéraire routier OSRM sur une carte Leaflet, une suggestion de prix par un petit service Python de machine learning, un contrôle automatique des photos du véhicule, des avis après un trajet et une interface en français, anglais et arabe.",
-            "Toutes les données visibles sur les captures sont des données de démonstration fictives."
-        ],
-        objectives: [
-            "Permettre à un conducteur de publier un trajet avec étapes et aux passagers de réserver un segment",
-            "Ne jamais vendre plus de places que la voiture n'en a, même avec des réservations simultanées",
-            "Afficher l'itinéraire routier réel et tarifer équitablement chaque portion du trajet",
-            "Suggérer un prix par place avec un modèle de machine learning",
-            "Contrôler automatiquement les photos du véhicule avec un modèle local",
-            "Proposer une interface complète en français, anglais et arabe"
-        ],
-        features: [
-            "Trajets avec étapes : chaque passager paie la somme des prix des segments qu'il parcourt",
-            "Places comptées par segment, une place libérée sur une partie de la route peut être revendue",
-            "Verrou d'écriture pessimiste à la réservation pour empêcher la survente",
-            "Itinéraire dessiné avec OSRM sur une carte Leaflet, géocodage avec Nominatim",
-            "Politique de remboursement : 100 % à plus de 24 h, 50 % entre 24 h et 2 h, 0 % après ; une annulation par le conducteur rembourse 100 %",
-            "Avis seulement après un trajet terminé : le passager note le conducteur et le conducteur note chaque passager",
-            "Un seul compte avec un mode passager et un mode conducteur",
-            "Photos du véhicule et carte grise exigées avant la publication",
-            "Interface en français, anglais et arabe avec affichage de droite à gauche",
-            "Configuration Docker, guide INSTALL et 82 fonctions de test PHP"
-        ],
-        architecture: [
-            { label: "Application web", text: "Symfony 7.4 sur PHP 8.2 avec Doctrine et MySQL. Gabarits Twig avec AssetMapper et Stimulus / Turbo pour les interactions." },
-            { label: "Cartes", text: "Leaflet pour la carte, OSRM pour l'itinéraire et la distance, Nominatim pour le géocodage. Si OSRM est indisponible, une ligne droite multipliée par 1,25 est utilisée à la place." },
-            { label: "Suggestion de prix", text: "Un service Python avec une forêt aléatoire (scikit-learn) suggère un prix par place. Il est entraîné sur 8 000 trajets simulés plus les vrais segments de la base, avec une erreur absolue moyenne de 7,4 MAD sur le jeu simulé. Si le service est arrêté, la plateforme revient à une estimation basée sur la distance." },
-            { label: "Contrôle des photos", text: "Une chaîne de contrôles : heuristiques simples sur l'image, puis un modèle local avec YOLOv8n pour détecter la voiture et EasyOCR pour lire la plaque et la carte grise. Un détecteur de plaques marocaines affiné à partir de YOLOv8n atteint un mAP50 de 99,99 % sur son jeu de test. Un modèle OpenAI peut prendre le relais en option si une clé est définie." },
-            { label: "Règles métier", text: "Documentées dans un fichier de décisions : comptage des places par segment, tarification par portion, verrouillage, remboursement, avis et confirmation du départ et de l'arrivée par le conducteur." },
-            { label: "Qualité", text: "82 fonctions de test PHP couvrent la politique de remboursement, le calcul des places, le service de réservation et les clients OSRM et Nominatim. Le projet se lance avec Docker." }
-        ],
-        sections: [
-            { title: "Page d'accueil", text: "La page d'accueil affiche une carte du Maroc et l'entrée pour chercher un trajet. La recherche, la réservation et l'espace conducteur sont accessibles depuis la barre du haut.", images: ["01-carte-accueil"] },
-            { title: "Rechercher un trajet", text: "Le passager choisit un départ, une arrivée et une date. Les trajets qui passent par les deux villes sont trouvés, même si le trajet du conducteur est plus long.", images: ["02-recherche-trajets"] },
-            { title: "Détail d'un trajet", text: "La page montre l'itinéraire sur la carte, les étapes et le prix de chaque segment. Les places restantes dépendent du segment choisi par le passager.", images: ["03-detail-trajet"] },
-            { title: "Réservations du passager", text: "Un passager suit ses réservations et peut les annuler. Le remboursement dépend du temps restant avant le départ au moment de l'annulation.", images: ["04-reservations"] },
-            { title: "Espace conducteur", text: "Le conducteur voit ses trajets, les réservations reçues et les véhicules enregistrés. Le même compte peut passer du mode passager au mode conducteur.", images: ["05-espace-conducteur"] },
-            { title: "Publier un trajet", text: "Un trajet est publié avec ses étapes et son prix. Une suggestion de prix est proposée ; sans le service Python, elle revient à une estimation basée sur la distance.", images: ["06-publier-trajet"] },
-            { title: "Interface en arabe", text: "Toute l'interface est aussi disponible en arabe avec un affichage de droite à gauche, à côté du français et de l'anglais.", images: ["07-interface-arabe"] }
-        ],
-        challenges: [
-            { title: "Les places par segment", text: "Une place n'est pas seulement prise ou libre : cela dépend de la partie de la route. Compter les places segment par segment et verrouiller l'écriture à la réservation évite la survente." },
-            { title: "Un prix juste pour une portion", text: "Un passager qui ne fait qu'une partie de la route paie la somme des prix des segments, pas le trajet entier." },
-            { title: "Un modèle ML utile avec peu de données réelles", text: "Il y a encore peu de vrais trajets, donc le modèle de prix est entraîné surtout sur des données simulées et les vrais segments. Son erreur sur données simulées dit peu de choses sur l'usage réel, et le projet l'indique." },
-            { title: "Une démo qui ne dépend pas du cloud", text: "Le contrôle du véhicule fonctionne hors ligne avec YOLOv8n et EasyOCR, et un modèle cloud n'est qu'une option." }
-        ],
-        learnings: [
-            "Modéliser des règles métier (segments, remboursements, avis) et les tester",
-            "Gérer la concurrence avec un verrou pessimiste",
-            "Associer une application Symfony à un service ML Python avec un repli propre en cas d'arrêt",
-            "Affiner un détecteur YOLOv8n et construire une interface multilingue de droite à gauche"
-        ]
-    },
-
     "marketgen-ai": {
         stats: [
             { value: "6", label: "Critères du score explicable" },
@@ -934,6 +870,79 @@ window.PROJECT_DETAILS = {
             "Concevoir un produit d'IA qui se dégrade proprement sans clé d'API",
             "Construire une application full-stack avec Next.js, Prisma et un microservice Python",
             "Rester honnête sur ce que des données d'entraînement simulées peuvent ou non prouver"
+        ]
+    },
+
+    "rihla": {
+        stats: [
+            { value: "5 / 5", label: "Niveaux du challenge réalisés" },
+            { value: "99,99 %", label: "mAP50 du détecteur de plaques (test)" },
+            { value: "82", label: "Fonctions de test PHP" },
+            { value: "3", label: "Langues (FR, EN, AR)" }
+        ],
+        context: [
+            "Rihla est une plateforme de covoiturage régional entre villes marocaines, réalisée pour le sujet 3 du PFE Challenge d'Education Media Company. Un conducteur publie un trajet avec plusieurs étapes, et un passager réserve seulement la portion de route dont il a besoin et ne paie que celle-ci.",
+            "La difficulté centrale, ce sont les segments. Un trajet d'Agadir à Marrakech avec une étape à Essaouira forme en réalité deux segments : les places sont comptées pour chacun, une place libérée sur la première partie peut être revendue, et le prix d'une portion est la somme des prix de ses segments.",
+            "Autour de ce cœur, la plateforme couvre tout le parcours : recherche, réservation, remboursements, avis après le trajet, espace conducteur, suggestion de prix par un modèle de machine learning, et un contrôle strict du véhicule par un service IA qui compare la plaque de la photo, la plaque saisie par le conducteur et le numéro de la carte grise.",
+            "Les captures montrent la vraie application lancée en local avec des données de démonstration (comptes fictifs, en français). Les photos de véhicule du contrôle IA sont fictives, et le paiement est simulé : aucun paiement réel n'est effectué."
+        ],
+        objectives: [
+            "Permettre à un conducteur de publier un trajet avec étapes et aux passagers d'en réserver une portion",
+            "Ne jamais vendre plus de places que la voiture n'en a, même avec des réservations simultanées",
+            "Afficher l'itinéraire routier réel et tarifer chaque portion équitablement",
+            "Suggérer un prix par place avec un modèle de machine learning, sans jamais l'imposer",
+            "Vérifier qu'un véhicule est réel et cohérent avec sa carte grise avant de l'utiliser",
+            "Créer la confiance avec des avis des deux côtés, seulement après un trajet terminé",
+            "Proposer toute l'interface en français, anglais et arabe"
+        ],
+        features: [
+            "Recherche par départ, arrivée, date et nombre de places : les trajets qui passent par les deux villes sont trouvés, même si le trajet du conducteur est plus long",
+            "Trajets avec étapes : chaque passager paie la somme des prix des segments qu'il parcourt, et les places sont comptées par segment",
+            "Verrou d'écriture pessimiste à la réservation : deux réservations simultanées ne peuvent pas prendre la même place",
+            "Itinéraire dessiné avec OSRM sur une carte Leaflet, géocodage avec Nominatim ; une ligne droite multipliée par 1,25 sert de repli",
+            "Paiement simulé avec une référence, et politique de remboursement : 100 % à plus de 24 h, 50 % entre 24 h et 2 h, 0 % après ; une annulation par le conducteur rembourse 100 %",
+            "Le conducteur confirme le départ puis l'arrivée du trajet ; les avis s'ouvrent une fois le trajet terminé",
+            "Avis des deux côtés : le passager note le conducteur et le conducteur note chaque passager, avec un profil public qui montre la moyenne et les commentaires",
+            "Un seul compte avec un mode passager et un mode conducteur",
+            "Suggestion de prix par segment avec une forêt aléatoire, appliquée en un clic et jamais imposée",
+            "Contrôle IA du véhicule : photos avant et arrière, plaque lue sur la photo arrière, carte grise recto et verso",
+            "Photos facultatives de la CNIE et du permis de conduire dans le profil, gardées privées",
+            "Interface en français, anglais et arabe avec affichage de droite à gauche, configuration Docker et guide INSTALL"
+        ],
+        architecture: [
+            { label: "Application web", text: "Symfony 7.4 sur PHP 8.2 avec Doctrine et MySQL. Gabarits Twig avec AssetMapper et Stimulus / Turbo pour les interactions. Un seul compte bascule entre les modes passager et conducteur." },
+            { label: "Règles de réservation", text: "Les places sont un stock par segment, pas par trajet. La réservation se fait dans une transaction avec un verrou d'écriture pessimiste sur le trajet, et les places libres sont recalculées par segment pendant le verrou. La politique de remboursement et le calcul des places sont des classes de domaine séparées, couvertes par des tests." },
+            { label: "Cartes", text: "Leaflet pour la carte, OSRM pour l'itinéraire et la distance, Nominatim pour le géocodage. Les résultats sont mis en cache, et la publication ne dépend jamais de ces API." },
+            { label: "Suggestion de prix", text: "Un petit service Python (port 5001) avec une forêt aléatoire scikit-learn, entraîné sur 8 000 segments simulés plus les vrais segments de la base (pondérés 3 fois). Erreur absolue moyenne de 7,4 MAD sur le jeu simulé mis de côté. Si le service est arrêté, lent ou incohérent, Symfony revient à 0,33 MAD par km et le dit." },
+            { label: "Contrôle du véhicule", text: "Le même service Python expose /validate-vehicle. Les moteurs, dans l'ordre : un modèle OpenAI optionnel, puis des modèles locaux (YOLOv8n pour la voiture, un YOLOv8n affiné pour la plaque, EasyOCR pour le texte), puis de simples règles sur l'image. Symfony est strict : sans le service IA, aucune photo de véhicule n'est acceptée." },
+            { label: "Détecteur de plaques", text: "YOLOv8n affiné sur un jeu public CC0 de 1 596 photos de plaques marocaines (1 278 en entraînement, 159 en validation, 159 en test), 30 époques à 512 px. Sur le jeu de test : précision 99,2 %, rappel 100 %, mAP50 99,99 %, mAP50-95 83,3 %." },
+            { label: "Qualité", text: "82 fonctions de test PHP couvrent la politique de remboursement, le calcul des places, le service de réservation, les clients OSRM et Nominatim, le suggéreur de prix, la correspondance d'immatriculation et le contrôle visuel, plus des tests Python pour le service ML." }
+        ],
+        sections: [
+            { title: "Accueil et recherche", text: "La page d'accueil affiche la carte et le formulaire de recherche. Le passager choisit un départ, une arrivée, une date et un nombre de places, et obtient les offres qui passent par les deux villes.", images: ["01-carte-accueil", "02-recherche-trajets"] },
+            { title: "Détail du trajet : étapes, segments et prix", text: "La page dessine l'itinéraire sur la carte, liste les étapes avec leurs horaires et affiche le prix et les places libres de chaque segment. Le passager choisit où monter et descendre, et le total est la somme des segments qu'il parcourt.", images: ["03-detail-trajet-segments"] },
+            { title: "Réservations, remboursements et avis", text: "Les passagers suivent leurs réservations et peuvent les annuler, avec un remboursement qui dépend du temps restant avant le départ. Après un trajet terminé, ils peuvent noter le conducteur avec des étoiles et un commentaire, et le conducteur peut noter chaque passager. Les notes alimentent le profil public.", images: ["04-reservations-passager", "05-avis-apres-trajet", "06-profil-public-et-avis"] },
+            { title: "Espace conducteur", text: "Le conducteur voit ses trajets, les places réservées et les recettes prévues. Sur chaque trajet, les passagers sont listés avec leur portion et leur téléphone, et le conducteur confirme le départ puis l'arrivée. Les avis ne s'ouvrent qu'ensuite.", images: ["07-espace-conducteur", "08-trajet-conducteur-passagers"] },
+            { title: "Publier un trajet avec un prix conseillé", text: "Le conducteur choisit un véhicule, les étapes et les horaires. Pour chaque segment, le modèle suggère un prix avec une fourchette et la distance estimée, appliqué en un clic. Le conducteur reste libre de saisir un autre prix.", images: ["09-publier-prix-conseille"] },
+            { title: "Contrôle IA du véhicule", text: "Pour ajouter un véhicule, le conducteur donne la marque, le modèle et la plaque, les photos avant et arrière et les deux faces de la carte grise. Si la plaque saisie ne correspond pas au numéro lu sur la carte, le véhicule est refusé avec un message clair. Quand tout est cohérent, il est ajouté à la liste.", images: ["10-vehicule-refuse-par-ia", "11-vehicule-accepte"] },
+            { title: "Comment fonctionne le contrôle du véhicule", text: "Le service vérifie que les photos avant et arrière montrent une vraie voiture, localise la plaque sur la photo arrière avec le détecteur affiné, la lit avec EasyOCR et la compare à la plaque saisie par le conducteur. Il lit ensuite la carte grise et compare de nouveau le numéro. La lettre arabe d'une plaque marocaine ne peut pas être lue par l'OCR latin, donc ce sont les chiffres et le code de région qui sont comparés. La marque ne déclenche qu'un avertissement.", images: ["12-controle-ia-du-vehicule-fr"] },
+            { title: "Le détecteur de plaques", text: "YOLOv8n pré-entraîné sur COCO trouve les voitures mais n'a pas de classe plaque. Il a été affiné sur un jeu public de plaques marocaines. Les courbes montrent les pertes qui baissent sur 30 époques, alors que la précision, le rappel et le mAP50 atteignent environ 1,0 en validation. Le jeu est homogène : un score élevé ici ne garantit pas le même résultat sur n'importe quelle photo.", images: ["13-detecteur-plaques-entrainement"] },
+            { title: "Profil et pièces d'identité", text: "Le profil contient le nom, le téléphone, une courte présentation, et des photos facultatives de la CNIE et du permis de conduire, recto et verso. Elles restent privées sur le compte. Elles sont enregistrées mais pas analysées par l'IA.", images: ["14-compte-cnie-permis"] },
+            { title: "Trois langues, de droite à gauche", text: "Toute l'interface bascule entre le français, l'anglais et l'arabe, et la version arabe inverse la mise en page de droite à gauche.", images: ["15-interface-arabe"] }
+        ],
+        challenges: [
+            { title: "Les places par segment", text: "Une place n'est pas seulement prise ou libre : cela dépend de la partie de la route. Compter les places par segment et verrouiller l'écriture à la réservation évite la survente." },
+            { title: "Faire confiance à un véhicule sans humain", text: "Contrôler automatiquement une voiture, une plaque et une carte grise demande plusieurs modèles qui travaillent ensemble. Le résultat est strict là où c'est fiable (plaque contre carte) et seulement un avertissement là où ça ne l'est pas (la marque lue par OCR)." },
+            { title: "Lire les plaques marocaines", text: "La lettre centrale d'une plaque marocaine est arabe et l'OCR lit le texte latin. Un détecteur de plaques dédié localise d'abord la plaque, et la comparaison porte sur les chiffres et le code de région." },
+            { title: "Un modèle de prix utile avec peu de données réelles", text: "Il y a encore peu de vrais trajets, donc le modèle est entraîné surtout sur des données simulées. Son erreur mesure la fidélité aux règles documentées, pas le marché, et le projet l'indique." },
+            { title: "Une démo qui ne dépend pas du cloud", text: "Le contrôle du véhicule et la suggestion de prix tournent en local. Un modèle OpenAI n'est qu'une option." }
+        ],
+        learnings: [
+            "Modéliser des règles métier (segments, remboursements, avis) et les tester",
+            "Gérer la concurrence avec un verrou pessimiste",
+            "Combiner détection d'objets, OCR et règles métier dans un seul contrôle",
+            "Affiner un détecteur YOLOv8n sur un jeu public et lire honnêtement ses métriques",
+            "Relier une application Symfony à un service ML Python avec un repli propre"
         ]
     },
 

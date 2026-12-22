@@ -437,7 +437,7 @@
                                 <span class="project-date">Dec. 2026</span>
                             </div>
                             <h3>Rihla – Carpooling between Moroccan cities</h3>
-                            <p>Regional carpooling platform between Moroccan cities (subject 3 of the PFE Challenge by Education Media Company). Trips have stops: each passenger pays only for the segments they travel, and seats are counted segment by segment with a write lock to prevent overbooking. The Symfony 7.4 application shows the OSRM road route on a Leaflet map. A Python service suggests a price per seat with a Random Forest trained mostly on simulated data, and vehicle photos are checked locally with YOLOv8n, EasyOCR and a Moroccan plate detector fine-tuned from YOLOv8n (mAP50 of 99.99% on its test set). The interface is available in French, English and Arabic (RTL).</p>
+                            <p>Regional carpooling platform between Moroccan cities (subject 3 of the PFE Challenge by Education Media Company). Trips have stops: each passenger pays only for the segments they travel, and seats are counted segment by segment with a write lock to prevent overbooking. The Symfony 7.4 application covers the whole journey: search, booking with a refund policy, driver space with departure and arrival confirmation, and two-way reviews, in French, English and Arabic (RTL). A Python service suggests a price per segment with a Random Forest trained mostly on simulated data, and checks each vehicle before it can be used: a YOLOv8n plate detector fine-tuned on 1,596 Moroccan plates (mAP50 of 99.99% on its test set) and EasyOCR compare the plate on the photo, the plate typed and the registration card.</p>
                             <div class="project-tech">
                                 <span>Symfony 7.4</span>
                                 <span>PHP 8.2</span>
@@ -997,8 +997,8 @@
         </div>
     </footer>
 
-    <script src="gallery-data.en.js?v=3"></script>
-    <script src="project-details.en.js?v=3"></script>
+    <script src="gallery-data.en.js?v=4"></script>
+    <script src="project-details.en.js?v=4"></script>
     <script src="script.js?v=24"></script>
 </body>
 </html>

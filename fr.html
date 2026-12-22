@@ -437,7 +437,7 @@
                                 <span class="project-date">Déc. 2026</span>
                             </div>
                             <h3>Rihla – Covoiturage entre villes marocaines</h3>
-                            <p>Plateforme de covoiturage régional entre villes marocaines (sujet 3 du PFE Challenge d'Education Media Company). Les trajets ont des étapes : chaque passager ne paie que les segments qu'il parcourt, et les places sont comptées segment par segment avec un verrou d'écriture contre la survente. L'application Symfony 7.4 affiche l'itinéraire OSRM sur une carte Leaflet. Un service Python suggère un prix par place avec une forêt aléatoire entraînée surtout sur des données simulées, et les photos du véhicule sont contrôlées en local avec YOLOv8n, EasyOCR et un détecteur de plaques marocaines affiné à partir de YOLOv8n (mAP50 de 99,99 % sur son jeu de test). L'interface est disponible en français, anglais et arabe (RTL).</p>
+                            <p>Plateforme de covoiturage régional entre villes marocaines (sujet 3 du PFE Challenge d'Education Media Company). Les trajets ont des étapes : chaque passager ne paie que les segments qu'il parcourt, et les places sont comptées segment par segment avec un verrou d'écriture contre la survente. L'application Symfony 7.4 couvre tout le parcours : recherche, réservation avec politique de remboursement, espace conducteur avec confirmation du départ et de l'arrivée, et avis dans les deux sens, en français, anglais et arabe (RTL). Un service Python suggère un prix par segment avec une forêt aléatoire entraînée surtout sur des données simulées, et contrôle chaque véhicule avant son utilisation : un détecteur de plaques YOLOv8n affiné sur 1 596 plaques marocaines (mAP50 de 99,99 % sur son jeu de test) et EasyOCR comparent la plaque de la photo, la plaque saisie et la carte grise.</p>
                             <div class="project-tech">
                                 <span>Symfony 7.4</span>
                                 <span>PHP 8.2</span>
@@ -997,8 +997,8 @@
         </div>
     </footer>
 
-    <script src="gallery-data.js?v=5"></script>
-    <script src="project-details.js?v=4"></script>
+    <script src="gallery-data.js?v=6"></script>
+    <script src="project-details.js?v=5"></script>
     <script src="script.js?v=24"></script>
 </body>
 </html>

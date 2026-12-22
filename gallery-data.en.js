@@ -964,46 +964,6 @@ window.PROJECT_GALLERIES = {
       }
     ]
   },
-  "rihla": {
-    "cover": "images/projects/rihla/thumbs/03-detail-trajet.jpg",
-    "images": [
-      {
-        "src": "images/projects/rihla/01-carte-accueil.jpg",
-        "thumb": "images/projects/rihla/thumbs/01-carte-accueil.jpg",
-        "caption": "Home page with the road map"
-      },
-      {
-        "src": "images/projects/rihla/02-recherche-trajets.jpg",
-        "thumb": "images/projects/rihla/thumbs/02-recherche-trajets.jpg",
-        "caption": "Trip search"
-      },
-      {
-        "src": "images/projects/rihla/03-detail-trajet.jpg",
-        "thumb": "images/projects/rihla/thumbs/03-detail-trajet.jpg",
-        "caption": "Trip details with stops and segments"
-      },
-      {
-        "src": "images/projects/rihla/04-reservations.jpg",
-        "thumb": "images/projects/rihla/thumbs/04-reservations.jpg",
-        "caption": "Passenger bookings"
-      },
-      {
-        "src": "images/projects/rihla/05-espace-conducteur.jpg",
-        "thumb": "images/projects/rihla/thumbs/05-espace-conducteur.jpg",
-        "caption": "Driver dashboard"
-      },
-      {
-        "src": "images/projects/rihla/06-publier-trajet.jpg",
-        "thumb": "images/projects/rihla/thumbs/06-publier-trajet.jpg",
-        "caption": "Publishing a trip"
-      },
-      {
-        "src": "images/projects/rihla/07-interface-arabe.jpg",
-        "thumb": "images/projects/rihla/thumbs/07-interface-arabe.jpg",
-        "caption": "Arabic interface (right to left)"
-      }
-    ]
-  },
   "marketgen-ai": {
     "cover": "images/projects/marketgen-ai/thumbs/03-studio-ia.jpg",
     "images": [
@@ -1031,6 +991,86 @@ window.PROJECT_GALLERIES = {
         "src": "images/projects/marketgen-ai/05-calendrier-campagnes.jpg",
         "thumb": "images/projects/marketgen-ai/thumbs/05-calendrier-campagnes.jpg",
         "caption": "Editorial calendar and campaigns"
+      }
+    ]
+  },
+  "rihla": {
+    "cover": "images/projects/rihla/thumbs/12-controle-ia-du-vehicule-en.jpg",
+    "images": [
+      {
+        "src": "images/projects/rihla/01-carte-accueil.jpg",
+        "thumb": "images/projects/rihla/thumbs/01-carte-accueil.jpg",
+        "caption": "Home page with the road map"
+      },
+      {
+        "src": "images/projects/rihla/02-recherche-trajets.jpg",
+        "thumb": "images/projects/rihla/thumbs/02-recherche-trajets.jpg",
+        "caption": "Trip search"
+      },
+      {
+        "src": "images/projects/rihla/03-detail-trajet-segments.jpg",
+        "thumb": "images/projects/rihla/thumbs/03-detail-trajet-segments.jpg",
+        "caption": "Trip details: stops, segments and price of each portion"
+      },
+      {
+        "src": "images/projects/rihla/04-reservations-passager.jpg",
+        "thumb": "images/projects/rihla/thumbs/04-reservations-passager.jpg",
+        "caption": "Passenger bookings"
+      },
+      {
+        "src": "images/projects/rihla/05-avis-apres-trajet.jpg",
+        "thumb": "images/projects/rihla/thumbs/05-avis-apres-trajet.jpg",
+        "caption": "Review form, open only after a completed trip"
+      },
+      {
+        "src": "images/projects/rihla/06-profil-public-et-avis.jpg",
+        "thumb": "images/projects/rihla/thumbs/06-profil-public-et-avis.jpg",
+        "caption": "Public profile with rating and reviews"
+      },
+      {
+        "src": "images/projects/rihla/07-espace-conducteur.jpg",
+        "thumb": "images/projects/rihla/thumbs/07-espace-conducteur.jpg",
+        "caption": "Driver dashboard"
+      },
+      {
+        "src": "images/projects/rihla/08-trajet-conducteur-passagers.jpg",
+        "thumb": "images/projects/rihla/thumbs/08-trajet-conducteur-passagers.jpg",
+        "caption": "Driver view of a trip: passengers and departure confirmation"
+      },
+      {
+        "src": "images/projects/rihla/09-publier-prix-conseille.jpg",
+        "thumb": "images/projects/rihla/thumbs/09-publier-prix-conseille.jpg",
+        "caption": "Publishing a trip with the suggested price"
+      },
+      {
+        "src": "images/projects/rihla/10-vehicule-refuse-par-ia.jpg",
+        "thumb": "images/projects/rihla/thumbs/10-vehicule-refuse-par-ia.jpg",
+        "caption": "Vehicle refused: the typed plate does not match the registration card"
+      },
+      {
+        "src": "images/projects/rihla/11-vehicule-accepte.jpg",
+        "thumb": "images/projects/rihla/thumbs/11-vehicule-accepte.jpg",
+        "caption": "Vehicle accepted and added to the driver's list"
+      },
+      {
+        "src": "images/projects/rihla/12-controle-ia-du-vehicule-en.jpg",
+        "thumb": "images/projects/rihla/thumbs/12-controle-ia-du-vehicule-en.jpg",
+        "caption": "How the AI vehicle check works"
+      },
+      {
+        "src": "images/projects/rihla/13-detecteur-plaques-entrainement.jpg",
+        "thumb": "images/projects/rihla/thumbs/13-detecteur-plaques-entrainement.jpg",
+        "caption": "Fine-tuning of the plate detector (30 epochs)"
+      },
+      {
+        "src": "images/projects/rihla/14-compte-cnie-permis.jpg",
+        "thumb": "images/projects/rihla/thumbs/14-compte-cnie-permis.jpg",
+        "caption": "Profile with optional ID card and driving licence photos"
+      },
+      {
+        "src": "images/projects/rihla/15-interface-arabe.jpg",
+        "thumb": "images/projects/rihla/thumbs/15-interface-arabe.jpg",
+        "caption": "Arabic interface, right to left"
       }
     ]
   },

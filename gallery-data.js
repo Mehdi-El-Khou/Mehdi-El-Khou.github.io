@@ -964,46 +964,6 @@ window.PROJECT_GALLERIES = {
       }
     ]
   },
-  "rihla": {
-    "cover": "images/projects/rihla/thumbs/03-detail-trajet.jpg",
-    "images": [
-      {
-        "src": "images/projects/rihla/01-carte-accueil.jpg",
-        "thumb": "images/projects/rihla/thumbs/01-carte-accueil.jpg",
-        "caption": "Page d'accueil avec la carte"
-      },
-      {
-        "src": "images/projects/rihla/02-recherche-trajets.jpg",
-        "thumb": "images/projects/rihla/thumbs/02-recherche-trajets.jpg",
-        "caption": "Recherche de trajets"
-      },
-      {
-        "src": "images/projects/rihla/03-detail-trajet.jpg",
-        "thumb": "images/projects/rihla/thumbs/03-detail-trajet.jpg",
-        "caption": "Détail du trajet avec étapes et segments"
-      },
-      {
-        "src": "images/projects/rihla/04-reservations.jpg",
-        "thumb": "images/projects/rihla/thumbs/04-reservations.jpg",
-        "caption": "Réservations du passager"
-      },
-      {
-        "src": "images/projects/rihla/05-espace-conducteur.jpg",
-        "thumb": "images/projects/rihla/thumbs/05-espace-conducteur.jpg",
-        "caption": "Espace conducteur"
-      },
-      {
-        "src": "images/projects/rihla/06-publier-trajet.jpg",
-        "thumb": "images/projects/rihla/thumbs/06-publier-trajet.jpg",
-        "caption": "Publication d'un trajet"
-      },
-      {
-        "src": "images/projects/rihla/07-interface-arabe.jpg",
-        "thumb": "images/projects/rihla/thumbs/07-interface-arabe.jpg",
-        "caption": "Interface en arabe (de droite à gauche)"
-      }
-    ]
-  },
   "marketgen-ai": {
     "cover": "images/projects/marketgen-ai/thumbs/03-studio-ia.jpg",
     "images": [
@@ -1031,6 +991,86 @@ window.PROJECT_GALLERIES = {
         "src": "images/projects/marketgen-ai/05-calendrier-campagnes.jpg",
         "thumb": "images/projects/marketgen-ai/thumbs/05-calendrier-campagnes.jpg",
         "caption": "Calendrier éditorial et campagnes"
+      }
+    ]
+  },
+  "rihla": {
+    "cover": "images/projects/rihla/thumbs/12-controle-ia-du-vehicule-fr.jpg",
+    "images": [
+      {
+        "src": "images/projects/rihla/01-carte-accueil.jpg",
+        "thumb": "images/projects/rihla/thumbs/01-carte-accueil.jpg",
+        "caption": "Page d'accueil avec la carte"
+      },
+      {
+        "src": "images/projects/rihla/02-recherche-trajets.jpg",
+        "thumb": "images/projects/rihla/thumbs/02-recherche-trajets.jpg",
+        "caption": "Recherche de trajets"
+      },
+      {
+        "src": "images/projects/rihla/03-detail-trajet-segments.jpg",
+        "thumb": "images/projects/rihla/thumbs/03-detail-trajet-segments.jpg",
+        "caption": "Détail du trajet : étapes, segments et prix de chaque portion"
+      },
+      {
+        "src": "images/projects/rihla/04-reservations-passager.jpg",
+        "thumb": "images/projects/rihla/thumbs/04-reservations-passager.jpg",
+        "caption": "Réservations du passager"
+      },
+      {
+        "src": "images/projects/rihla/05-avis-apres-trajet.jpg",
+        "thumb": "images/projects/rihla/thumbs/05-avis-apres-trajet.jpg",
+        "caption": "Formulaire d'avis, ouvert seulement après un trajet terminé"
+      },
+      {
+        "src": "images/projects/rihla/06-profil-public-et-avis.jpg",
+        "thumb": "images/projects/rihla/thumbs/06-profil-public-et-avis.jpg",
+        "caption": "Profil public avec note et avis"
+      },
+      {
+        "src": "images/projects/rihla/07-espace-conducteur.jpg",
+        "thumb": "images/projects/rihla/thumbs/07-espace-conducteur.jpg",
+        "caption": "Tableau de bord du conducteur"
+      },
+      {
+        "src": "images/projects/rihla/08-trajet-conducteur-passagers.jpg",
+        "thumb": "images/projects/rihla/thumbs/08-trajet-conducteur-passagers.jpg",
+        "caption": "Vue conducteur d'un trajet : passagers et confirmation du départ"
+      },
+      {
+        "src": "images/projects/rihla/09-publier-prix-conseille.jpg",
+        "thumb": "images/projects/rihla/thumbs/09-publier-prix-conseille.jpg",
+        "caption": "Publication d'un trajet avec le prix conseillé"
+      },
+      {
+        "src": "images/projects/rihla/10-vehicule-refuse-par-ia.jpg",
+        "thumb": "images/projects/rihla/thumbs/10-vehicule-refuse-par-ia.jpg",
+        "caption": "Véhicule refusé : la plaque saisie ne correspond pas à la carte grise"
+      },
+      {
+        "src": "images/projects/rihla/11-vehicule-accepte.jpg",
+        "thumb": "images/projects/rihla/thumbs/11-vehicule-accepte.jpg",
+        "caption": "Véhicule accepté et ajouté à la liste du conducteur"
+      },
+      {
+        "src": "images/projects/rihla/12-controle-ia-du-vehicule-fr.jpg",
+        "thumb": "images/projects/rihla/thumbs/12-controle-ia-du-vehicule-fr.jpg",
+        "caption": "Comment fonctionne le contrôle IA du véhicule"
+      },
+      {
+        "src": "images/projects/rihla/13-detecteur-plaques-entrainement.jpg",
+        "thumb": "images/projects/rihla/thumbs/13-detecteur-plaques-entrainement.jpg",
+        "caption": "Affinage du détecteur de plaques (30 époques)"
+      },
+      {
+        "src": "images/projects/rihla/14-compte-cnie-permis.jpg",
+        "thumb": "images/projects/rihla/thumbs/14-compte-cnie-permis.jpg",
+        "caption": "Profil avec photos facultatives de CNIE et de permis de conduire"
+      },
+      {
+        "src": "images/projects/rihla/15-interface-arabe.jpg",
+        "thumb": "images/projects/rihla/thumbs/15-interface-arabe.jpg",
+        "caption": "Interface en arabe, de droite à gauche"
       }
     ]
   },

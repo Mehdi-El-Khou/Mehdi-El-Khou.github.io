@@ -762,19 +762,21 @@
                         </div>
                     </article>
 
-                    <!-- 19. Road Damage AI (in progress) -->
-                    <article class="project-card project-card-wip" data-category="web ia">
+                    <!-- 19. Road Damage AI -->
+                    <article class="project-card" data-category="web ia">
                         <div class="project-content">
                             <div class="project-meta">
                                 <span class="project-badge badge-ia">AI &amp; Data</span>
                                 <span class="project-badge">Web</span>
-                                <span class="project-date">In progress</span>
+                                <span class="project-date">Dec. 2026</span>
                             </div>
                             <h3>Road Damage AI – Road damage detection</h3>
-                            <p>From a photo of a road, the application detects and outlines damage to the road surface. A YOLO model is fine-tuned on a Kaggle dataset of annotated road images. It is adapted to detect the different types of damage, with a class and a confidence score for each detection. React displays the annotated image. Maintenance priority is computed from several criteria: damage class, model confidence, detected area, defect density and position on the road.</p>
+                            <p>From a photo of a road, the application detects and outlines damage to the road surface. A YOLO model is fine-tuned on a Kaggle dataset of annotated road images. It is adapted to detect the different types of damage, with a class and a confidence score for each detection. React displays the annotated image. A Road Damage Score from 0 to 100 is computed from the damage class, the model confidence and the detected area, and each analysis is saved in a SQLite history shown on a dashboard.</p>
                             <div class="project-tech">
                                 <span>React</span>
                                 <span>Python</span>
+                                <span>FastAPI</span>
+                                <span>SQLite</span>
                                 <span>YOLO</span>
                                 <span>YOLO fine-tuning</span>
                                 <span>Deep Learning</span>
@@ -782,7 +784,10 @@
                                 <span>Kaggle Dataset</span>
                             </div>
                             <div class="project-links">
-                                <span class="project-status-muted">In development</span>
+                                <a class="project-action" href="https://github.com/Mehdi-El-Khou/Road_Damage_Ai" target="_blank" rel="noopener">
+                                    <span>View on GitHub</span>
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                </a>
                             </div>
                         </div>
                     </article>

@@ -762,19 +762,21 @@
                         </div>
                     </article>
 
-                    <!-- 19. Road Damage AI (en cours) -->
-                    <article class="project-card project-card-wip" data-category="web ia">
+                    <!-- 19. Road Damage AI -->
+                    <article class="project-card" data-category="web ia">
                         <div class="project-content">
                             <div class="project-meta">
                                 <span class="project-badge badge-ia">IA &amp; Data</span>
                                 <span class="project-badge">Web</span>
-                                <span class="project-date">En cours</span>
+                                <span class="project-date">Déc. 2026</span>
                             </div>
                             <h3>Road Damage AI – Détection des dégradations routières</h3>
-                            <p>À partir d'une photo de route, l'application détecte et encadre les dégradations de la chaussée. Un modèle YOLO est fine-tuné sur un jeu de données Kaggle d'images de routes annotées. Il est ainsi adapté à la détection des différents types de dégâts, avec une classe et un score de confiance pour chaque détection. React affiche l'image annotée. La priorité d'entretien est calculée selon plusieurs critères : classe du dommage, confiance du modèle, surface détectée, densité des défauts et position sur la route.</p>
+                            <p>À partir d'une photo de route, l'application détecte et encadre les dégradations de la chaussée. Un modèle YOLO est fine-tuné sur un jeu de données Kaggle d'images de routes annotées. Il est ainsi adapté à la détection des différents types de dégâts, avec une classe et un score de confiance pour chaque détection. React affiche l'image annotée. Un Road Damage Score de 0 à 100 est calculé à partir de la classe du dommage, de la confiance du modèle et de la surface détectée, et chaque analyse est enregistrée dans un historique SQLite affiché sur un tableau de bord.</p>
                             <div class="project-tech">
                                 <span>React</span>
                                 <span>Python</span>
+                                <span>FastAPI</span>
+                                <span>SQLite</span>
                                 <span>YOLO</span>
                                 <span>Fine-tuning YOLO</span>
                                 <span>Deep Learning</span>
@@ -782,7 +784,10 @@
                                 <span>Kaggle Dataset</span>
                             </div>
                             <div class="project-links">
-                                <span class="project-status-muted">En cours de développement</span>
+                                <a class="project-action" href="https://github.com/Mehdi-El-Khou/Road_Damage_Ai" target="_blank" rel="noopener">
+                                    <span>Voir sur GitHub</span>
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                </a>
                             </div>
                         </div>
                     </article>

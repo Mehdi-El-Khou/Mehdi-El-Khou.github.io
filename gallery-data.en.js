@@ -899,6 +899,41 @@ window.PROJECT_GALLERIES = {
       }
     ]
   },
+  "road-damage": {
+    "cover": "images/projects/road-damage/thumbs/03-resultat-detection.jpg",
+    "images": [
+      {
+        "src": "images/projects/road-damage/01-tableau-de-bord.jpg",
+        "thumb": "images/projects/road-damage/thumbs/01-tableau-de-bord.jpg",
+        "caption": "Dashboard"
+      },
+      {
+        "src": "images/projects/road-damage/02-analyse-televersement.jpg",
+        "thumb": "images/projects/road-damage/thumbs/02-analyse-televersement.jpg",
+        "caption": "Image upload"
+      },
+      {
+        "src": "images/projects/road-damage/03-resultat-detection.jpg",
+        "thumb": "images/projects/road-damage/thumbs/03-resultat-detection.jpg",
+        "caption": "Detection result"
+      },
+      {
+        "src": "images/projects/road-damage/04-detail-degradations.jpg",
+        "thumb": "images/projects/road-damage/thumbs/04-detail-degradations.jpg",
+        "caption": "Detected damage table"
+      },
+      {
+        "src": "images/projects/road-damage/05-historique.jpg",
+        "thumb": "images/projects/road-damage/thumbs/05-historique.jpg",
+        "caption": "Inspection history"
+      },
+      {
+        "src": "images/projects/road-damage/06-api-swagger.jpg",
+        "thumb": "images/projects/road-damage/thumbs/06-api-swagger.jpg",
+        "caption": "API documentation (Swagger)"
+      }
+    ]
+  },
   "certificats": {
     "images": [
       {

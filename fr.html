@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=27">
+    <link rel="stylesheet" href="style.css?v=28">
 </head>
 <body>
     <!-- Navigation -->
@@ -356,6 +356,40 @@
                                     <span>Voir l'étude de cas</span>
                                     <i class="fas fa-arrow-right" aria-hidden="true"></i>
                                 </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 19. Road Damage AI -->
+                    <article class="project-card" data-category="web ia" data-gallery-card="road-damage">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">IA &amp; Data</span>
+                                <span class="project-badge">Web</span>
+                                <span class="project-date">Déc. 2026</span>
+                            </div>
+                            <h3>Road Damage AI – Détection des dégradations routières</h3>
+                            <p>À partir d'une photo de route, l'application détecte et encadre les dégradations de la chaussée. Un modèle YOLO est fine-tuné sur un jeu de données Kaggle d'images de routes annotées. Il est ainsi adapté à la détection des différents types de dégâts, avec une classe et un score de confiance pour chaque détection. React affiche l'image annotée. Un Road Damage Score de 0 à 100 est calculé à partir de la classe du dommage, de la confiance du modèle et de la surface détectée, et chaque analyse est enregistrée dans un historique SQLite affiché sur un tableau de bord.</p>
+                            <div class="project-tech">
+                                <span>React</span>
+                                <span>Python</span>
+                                <span>FastAPI</span>
+                                <span>SQLite</span>
+                                <span>YOLO</span>
+                                <span>Fine-tuning YOLO</span>
+                                <span>Deep Learning</span>
+                                <span>Vision par ordinateur</span>
+                                <span>Kaggle Dataset</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="road-damage" data-icon="fas fa-road">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                                <a class="project-action" href="https://github.com/Mehdi-El-Khou/Road_Damage_Ai" target="_blank" rel="noopener">
+                                    <span>Voir sur GitHub</span>
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                </a>
                             </div>
                         </div>
                     </article>
@@ -762,36 +796,6 @@
                         </div>
                     </article>
 
-                    <!-- 19. Road Damage AI -->
-                    <article class="project-card" data-category="web ia">
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-badge badge-ia">IA &amp; Data</span>
-                                <span class="project-badge">Web</span>
-                                <span class="project-date">Déc. 2026</span>
-                            </div>
-                            <h3>Road Damage AI – Détection des dégradations routières</h3>
-                            <p>À partir d'une photo de route, l'application détecte et encadre les dégradations de la chaussée. Un modèle YOLO est fine-tuné sur un jeu de données Kaggle d'images de routes annotées. Il est ainsi adapté à la détection des différents types de dégâts, avec une classe et un score de confiance pour chaque détection. React affiche l'image annotée. Un Road Damage Score de 0 à 100 est calculé à partir de la classe du dommage, de la confiance du modèle et de la surface détectée, et chaque analyse est enregistrée dans un historique SQLite affiché sur un tableau de bord.</p>
-                            <div class="project-tech">
-                                <span>React</span>
-                                <span>Python</span>
-                                <span>FastAPI</span>
-                                <span>SQLite</span>
-                                <span>YOLO</span>
-                                <span>Fine-tuning YOLO</span>
-                                <span>Deep Learning</span>
-                                <span>Vision par ordinateur</span>
-                                <span>Kaggle Dataset</span>
-                            </div>
-                            <div class="project-links">
-                                <a class="project-action" href="https://github.com/Mehdi-El-Khou/Road_Damage_Ai" target="_blank" rel="noopener">
-                                    <span>Voir sur GitHub</span>
-                                    <i class="fab fa-github" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
                     <!-- 20. Générateur de contenu marketing (en cours) -->
                     <article class="project-card project-card-wip" data-category="web ia">
                         <div class="project-content">
@@ -966,8 +970,8 @@
         </div>
     </footer>
 
-    <script src="gallery-data.js?v=3"></script>
-    <script src="project-details.js?v=2"></script>
+    <script src="gallery-data.js?v=4"></script>
+    <script src="project-details.js?v=3"></script>
     <script src="script.js?v=24"></script>
 </body>
 </html>

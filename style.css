@@ -1007,6 +1007,25 @@ button {
     gap: 0.75rem;
 }
 
+/* Gallery cards with an extra repository link next to the case study button */
+.project-card[data-gallery-card] .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.project-card[data-gallery-card] .project-links a.project-action {
+    text-decoration: none;
+    color: var(--ink-3);
+    font-weight: 500;
+}
+
+.project-card[data-gallery-card] .project-links a.project-action:hover {
+    color: var(--accent);
+}
+
 .project-status-muted {
     font-family: var(--font-mono);
     font-size: 0.76rem;

@@ -703,6 +703,59 @@ window.PROJECT_DETAILS = {
         ]
     },
 
+    "road-damage": {
+        stats: [
+            { value: "4", label: "Damage classes" },
+            { value: "38,385", label: "RDD2022 images" },
+            { value: "62.9%", label: "mAP@50 (test set)" },
+            { value: "Capstone", label: "EMSI team project" }
+        ],
+        context: [
+            "Road maintenance starts with inspection, and inspecting by eye is slow, costly and depends on the inspector. This capstone project (EMSI) shows that a first screening can be automated: from one photo of a road, the application finds the damage, locates it and rates how bad it is.",
+            "A YOLOv8s model was fine-tuned on RDD2022, a public dataset of 38,385 road images annotated with four kinds of damage: longitudinal cracks (D00), transverse cracks (D10), alligator cracking (D20) and potholes (D40). Training ran offline on a Kaggle GPU, and only the resulting weights file is used by the application.",
+            "A FastAPI backend runs the model, computes a Road Damage Score from 0 to 100 and stores every analysis in SQLite. A React interface shows the annotated image, the score, a history and a dashboard."
+        ],
+        objectives: [
+            "Detect and locate four types of road damage in a photo",
+            "Rate the road with a simple score from 0 to 100 and a severity level",
+            "Keep a searchable history of every analysis",
+            "Expose the model through a documented REST API",
+            "Keep the application usable even when the model file is missing"
+        ],
+        features: [
+            "YOLOv8s detection with a class, a confidence and a bounding box for each damage",
+            "Road Damage Score with four severity levels: Good, Moderate, Degraded, Critical",
+            "Upload of JPG, PNG or WebP images up to 25 MB, with an adjustable confidence threshold",
+            "Annotated image returned with the result",
+            "History with severity filter, detail view and deletion",
+            "Dashboard with totals, average score and damage distribution",
+            "Degraded mode: the history keeps working and /predict answers with a clear 503 error"
+        ],
+        architecture: [
+            { label: "Model", text: "YOLOv8s fine-tuned from yolov8s.pt for 50 epochs at 640 px on RDD2022 (26,869 train, 5,758 validation and 5,758 test images). Test results: precision 65.9%, recall 59.1%, mAP@50 62.9%, mAP@50-95 34.4%." },
+            { label: "API", text: "FastAPI with 7 routes: /, /health, /predict, /history, /history/{id} (read and delete) and /stats. Files are checked for format and size, and responses follow Pydantic schemas." },
+            { label: "Score", text: "Score = min(100, 100 × Σ weight × confidence × √area), with weights D00 = 1.0, D10 = 1.2, D20 = 2.0 and D40 = 3.5. The square root keeps a very large box from dominating." },
+            { label: "Database", text: "SQLite with two linked tables, analyses and detections, joined by a foreign key with cascade delete." },
+            { label: "Interface", text: "React, TypeScript and Vite: dashboard, analysis and history pages that talk to the API only." }
+        ],
+        sections: [
+            { title: "Dashboard", text: "The dashboard summarizes every analysis: number of inspections, damage found, average score, critical zones and the share of each damage type.", images: ["01-tableau-de-bord"] },
+            { title: "Analyzing a photo", text: "The user picks an image and a confidence threshold, then starts the analysis. The model runs once on the server and the result comes back within a few seconds.", images: ["02-analyse-televersement", "03-resultat-detection"] },
+            { title: "Reading the result", text: "The annotated image shows each box with its class and confidence. The gauge gives the Road Damage Score and its severity level, and the table lists every detection with its relative area and position.", images: ["04-detail-degradations"] },
+            { title: "History and API", text: "Every analysis is saved. The history can be filtered by severity, opened or deleted. The API documentation is generated automatically, so each route can be tested from the browser.", images: ["05-historique", "06-api-swagger"] }
+        ],
+        challenges: [
+            { title: "Unbalanced classes", text: "Longitudinal cracks are almost three times more frequent than alligator cracking in the test set, which makes the rarer classes harder to learn." },
+            { title: "Precision against recall", text: "A lower confidence threshold finds more damage but raises false alarms. The application uses 0.25 and lets the user change it." },
+            { title: "Offline training, local use", text: "Training needs a GPU on Kaggle while the application runs on a laptop, so the only link between the two is the weights file and a degraded mode when it is absent." }
+        ],
+        learnings: [
+            "Fine-tuning an object detector and reading its metrics (precision, recall, mAP, confusion matrix)",
+            "Designing a layered REST API with validation, error codes and tests (9 pytest tests)",
+            "Being honest about limits: the score is an indicator, not an engineering assessment"
+        ]
+    },
+
     bi: {
         stats: [
             { value: "112,650", label: "Fact rows" },

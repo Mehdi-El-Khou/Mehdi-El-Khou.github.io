@@ -703,6 +703,59 @@ window.PROJECT_DETAILS = {
         ]
     },
 
+    "road-damage": {
+        stats: [
+            { value: "4", label: "Classes de dégradations" },
+            { value: "38 385", label: "Images RDD2022" },
+            { value: "62,9 %", label: "mAP@50 (jeu de test)" },
+            { value: "Capstone", label: "Projet d'équipe EMSI" }
+        ],
+        context: [
+            "L'entretien des routes commence par l'inspection, et inspecter à l'œil est lent, coûteux et dépend de l'inspecteur. Ce projet Capstone (EMSI) montre qu'un premier tri peut être automatisé : à partir d'une seule photo de route, l'application trouve les dégâts, les localise et évalue leur gravité.",
+            "Un modèle YOLOv8s a été affiné sur RDD2022, un jeu de données public de 38 385 images de routes annotées avec quatre types de dégâts : fissures longitudinales (D00), fissures transversales (D10), faïençage (D20) et nids-de-poule (D40). L'entraînement s'est fait hors ligne sur un GPU Kaggle, et seul le fichier de poids obtenu est utilisé par l'application.",
+            "Un backend FastAPI exécute le modèle, calcule un Road Damage Score de 0 à 100 et enregistre chaque analyse dans SQLite. Une interface React affiche l'image annotée, le score, un historique et un tableau de bord."
+        ],
+        objectives: [
+            "Détecter et localiser quatre types de dégradations sur une photo",
+            "Évaluer la route avec un score simple de 0 à 100 et un niveau de sévérité",
+            "Conserver un historique consultable de chaque analyse",
+            "Exposer le modèle par une API REST documentée",
+            "Garder l'application utilisable même si le fichier du modèle est absent"
+        ],
+        features: [
+            "Détection YOLOv8s avec une classe, une confiance et une boîte pour chaque dégât",
+            "Road Damage Score avec quatre niveaux : Bon, Modéré, Dégradé, Critique",
+            "Téléversement d'images JPG, PNG ou WebP jusqu'à 25 Mo, avec seuil de confiance réglable",
+            "Image annotée renvoyée avec le résultat",
+            "Historique avec filtre par sévérité, détail et suppression",
+            "Tableau de bord : totaux, score moyen et répartition des dégâts",
+            "Mode dégradé : l'historique reste disponible et /predict répond par une erreur 503 explicite"
+        ],
+        architecture: [
+            { label: "Modèle", text: "YOLOv8s affiné depuis yolov8s.pt pendant 50 époques à 640 px sur RDD2022 (26 869 images d'entraînement, 5 758 de validation et 5 758 de test). Résultats sur le test : précision 65,9 %, rappel 59,1 %, mAP@50 62,9 %, mAP@50-95 34,4 %." },
+            { label: "API", text: "FastAPI avec 7 routes : /, /health, /predict, /history, /history/{id} (lecture et suppression) et /stats. Le format et la taille des fichiers sont vérifiés, et les réponses suivent des schémas Pydantic." },
+            { label: "Score", text: "Score = min(100, 100 × Σ poids × confiance × √aire), avec les poids D00 = 1,0, D10 = 1,2, D20 = 2,0 et D40 = 3,5. La racine carrée évite qu'une très grande boîte domine le résultat." },
+            { label: "Base de données", text: "SQLite avec deux tables liées, analyses et detections, reliées par une clé étrangère avec suppression en cascade." },
+            { label: "Interface", text: "React, TypeScript et Vite : pages tableau de bord, analyse et historique, qui ne parlent qu'à l'API." }
+        ],
+        sections: [
+            { title: "Tableau de bord", text: "Le tableau de bord résume toutes les analyses : nombre d'inspections, dégâts trouvés, score moyen, zones critiques et part de chaque type de dégradation.", images: ["01-tableau-de-bord"] },
+            { title: "Analyse d'une photo", text: "L'utilisateur choisit une image et un seuil de confiance, puis lance l'analyse. Le modèle s'exécute une fois sur le serveur et le résultat revient en quelques secondes.", images: ["02-analyse-televersement", "03-resultat-detection"] },
+            { title: "Lecture du résultat", text: "L'image annotée montre chaque boîte avec sa classe et sa confiance. La jauge donne le Road Damage Score et son niveau de sévérité, et le tableau liste chaque détection avec sa surface relative et sa position.", images: ["04-detail-degradations"] },
+            { title: "Historique et API", text: "Chaque analyse est enregistrée. L'historique se filtre par sévérité, s'ouvre ou se supprime. La documentation de l'API est générée automatiquement : chaque route peut être testée depuis le navigateur.", images: ["05-historique", "06-api-swagger"] }
+        ],
+        challenges: [
+            { title: "Classes déséquilibrées", text: "Les fissures longitudinales sont presque trois fois plus fréquentes que le faïençage dans le jeu de test, ce qui rend les classes rares plus difficiles à apprendre." },
+            { title: "Précision contre rappel", text: "Un seuil de confiance plus bas trouve plus de dégâts mais augmente les fausses alarmes. L'application utilise 0,25 et laisse l'utilisateur le modifier." },
+            { title: "Entraînement hors ligne, usage local", text: "L'entraînement demande un GPU sur Kaggle alors que l'application tourne sur un portable : le seul lien est le fichier de poids, avec un mode dégradé s'il est absent." }
+        ],
+        learnings: [
+            "Affiner un détecteur d'objets et lire ses métriques (précision, rappel, mAP, matrice de confusion)",
+            "Concevoir une API REST en couches avec validation, codes d'erreur et tests (9 tests pytest)",
+            "Rester honnête sur les limites : le score est un indicateur, pas une expertise de génie civil"
+        ]
+    },
+
     bi: {
         stats: [
             { value: "112 650", label: "Lignes de faits" },

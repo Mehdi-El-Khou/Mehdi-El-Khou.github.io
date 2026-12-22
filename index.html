@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=27">
+    <link rel="stylesheet" href="style.css?v=28">
 </head>
 <body>
     <!-- Navigation -->
@@ -356,6 +356,40 @@
                                     <span>View case study</span>
                                     <i class="fas fa-arrow-right" aria-hidden="true"></i>
                                 </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 19. Road Damage AI -->
+                    <article class="project-card" data-category="web ia" data-gallery-card="road-damage">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">AI &amp; Data</span>
+                                <span class="project-badge">Web</span>
+                                <span class="project-date">Dec. 2026</span>
+                            </div>
+                            <h3>Road Damage AI – Road damage detection</h3>
+                            <p>From a photo of a road, the application detects and outlines damage to the road surface. A YOLO model is fine-tuned on a Kaggle dataset of annotated road images. It is adapted to detect the different types of damage, with a class and a confidence score for each detection. React displays the annotated image. A Road Damage Score from 0 to 100 is computed from the damage class, the model confidence and the detected area, and each analysis is saved in a SQLite history shown on a dashboard.</p>
+                            <div class="project-tech">
+                                <span>React</span>
+                                <span>Python</span>
+                                <span>FastAPI</span>
+                                <span>SQLite</span>
+                                <span>YOLO</span>
+                                <span>YOLO fine-tuning</span>
+                                <span>Deep Learning</span>
+                                <span>Computer vision</span>
+                                <span>Kaggle Dataset</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="road-damage" data-icon="fas fa-road">
+                                    <span>View case study</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                                <a class="project-action" href="https://github.com/Mehdi-El-Khou/Road_Damage_Ai" target="_blank" rel="noopener">
+                                    <span>View on GitHub</span>
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                </a>
                             </div>
                         </div>
                     </article>
@@ -762,36 +796,6 @@
                         </div>
                     </article>
 
-                    <!-- 19. Road Damage AI -->
-                    <article class="project-card" data-category="web ia">
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-badge badge-ia">AI &amp; Data</span>
-                                <span class="project-badge">Web</span>
-                                <span class="project-date">Dec. 2026</span>
-                            </div>
-                            <h3>Road Damage AI – Road damage detection</h3>
-                            <p>From a photo of a road, the application detects and outlines damage to the road surface. A YOLO model is fine-tuned on a Kaggle dataset of annotated road images. It is adapted to detect the different types of damage, with a class and a confidence score for each detection. React displays the annotated image. A Road Damage Score from 0 to 100 is computed from the damage class, the model confidence and the detected area, and each analysis is saved in a SQLite history shown on a dashboard.</p>
-                            <div class="project-tech">
-                                <span>React</span>
-                                <span>Python</span>
-                                <span>FastAPI</span>
-                                <span>SQLite</span>
-                                <span>YOLO</span>
-                                <span>YOLO fine-tuning</span>
-                                <span>Deep Learning</span>
-                                <span>Computer vision</span>
-                                <span>Kaggle Dataset</span>
-                            </div>
-                            <div class="project-links">
-                                <a class="project-action" href="https://github.com/Mehdi-El-Khou/Road_Damage_Ai" target="_blank" rel="noopener">
-                                    <span>View on GitHub</span>
-                                    <i class="fab fa-github" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
                     <!-- 20. Marketing content generator (in progress) -->
                     <article class="project-card project-card-wip" data-category="web ia">
                         <div class="project-content">
@@ -966,8 +970,8 @@
         </div>
     </footer>
 
-    <script src="gallery-data.en.js?v=1"></script>
-    <script src="project-details.en.js?v=1"></script>
+    <script src="gallery-data.en.js?v=2"></script>
+    <script src="project-details.en.js?v=2"></script>
     <script src="script.js?v=24"></script>
 </body>
 </html>

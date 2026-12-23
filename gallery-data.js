@@ -1077,25 +1077,39 @@ window.PROJECT_GALLERIES = {
   "certificats": {
     "images": [
       {
+        "src": "images/certificats/84U9ZNKK4PDF.jpg",
+        "thumb": "images/certificats/84U9ZNKK4PDF-thumb.jpg",
+        "caption": "Generative AI Essentials: From Fundamentals to Real-World Applications",
+        "issuer": "IBM",
+        "date": "Déc. 2026"
+      },
+      {
+        "src": "images/certificats/4BDOFI8U72RV.jpg",
+        "thumb": "images/certificats/4BDOFI8U72RV-thumb.jpg",
+        "caption": "Natural Language Processing Fundamentals",
+        "issuer": "Macquarie University",
+        "date": "Déc. 2026"
+      },
+      {
+        "src": "images/certificats/UIVPYFGV8QCO.jpg",
+        "thumb": "images/certificats/UIVPYFGV8QCO-thumb.jpg",
+        "caption": "Natural Language Processing in Microsoft Azure",
+        "issuer": "Microsoft",
+        "date": "Déc. 2026"
+      },
+      {
+        "src": "images/certificats/ND1D4DVASHCJ.jpg",
+        "thumb": "images/certificats/ND1D4DVASHCJ-thumb.jpg",
+        "caption": "Build AI Apps with Python and Large Language Models",
+        "issuer": "The Skill Valley",
+        "date": "Déc. 2026"
+      },
+      {
         "src": "images/certificats/LBYKUJKKFMEN.jpg",
         "thumb": "images/certificats/LBYKUJKKFMEN-thumb.jpg",
         "caption": "Building Generative AI-Powered Applications with Python",
         "issuer": "IBM",
         "date": "Nov. 2026"
-      },
-      {
-        "src": "images/certificats/J9LW1MSD0Z79.jpg",
-        "thumb": "images/certificats/J9LW1MSD0Z79-thumb.jpg",
-        "caption": "Agile Project Management",
-        "issuer": "Google",
-        "date": "Mars 2026"
-      },
-      {
-        "src": "images/certificats/O65RP8E25JIX.jpg",
-        "thumb": "images/certificats/O65RP8E25JIX-thumb.jpg",
-        "caption": "Introduction to Big Data",
-        "issuer": "UC San Diego",
-        "date": "Mars 2026"
       },
       {
         "src": "images/certificats/PW61PR5POTGG.jpg",
@@ -1105,16 +1119,30 @@ window.PROJECT_GALLERIES = {
         "date": "Nov. 2025"
       },
       {
-        "src": "images/certificats/FLRBEUQVSC12.jpg",
-        "thumb": "images/certificats/FLRBEUQVSC12-thumb.jpg",
-        "caption": "Introduction to Cloud Computing",
-        "issuer": "IBM",
-        "date": "Nov. 2025"
+        "src": "images/certificats/O65RP8E25JIX.jpg",
+        "thumb": "images/certificats/O65RP8E25JIX-thumb.jpg",
+        "caption": "Introduction to Big Data",
+        "issuer": "UC San Diego",
+        "date": "Mars 2026"
       },
       {
         "src": "images/certificats/XXJ410YP21JS.jpg",
         "thumb": "images/certificats/XXJ410YP21JS-thumb.jpg",
         "caption": "Introduction to NoSQL Databases",
+        "issuer": "IBM",
+        "date": "Nov. 2025"
+      },
+      {
+        "src": "images/certificats/J9LW1MSD0Z79.jpg",
+        "thumb": "images/certificats/J9LW1MSD0Z79-thumb.jpg",
+        "caption": "Agile Project Management",
+        "issuer": "Google",
+        "date": "Mars 2026"
+      },
+      {
+        "src": "images/certificats/FLRBEUQVSC12.jpg",
+        "thumb": "images/certificats/FLRBEUQVSC12-thumb.jpg",
+        "caption": "Introduction to Cloud Computing",
         "issuer": "IBM",
         "date": "Nov. 2025"
       },

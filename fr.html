@@ -398,6 +398,50 @@
                         </div>
                     </article>
 
+<!-- 17. Anapec -->
+                    <article class="project-card project-featured" data-category="web ia" data-gallery-card="anapec">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">IA &amp; Data</span>
+                                <span class="project-badge">Web</span>
+                                <span class="project-date">Déc. 2026</span>
+                            </div>
+                            <h3>Plateforme intelligente Anapec – Matching CV / offres</h3>
+                            <p>Plateforme de placement professionnel avec trois espaces (candidat, entreprise, administrateur). Le CV est lu en PDF ou DOCX, avec OCR Tesseract pour les documents scannés. Les compétences sont alignées sur la taxonomie européenne ESCO (12 secteurs, 1 348 métiers, 9 893 compétences). Un modèle d'embeddings multilingue, MiniLM de Sentence-Transformers, est fine-tuné sur des paires métier/compétence ESCO. Il calcule un score de correspondance expliqué, avec les compétences validées. Sur le jeu de test (6 062 paires), le fine-tuning fait passer l'exactitude de 78 % à 84,5 % et le classement correct de 87 % à 92,7 %. L'API FastAPI est servie avec PostgreSQL, l'interface en React, l'ensemble sous Docker et analysé avec SonarQube.</p>
+                            <div class="project-tech">
+                                <span>React 19</span>
+                                <span>Vite</span>
+                                <span>FastAPI</span>
+                                <span>SQLAlchemy</span>
+                                <span>PostgreSQL</span>
+                                <span>Sentence-Transformers</span>
+                                <span>Fine-tuning NLP</span>
+                                <span>PyTorch</span>
+                                <span>ESCO</span>
+                                <span>Tesseract OCR</span>
+                                <span>JWT</span>
+                                <span>Docker</span>
+                                <span>SonarQube</span>
+                                <span>Azure</span>
+                                <span>pytest</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="anapec" data-icon="fas fa-briefcase">
+                                    <span>Voir l'étude de cas</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                                <a class="project-action" href="https://github.com/HASSANDADDA-04/anapec_project" target="_blank" rel="noopener">
+                                    <span>Voir sur GitHub</span>
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                </a>
+                                <a class="project-action" href="https://anapec-web.gentlecoast-1a3c78f1.spaincentral.azurecontainerapps.io" target="_blank" rel="noopener">
+                                    <span>Voir en ligne</span>
+                                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
 <!-- 1. Stage ANP -->
                     <article class="project-card" data-category="stage" data-gallery-card="anp">
                         <div class="project-content">
@@ -843,38 +887,6 @@
                         </div>
                     </article>
 
-                    <!-- 17. Anapec (en cours) -->
-                    <article class="project-card project-card-wip" data-category="web ia">
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-badge badge-ia">IA &amp; Data</span>
-                                <span class="project-badge">Web</span>
-                                <span class="project-date">En cours</span>
-                            </div>
-                            <h3>Plateforme intelligente Anapec – Matching CV / offres</h3>
-                            <p>Plateforme de placement professionnel avec trois espaces (candidat, entreprise, administrateur). Le CV est lu en PDF ou DOCX, avec OCR Tesseract pour les documents scannés. Les compétences sont alignées sur la taxonomie européenne ESCO (12 secteurs, 1 348 métiers, 9 893 compétences). Un modèle d'embeddings multilingue, MiniLM de Sentence-Transformers, est fine-tuné sur des paires métier/compétence ESCO. Il calcule un score de correspondance expliqué, avec les compétences validées. Sur le jeu de test (6 062 paires), le fine-tuning fait passer l'exactitude de 78 % à 84,5 % et le classement correct de 87 % à 92,7 %. L'API FastAPI est servie avec PostgreSQL, l'interface en React, l'ensemble sous Docker et analysé avec SonarQube.</p>
-                            <div class="project-tech">
-                                <span>React 19</span>
-                                <span>Vite</span>
-                                <span>FastAPI</span>
-                                <span>SQLAlchemy</span>
-                                <span>PostgreSQL</span>
-                                <span>Sentence-Transformers</span>
-                                <span>Fine-tuning NLP</span>
-                                <span>PyTorch</span>
-                                <span>ESCO</span>
-                                <span>Tesseract OCR</span>
-                                <span>JWT</span>
-                                <span>Docker</span>
-                                <span>SonarQube</span>
-                                <span>pytest</span>
-                            </div>
-                            <div class="project-links">
-                                <span class="project-status-muted">En cours de développement</span>
-                            </div>
-                        </div>
-                    </article>
-
                     <!-- 22. ReviewForge (en cours) -->
                     <article class="project-card project-card-wip" data-category="ia web">
                         <div class="project-content">
@@ -997,8 +1009,8 @@
         </div>
     </footer>
 
-    <script src="gallery-data.js?v=8"></script>
-    <script src="project-details.js?v=5"></script>
+    <script src="gallery-data.js?v=9"></script>
+    <script src="project-details.js?v=6"></script>
     <script src="script.js?v=24"></script>
 </body>
 </html>

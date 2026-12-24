@@ -1074,6 +1074,46 @@ window.PROJECT_GALLERIES = {
       }
     ]
   },
+  "anapec": {
+    "cover": "images/projects/anapec/thumbs/04-analyse-offre.jpg",
+    "images": [
+      {
+        "src": "images/projects/anapec/01-accueil.jpg",
+        "thumb": "images/projects/anapec/thumbs/01-accueil.jpg",
+        "caption": "Public portal: job search by title, city and sector"
+      },
+      {
+        "src": "images/projects/anapec/02-offres.jpg",
+        "thumb": "images/projects/anapec/thumbs/02-offres.jpg",
+        "caption": "Online job offers"
+      },
+      {
+        "src": "images/projects/anapec/03-profil-cv.jpg",
+        "thumb": "images/projects/anapec/thumbs/03-profil-cv.jpg",
+        "caption": "Candidate profile: CV read automatically, identity and sector checked"
+      },
+      {
+        "src": "images/projects/anapec/04-analyse-offre.jpg",
+        "thumb": "images/projects/anapec/thumbs/04-analyse-offre.jpg",
+        "caption": "Match score out of 100 with the four criteria"
+      },
+      {
+        "src": "images/projects/anapec/05-competences-preuves.jpg",
+        "thumb": "images/projects/anapec/thumbs/05-competences-preuves.jpg",
+        "caption": "Validated skills, each with the CV sentence that proves it"
+      },
+      {
+        "src": "images/projects/anapec/06-candidatures-classees.jpg",
+        "thumb": "images/projects/anapec/thumbs/06-candidatures-classees.jpg",
+        "caption": "Company space: applications ranked by match score"
+      },
+      {
+        "src": "images/projects/anapec/07-admin-tableau-de-bord.jpg",
+        "thumb": "images/projects/anapec/thumbs/07-admin-tableau-de-bord.jpg",
+        "caption": "Administrator dashboard"
+      }
+    ]
+  },
   "certificats": {
     "images": [
       {

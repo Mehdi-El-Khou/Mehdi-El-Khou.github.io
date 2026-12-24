@@ -1074,6 +1074,46 @@ window.PROJECT_GALLERIES = {
       }
     ]
   },
+  "anapec": {
+    "cover": "images/projects/anapec/thumbs/04-analyse-offre.jpg",
+    "images": [
+      {
+        "src": "images/projects/anapec/01-accueil.jpg",
+        "thumb": "images/projects/anapec/thumbs/01-accueil.jpg",
+        "caption": "Portail public : recherche d'offres par poste, ville et secteur"
+      },
+      {
+        "src": "images/projects/anapec/02-offres.jpg",
+        "thumb": "images/projects/anapec/thumbs/02-offres.jpg",
+        "caption": "Liste des offres en ligne"
+      },
+      {
+        "src": "images/projects/anapec/03-profil-cv.jpg",
+        "thumb": "images/projects/anapec/thumbs/03-profil-cv.jpg",
+        "caption": "Profil candidat : CV lu automatiquement, identité et domaine vérifiés"
+      },
+      {
+        "src": "images/projects/anapec/04-analyse-offre.jpg",
+        "thumb": "images/projects/anapec/thumbs/04-analyse-offre.jpg",
+        "caption": "Score de compatibilité sur 100 et détail des quatre critères"
+      },
+      {
+        "src": "images/projects/anapec/05-competences-preuves.jpg",
+        "thumb": "images/projects/anapec/thumbs/05-competences-preuves.jpg",
+        "caption": "Compétences validées, chacune avec la phrase du CV qui la prouve"
+      },
+      {
+        "src": "images/projects/anapec/06-candidatures-classees.jpg",
+        "thumb": "images/projects/anapec/thumbs/06-candidatures-classees.jpg",
+        "caption": "Espace entreprise : candidatures classées par compatibilité"
+      },
+      {
+        "src": "images/projects/anapec/07-admin-tableau-de-bord.jpg",
+        "thumb": "images/projects/anapec/thumbs/07-admin-tableau-de-bord.jpg",
+        "caption": "Tableau de bord administrateur"
+      }
+    ]
+  },
   "certificats": {
     "images": [
       {

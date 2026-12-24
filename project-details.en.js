@@ -994,5 +994,61 @@ window.PROJECT_DETAILS = {
             "Mastering a professional ETL tool (Talend)",
             "Turning raw data into indicators that support decisions"
         ]
+    },
+
+    "anapec": {
+        stats: [
+            { value: "3", label: "Spaces (candidate, company, admin)" },
+            { value: "84.5%", label: "Fine-tuned model accuracy (test)" },
+            { value: "12", label: "ESCO sectors" },
+            { value: "Azure", label: "Deployed online" }
+        ],
+        context: [
+            "ANAPEC is a job placement platform inspired by the Moroccan employment agency. It connects three users: the candidate, who uploads a CV; the company, which publishes job offers; and the administrator, who oversees accounts and the job market.",
+            "The candidate does not fill in a form: they upload a PDF or Word CV, and the application extracts skills, experience, diploma and languages. It also checks that the CV carries the account holder's name and matches the declared sector.",
+            "For each offer, a multilingual embedding model compares the CV sentences with the required skills and computes a score out of 100 that is always explained: every validated skill comes with the CV sentence that proves it, and missing skills are listed separately.",
+            "The screenshots show the real application deployed on Azure, with fictitious demo accounts and CV."
+        ],
+        objectives: [
+            "Read a PDF or Word CV without the candidate typing it again",
+            "Compute an explained match score between a CV and a job offer",
+            "Rank the applications a company receives automatically",
+            "Detect inconsistencies: someone else's CV, or a declared sector that does not match the content",
+            "Deploy the platform online with a managed database"
+        ],
+        features: [
+            "Public portal with job search by title, city and sector",
+            "CV reading from PDF or DOCX, with Tesseract OCR for scanned documents",
+            "Rejection of documents that are not CVs, and identity check",
+            "Score out of 100: skills (50), experience (20), diploma (15) and languages (15)",
+            "Proof shown for each validated skill, and a list of missing skills",
+            "Cover letter that can be edited before the application is sent",
+            "Company space: offer publishing and applications ranked by score",
+            "Administrator space: accounts, consistency alerts and job market dashboard"
+        ],
+        architecture: [
+            { label: "Model", text: "paraphrase-multilingual-MiniLM-L12-v2 (Sentence-Transformers), fine-tuned on occupation / skill pairs from the European ESCO taxonomy. On the test set (6,062 pairs), accuracy rises from 78% to 84.5% and correct ranking from 87% to 92.7%." },
+            { label: "Data", text: "ESCO 1.2.1 in French, grouped into 12 sectors: 1,348 occupations and 9,893 skills. The train / test split is done by occupation to avoid leakage." },
+            { label: "API", text: "FastAPI, SQLAlchemy 2 and PostgreSQL, JWT authentication and server-side role checks: a company only sees the applications to its own offers." },
+            { label: "Interface", text: "React 19 and Vite, with three separate spaces and a public portal." },
+            { label: "Deployment", text: "Docker images published to Azure Container Registry and run on Azure Container Apps (scaled to zero when idle), with Azure Database for PostgreSQL. Code quality tracked with SonarQube and GitHub Actions continuous integration." }
+        ],
+        sections: [
+            { title: "Public portal", text: "The home page shows the latest offers and the sectors that are hiring. A visitor can search offers without an account, then sign in to apply.", images: ["01-accueil", "02-offres"] },
+            { title: "CV reading", text: "The candidate uploads a CV. The application extracts skills, experience (internships and jobs counted separately), diploma and languages, then checks identity and sector.", images: ["03-profil-cv"] },
+            { title: "Explained score", text: "On an offer, the score is broken down by criterion. Each validated skill is backed by a sentence from the CV, and missing skills are shown separately.", images: ["04-analyse-offre", "05-competences-preuves"] },
+            { title: "Company and administrator spaces", text: "The company sees its applications ranked by match score, with the skills found, and can shortlist or reject a candidate. The administrator follows accounts, offers and alerts.", images: ["06-candidatures-classees", "07-admin-tableau-de-bord"] }
+        ],
+        challenges: [
+            { title: "Very different CVs", text: "Two-column layouts, headings in French or English, dates such as \"Jan. 2022 – present\": extraction had to be made robust to all these formats." },
+            { title: "A score that stays explainable", text: "A score alone convinces neither the candidate nor the recruiter: every point gained or lost is linked to a skill and a CV sentence." },
+            { title: "Deploying an AI model on a small budget", text: "The model needs about 2 GB of memory. The Docker image uses the CPU build of PyTorch and the API scales to zero when idle, to stay within a student budget." }
+        ],
+        learnings: [
+            "Fine-tune an embedding model and evaluate it on a test set split by occupation",
+            "Build a role-secured API with FastAPI, JWT and PostgreSQL",
+            "Deploy a containerized application on Azure (Container Apps, Container Registry, PostgreSQL)",
+            "Work as a team with Git, GitHub, SonarQube and continuous integration"
+        ]
     }
 };

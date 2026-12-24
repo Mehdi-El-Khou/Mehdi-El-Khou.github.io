@@ -994,5 +994,61 @@ window.PROJECT_DETAILS = {
             "Maîtriser un outil ETL professionnel (Talend)",
             "Transformer des données brutes en indicateurs utiles à la décision"
         ]
+    },
+
+    "anapec": {
+        stats: [
+            { value: "3", label: "Espaces (candidat, entreprise, admin)" },
+            { value: "84,5 %", label: "Exactitude du modèle fine-tuné (test)" },
+            { value: "12", label: "Secteurs ESCO" },
+            { value: "Azure", label: "Déployé en ligne" }
+        ],
+        context: [
+            "ANAPEC est une plateforme de placement professionnel inspirée de l'agence marocaine pour l'emploi. Elle relie trois acteurs : le candidat, qui dépose son CV ; l'entreprise, qui publie des offres ; et l'administrateur, qui supervise les comptes et le marché.",
+            "Le candidat ne remplit pas de formulaire : il dépose son CV en PDF ou en Word, et l'application en extrait les compétences, l'expérience, le diplôme et les langues. Elle vérifie aussi que le CV porte bien le nom du compte et qu'il correspond au domaine déclaré.",
+            "Pour chaque offre, un modèle d'embeddings multilingue compare les phrases du CV aux compétences demandées et calcule un score sur 100, toujours expliqué : chaque compétence validée est accompagnée de la phrase du CV qui la prouve, et les compétences manquantes sont listées à part.",
+            "Les captures montrent la vraie application déployée sur Azure, avec des comptes et un CV de démonstration fictifs."
+        ],
+        objectives: [
+            "Lire un CV PDF ou Word sans que le candidat ait à le ressaisir",
+            "Calculer un score de compatibilité expliqué entre un CV et une offre",
+            "Classer automatiquement les candidatures reçues par une entreprise",
+            "Détecter les incohérences : CV d'une autre personne, domaine déclaré différent du contenu",
+            "Déployer la plateforme en ligne avec une base de données gérée"
+        ],
+        features: [
+            "Portail public avec recherche d'offres par poste, ville et secteur",
+            "Lecture du CV en PDF ou DOCX, avec OCR Tesseract pour les documents scannés",
+            "Rejet des documents qui ne sont pas des CV et vérification de l'identité",
+            "Score sur 100 : compétences (50), expérience (20), diplôme (15) et langues (15)",
+            "Preuve affichée pour chaque compétence validée et liste des compétences manquantes",
+            "Lettre de motivation modifiable avant l'envoi de la candidature",
+            "Espace entreprise : publication d'offres et candidatures classées par score",
+            "Espace administrateur : comptes, alertes de cohérence et tableau de bord du marché"
+        ],
+        architecture: [
+            { label: "Modèle", text: "paraphrase-multilingual-MiniLM-L12-v2 (Sentence-Transformers), fine-tuné sur des paires métier / compétence de la taxonomie européenne ESCO. Sur le jeu de test (6 062 paires), l'exactitude passe de 78 % à 84,5 % et le classement correct de 87 % à 92,7 %." },
+            { label: "Données", text: "ESCO 1.2.1 en français, regroupé en 12 secteurs : 1 348 métiers et 9 893 compétences. Le découpage entraînement / test se fait par métier pour éviter les fuites." },
+            { label: "API", text: "FastAPI, SQLAlchemy 2 et PostgreSQL, authentification JWT et rôles vérifiés côté serveur : une entreprise ne voit que les candidatures de ses propres offres." },
+            { label: "Interface", text: "React 19 et Vite, avec trois espaces séparés et un portail public." },
+            { label: "Déploiement", text: "Images Docker publiées sur Azure Container Registry et exécutées sur Azure Container Apps (mise en veille quand le site n'est pas utilisé), base Azure Database for PostgreSQL. Qualité suivie avec SonarQube et intégration continue GitHub Actions." }
+        ],
+        sections: [
+            { title: "Portail public", text: "La page d'accueil présente les dernières offres et les secteurs qui recrutent. Un visiteur peut chercher une offre sans compte, puis se connecter pour postuler.", images: ["01-accueil", "02-offres"] },
+            { title: "Lecture du CV", text: "Le candidat dépose son CV. L'application en extrait les compétences, l'expérience (en séparant stages et emplois), le diplôme et les langues, puis vérifie l'identité et le domaine.", images: ["03-profil-cv"] },
+            { title: "Score expliqué", text: "Sur une offre, le score est détaillé par critère. Chaque compétence validée est justifiée par une phrase du CV, et les compétences absentes sont affichées à part.", images: ["04-analyse-offre", "05-competences-preuves"] },
+            { title: "Espaces entreprise et administrateur", text: "L'entreprise voit ses candidatures classées par compatibilité, avec les compétences trouvées, et peut retenir ou refuser un candidat. L'administrateur suit les comptes, les offres et les alertes.", images: ["06-candidatures-classees", "07-admin-tableau-de-bord"] }
+        ],
+        challenges: [
+            { title: "Des CV très différents", text: "Mises en page en deux colonnes, rubriques en français ou en anglais, dates comme « janv. 2022 – en cours » : l'extraction a dû être rendue robuste à tous ces formats." },
+            { title: "Un score qui reste explicable", text: "Un score seul ne convainc ni le candidat ni le recruteur : chaque point gagné ou perdu est relié à une compétence et à une phrase du CV." },
+            { title: "Déployer un modèle d'IA à petit coût", text: "Le modèle demande environ 2 Go de mémoire. L'image Docker utilise PyTorch en version CPU et l'API se met en veille quand elle n'est pas utilisée, pour rester dans un budget étudiant." }
+        ],
+        learnings: [
+            "Fine-tuner un modèle d'embeddings et l'évaluer sur un jeu de test séparé par métier",
+            "Construire une API sécurisée par rôles avec FastAPI, JWT et PostgreSQL",
+            "Déployer une application conteneurisée sur Azure (Container Apps, Container Registry, PostgreSQL)",
+            "Travailler en équipe avec Git, GitHub, SonarQube et l'intégration continue"
+        ]
     }
 };

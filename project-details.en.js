@@ -265,8 +265,42 @@ window.PROJECT_DETAILS = {
             { label: "Status", text: "Rewriting works end to end. The six other tools are planned and not implemented." }
         ],
         sections: [
-            { title: "AI service endpoints", text: "FastAPI exposes the health check and the rewrite endpoint, with typed request and response schemas validated automatically.", images: ["01-swagger-api"] },
-            { title: "Rewrite request", text: "The request takes the text, the tone, the length, the language and the mode (rewrite or improve). The documentation lists the allowed values for each field.", images: ["02-documentation-api"] }
+            { title: "Architecture", text: "The client talks to the Laravel API with a Sanctum token. Laravel checks the user's credits, forwards the text to the FastAPI service and records the call in the history and the usage log.", images: ["01-architecture"] },
+            { title: "The AI service in action", text: "Responses captured from the running service. Health check, a rewrite request that answers 503 because no model key is configured on this machine (the service never falls back to a weak result), and the validation errors returned for invalid input.", images: ["02-api-console"] },
+            { title: "Tools registry", text: "Each tool has its own endpoint, responsibility and credit cost. Rewriting is the only one implemented; the six others are declared and still to be built.", images: ["03-tools-registry"] },
+            { title: "API documentation", text: "FastAPI generates the interactive documentation, with typed request and response schemas.", images: ["04-swagger-api"] }
+        ]
+    },
+
+    univer: {
+        stats: [
+            { value: "3", label: "Pages (login, teacher, student)" },
+            { value: "React 19", label: "Front end" },
+            { value: "Express", label: "Login API" },
+            { value: "MySQL", label: "Users table" }
+        ],
+        context: [
+            "Univer is an online learning platform for students and teachers that I started as an academic project. The goal is online quizzes (MCQs).",
+            "Only the first building block exists: the login. The front end sends the credentials to an Express API, which looks the user up in MySQL and returns the role. Teachers and students are then sent to their own page.",
+            "The teacher and student pages are empty placeholders for now. Quiz creation, answering and grading are still to be built, which is why the project is marked as in progress."
+        ],
+        objectives: [
+            "Let students and teachers sign in to separate spaces",
+            "Later: teachers create MCQs, students answer them and get a grade"
+        ],
+        features: [
+            "Login form (username and password) in React",
+            "POST /login on the Express API, checked against the users table",
+            "Redirection by role: teacher or student",
+            "Wrong credentials rejected with a 401 error message"
+        ],
+        architecture: [
+            { label: "Front end", text: "React 19 with React Router: a login component and two role pages. Requests go through axios." },
+            { label: "Back end", text: "Node.js and Express on port 5000, with a single route, POST /login." },
+            { label: "Database", text: "MySQL database univerdb with a users table (username, password, role). Passwords are not hashed yet, which is the first thing to fix." }
+        ],
+        sections: [
+            { title: "Login", text: "The entry point of the platform. The role returned by the API decides which space opens.", images: ["01-connexion"] }
         ]
     },
 

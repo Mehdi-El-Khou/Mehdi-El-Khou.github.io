@@ -1140,17 +1140,37 @@ window.PROJECT_GALLERIES = {
     ]
   },
   "orvexa": {
-    "cover": "images/projects/orvexa/thumbs/01-swagger-api.jpg",
+    "cover": "images/projects/orvexa/thumbs/01-architecture.jpg",
     "images": [
       {
-        "src": "images/projects/orvexa/01-swagger-api.jpg",
-        "thumb": "images/projects/orvexa/thumbs/01-swagger-api.jpg",
-        "caption": "Interactive API documentation (Swagger)"
+        "src": "images/projects/orvexa/01-architecture.jpg",
+        "thumb": "images/projects/orvexa/thumbs/01-architecture.jpg",
+        "caption": "Architecture: client, Laravel API and AI service"
       },
       {
-        "src": "images/projects/orvexa/02-documentation-api.jpg",
-        "thumb": "images/projects/orvexa/thumbs/02-documentation-api.jpg",
-        "caption": "Rewrite request schema"
+        "src": "images/projects/orvexa/02-api-console.jpg",
+        "thumb": "images/projects/orvexa/thumbs/02-api-console.jpg",
+        "caption": "Real calls to the AI service"
+      },
+      {
+        "src": "images/projects/orvexa/03-tools-registry.jpg",
+        "thumb": "images/projects/orvexa/thumbs/03-tools-registry.jpg",
+        "caption": "Tools registry: only rewriting is live"
+      },
+      {
+        "src": "images/projects/orvexa/04-swagger-api.jpg",
+        "thumb": "images/projects/orvexa/thumbs/04-swagger-api.jpg",
+        "caption": "Interactive API documentation (Swagger)"
+      }
+    ]
+  },
+  "univer": {
+    "cover": "images/projects/univer/thumbs/01-connexion.jpg",
+    "images": [
+      {
+        "src": "images/projects/univer/01-connexion.jpg",
+        "thumb": "images/projects/univer/thumbs/01-connexion.jpg",
+        "caption": "Login page"
       }
     ]
   },

@@ -1140,17 +1140,37 @@ window.PROJECT_GALLERIES = {
     ]
   },
   "orvexa": {
-    "cover": "images/projects/orvexa/thumbs/01-swagger-api.jpg",
+    "cover": "images/projects/orvexa/thumbs/01-architecture.jpg",
     "images": [
       {
-        "src": "images/projects/orvexa/01-swagger-api.jpg",
-        "thumb": "images/projects/orvexa/thumbs/01-swagger-api.jpg",
-        "caption": "Documentation interactive de l'API (Swagger)"
+        "src": "images/projects/orvexa/01-architecture.jpg",
+        "thumb": "images/projects/orvexa/thumbs/01-architecture.jpg",
+        "caption": "Architecture : client, API Laravel et service IA"
       },
       {
-        "src": "images/projects/orvexa/02-documentation-api.jpg",
-        "thumb": "images/projects/orvexa/thumbs/02-documentation-api.jpg",
-        "caption": "Schéma de la requête de réécriture"
+        "src": "images/projects/orvexa/02-api-console.jpg",
+        "thumb": "images/projects/orvexa/thumbs/02-api-console.jpg",
+        "caption": "Appels réels au service IA"
+      },
+      {
+        "src": "images/projects/orvexa/03-tools-registry.jpg",
+        "thumb": "images/projects/orvexa/thumbs/03-tools-registry.jpg",
+        "caption": "Registre des outils : seule la réécriture est active"
+      },
+      {
+        "src": "images/projects/orvexa/04-swagger-api.jpg",
+        "thumb": "images/projects/orvexa/thumbs/04-swagger-api.jpg",
+        "caption": "Documentation interactive de l'API (Swagger)"
+      }
+    ]
+  },
+  "univer": {
+    "cover": "images/projects/univer/thumbs/01-connexion.jpg",
+    "images": [
+      {
+        "src": "images/projects/univer/01-connexion.jpg",
+        "thumb": "images/projects/univer/thumbs/01-connexion.jpg",
+        "caption": "Page de connexion"
       }
     ]
   },

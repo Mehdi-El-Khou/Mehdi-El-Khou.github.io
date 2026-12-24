@@ -265,8 +265,42 @@ window.PROJECT_DETAILS = {
             { label: "État", text: "La réécriture fonctionne de bout en bout. Les six autres outils sont prévus et non implémentés." }
         ],
         sections: [
-            { title: "Points d'entrée du service IA", text: "FastAPI expose la vérification de santé et le point de réécriture, avec des schémas de requête et de réponse typés et validés automatiquement.", images: ["01-swagger-api"] },
-            { title: "Requête de réécriture", text: "La requête contient le texte, le ton, la longueur, la langue et le mode (réécrire ou améliorer). La documentation liste les valeurs autorisées pour chaque champ.", images: ["02-documentation-api"] }
+            { title: "Architecture", text: "Le client parle à l'API Laravel avec un jeton Sanctum. Laravel vérifie les crédits de l'utilisateur, transmet le texte au service FastAPI et enregistre l'appel dans l'historique et le journal d'usage.", images: ["01-architecture"] },
+            { title: "Le service IA en action", text: "Réponses capturées sur le service en cours d'exécution. Vérification de santé, requête de réécriture qui répond 503 car aucune clé de modèle n'est configurée sur cette machine (le service ne renvoie jamais un résultat médiocre en secours) et erreurs de validation renvoyées pour une entrée invalide.", images: ["02-api-console"] },
+            { title: "Registre des outils", text: "Chaque outil a son propre point d'entrée, sa responsabilité et son coût en crédits. La réécriture est la seule implémentée ; les six autres sont déclarés et restent à construire.", images: ["03-tools-registry"] },
+            { title: "Documentation de l'API", text: "FastAPI génère la documentation interactive, avec des schémas de requête et de réponse typés.", images: ["04-swagger-api"] }
+        ]
+    },
+
+    univer: {
+        stats: [
+            { value: "3", label: "Pages (connexion, prof, étudiant)" },
+            { value: "React 19", label: "Front end" },
+            { value: "Express", label: "API de connexion" },
+            { value: "MySQL", label: "Table des utilisateurs" }
+        ],
+        context: [
+            "Univer est une plateforme d'apprentissage en ligne pour étudiants et enseignants, que j'ai commencée dans un cadre académique. L'objectif est de proposer des quiz en ligne (QCM).",
+            "Seule la première brique existe : la connexion. Le front end envoie les identifiants à une API Express, qui cherche l'utilisateur dans MySQL et renvoie son rôle. Enseignants et étudiants sont alors dirigés vers leur propre page.",
+            "Les pages enseignant et étudiant sont pour l'instant des squelettes vides. La création de quiz, les réponses et la correction restent à construire, c'est pourquoi le projet est marqué en cours."
+        ],
+        objectives: [
+            "Permettre aux étudiants et aux enseignants de se connecter à des espaces séparés",
+            "Plus tard : l'enseignant crée des QCM, l'étudiant y répond et obtient une note"
+        ],
+        features: [
+            "Formulaire de connexion (identifiant et mot de passe) en React",
+            "POST /login sur l'API Express, vérifié dans la table des utilisateurs",
+            "Redirection selon le rôle : enseignant ou étudiant",
+            "Identifiants incorrects rejetés avec une erreur 401"
+        ],
+        architecture: [
+            { label: "Front end", text: "React 19 avec React Router : un composant de connexion et deux pages par rôle. Les requêtes passent par axios." },
+            { label: "Back end", text: "Node.js et Express sur le port 5000, avec une seule route, POST /login." },
+            { label: "Base de données", text: "Base MySQL univerdb avec une table users (username, password, role). Les mots de passe ne sont pas encore hachés, c'est la première chose à corriger." }
+        ],
+        sections: [
+            { title: "Connexion", text: "Le point d'entrée de la plateforme. Le rôle renvoyé par l'API décide de l'espace qui s'ouvre.", images: ["01-connexion"] }
         ]
     },
 

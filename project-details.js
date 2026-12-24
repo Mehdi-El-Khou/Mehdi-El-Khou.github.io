@@ -238,12 +238,12 @@ window.PROJECT_DETAILS = {
             { value: "1", label: "Outil actif (réécriture)" },
             { value: "3", label: "Langues (EN, FR, AR)" },
             { value: "2", label: "Services (FastAPI, Laravel)" },
-            { value: "Sanctum", label: "Authentification" }
+            { value: "100/100", label: "Score de qualité sur mes tests" }
         ],
         context: [
-            "Orvexa est une plateforme d'outils IA d'écriture répartie en deux services : un service FastAPI qui dialogue avec le modèle de langage, et une API Laravel qui gère les comptes, les crédits et l'historique.",
-            "À ce stade, un seul outil est actif : la réécriture et la correction de textes en anglais, français et arabe. Les autres outils (traduction, questions sur un PDF, CV, idées, images, données) sont déclarés dans le registre avec leur coût en crédits, mais leurs routeurs sont encore des squelettes non branchés.",
-            "Les captures montrent la documentation interactive du service IA, générée par FastAPI. L'interface Laravel n'est pas présentée."
+            "Orvexa est une plateforme d'outils IA d'écriture répartie en deux services : un service FastAPI qui dialogue avec le modèle de langage, et une API Laravel qui gère les comptes, les crédits, l'historique et l'administration.",
+            "À ce stade, un seul outil est actif : la réécriture et la correction de textes en anglais, français et arabe. Les autres outils (traduction, questions sur un PDF, CV, idées, images, données) sont déclarés dans le registre avec leur coût en crédits, mais ne sont pas encore implémentés.",
+            "Le projet n'a pas encore d'interface web : il s'utilise par son API. Les captures montrent la vraie plateforme lancée en local, avec des comptes de démonstration : chaque écran affiche les réponses réelles de l'API."
         ],
         objectives: [
             "Proposer un outil de réécriture avec choix du ton, de la longueur et de la langue",
@@ -252,23 +252,26 @@ window.PROJECT_DETAILS = {
             "Séparer le moteur IA de la logique de comptes et de facturation"
         ],
         features: [
-            "POST /v1/rewrite : réécrit ou améliore un texte jusqu'à 12 000 caractères, avec quatre tons (neutre, professionnel, amical, concis) et trois longueurs (identique, plus court, plus long)",
-            "Réponse avec le texte produit, le fournisseur utilisé, les crédits consommés et un score de qualité de 0 à 100",
-            "GET /health : indique si le modèle de langage est configuré",
-            "API Laravel : inscription, connexion, profil, historique des outils (liste, archivage, suppression) et espace administrateur (statistiques, utilisateurs, usage)",
-            "Crédits vérifiés avant chaque appel, administrateurs exemptés"
+            "Réécrire ou améliorer un texte jusqu'à 12 000 caractères, avec quatre tons (neutre, professionnel, amical, concis) et trois longueurs (identique, plus court, plus long)",
+            "Français, anglais et arabe, avec un score de qualité de 0 à 100 sur chaque réponse",
+            "Inscription, connexion, profil et authentification par jeton (Sanctum)",
+            "Formule gratuite avec des crédits qui se renouvellent, vérifiés avant chaque appel",
+            "Historique de chaque exécution, avec archivage, restauration et suppression",
+            "Espace administrateur : statistiques, gestion des utilisateurs et journal d'usage, interdit aux utilisateurs normaux"
         ],
         architecture: [
             { label: "Service IA", text: "FastAPI (Python). Le texte est envoyé à un modèle de langage via Groq ou OpenAI, après des corrections de lexique français et une vérification avec l'API publique LanguageTool. Sans clé d'API, le service répond 503 plutôt que de renvoyer un résultat médiocre." },
             { label: "API", text: "Laravel 12 avec jetons Sanctum. La route de l'outil transmet la demande au service IA, renvoie 402 quand les crédits sont épuisés et enregistre chaque appel dans un historique et un journal d'usage." },
-            { label: "Base de données", text: "SQLite avec les utilisateurs (rôle et crédits), les jetons d'accès, l'historique des outils et le journal d'usage." },
-            { label: "État", text: "La réécriture fonctionne de bout en bout. Les six autres outils sont prévus et non implémentés." }
+            { label: "Base de données", text: "SQLite avec les utilisateurs (rôle, formule et crédits), les jetons d'accès, l'historique des outils et le journal d'usage." },
+            { label: "État", text: "La réécriture fonctionne de bout en bout. Les six autres outils sont prévus et non implémentés, et il n'y a pas encore de front end." }
         ],
         sections: [
             { title: "Architecture", text: "Le client parle à l'API Laravel avec un jeton Sanctum. Laravel vérifie les crédits de l'utilisateur, transmet le texte au service FastAPI et enregistre l'appel dans l'historique et le journal d'usage.", images: ["01-architecture"] },
-            { title: "Le service IA en action", text: "Réponses capturées sur le service en cours d'exécution. Vérification de santé, requête de réécriture qui répond 503 car aucune clé de modèle n'est configurée sur cette machine (le service ne renvoie jamais un résultat médiocre en secours) et erreurs de validation renvoyées pour une entrée invalide.", images: ["02-api-console"] },
-            { title: "Registre des outils", text: "Chaque outil a son propre point d'entrée, sa responsabilité et son coût en crédits. La réécriture est la seule implémentée ; les six autres sont déclarés et restent à construire.", images: ["03-tools-registry"] },
-            { title: "Documentation de l'API", text: "FastAPI génère la documentation interactive, avec des schémas de requête et de réponse typés.", images: ["04-swagger-api"] }
+            { title: "Réécriture", text: "Trois vraies exécutions : une phrase de candidature en français, une annonce en anglais avec des fautes de grammaire et une phrase en arabe. Chaque réponse revient avec son score de qualité et les crédits restants.", images: ["02-reecriture"] },
+            { title: "Compte et crédits", text: "Un nouveau compte démarre sur la formule gratuite avec 125 crédits. Chaque réécriture coûte un crédit. Un mauvais mot de passe est rejeté avec une erreur de validation.", images: ["03-compte-credits"] },
+            { title: "Historique", text: "Chaque exécution est enregistrée pour son utilisateur avec le texte d'entrée, le résultat, la langue et la qualité, et peut être archivée ou supprimée.", images: ["04-historique"] },
+            { title: "Administration", text: "Les administrateurs voient le nombre d'utilisateurs, de réécritures et de crédits consommés, la liste des utilisateurs et le journal d'usage. Un utilisateur normal reçoit une erreur 403 sur ces routes.", images: ["05-administration"] },
+            { title: "Registre des outils", text: "Chaque outil a son propre point d'entrée, sa responsabilité et son coût en crédits. La réécriture est la seule implémentée ; les six autres sont déclarés et restent à construire.", images: ["06-registre-outils"] }
         ]
     },
 
@@ -300,7 +303,9 @@ window.PROJECT_DETAILS = {
             { label: "Base de données", text: "Base MySQL univerdb avec une table users (username, password, role). Les mots de passe ne sont pas encore hachés, c'est la première chose à corriger." }
         ],
         sections: [
-            { title: "Connexion", text: "Le point d'entrée de la plateforme. Le rôle renvoyé par l'API décide de l'espace qui s'ouvre.", images: ["01-connexion"] }
+            { title: "Connexion", text: "Le point d'entrée de la plateforme : un formulaire identifiant et mot de passe, rempli ici avec un compte enseignant de démonstration.", images: ["01-connexion"] },
+            { title: "Redirection selon le rôle", text: "L'API renvoie le rôle stocké en base et le routeur React ouvre la page correspondante : page enseignant ou page étudiant. Les deux sont des squelettes pour l'instant.", images: ["02-redirection-roles"] },
+            { title: "Base de données et API", text: "La table users de la base MySQL univerdb et les réponses de POST /login : le rôle en cas de succès, une erreur 401 si le mot de passe est faux. Les comptes montrés ont été créés pour ces captures.", images: ["03-base-et-api"] }
         ]
     },
 

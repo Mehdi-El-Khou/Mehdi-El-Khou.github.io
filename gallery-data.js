@@ -1148,19 +1148,29 @@ window.PROJECT_GALLERIES = {
         "caption": "Architecture : client, API Laravel et service IA"
       },
       {
-        "src": "images/projects/orvexa/02-api-console.jpg",
-        "thumb": "images/projects/orvexa/thumbs/02-api-console.jpg",
-        "caption": "Appels réels au service IA"
+        "src": "images/projects/orvexa/02-reecriture.jpg",
+        "thumb": "images/projects/orvexa/thumbs/02-reecriture.jpg",
+        "caption": "Outil de réécriture : texte original et réécrit en français, anglais et arabe"
       },
       {
-        "src": "images/projects/orvexa/03-tools-registry.jpg",
-        "thumb": "images/projects/orvexa/thumbs/03-tools-registry.jpg",
+        "src": "images/projects/orvexa/03-compte-credits.jpg",
+        "thumb": "images/projects/orvexa/thumbs/03-compte-credits.jpg",
+        "caption": "Compte, crédits et authentification"
+      },
+      {
+        "src": "images/projects/orvexa/04-historique.jpg",
+        "thumb": "images/projects/orvexa/thumbs/04-historique.jpg",
+        "caption": "Historique des outils"
+      },
+      {
+        "src": "images/projects/orvexa/05-administration.jpg",
+        "thumb": "images/projects/orvexa/thumbs/05-administration.jpg",
+        "caption": "Espace administrateur"
+      },
+      {
+        "src": "images/projects/orvexa/06-registre-outils.jpg",
+        "thumb": "images/projects/orvexa/thumbs/06-registre-outils.jpg",
         "caption": "Registre des outils : seule la réécriture est active"
-      },
-      {
-        "src": "images/projects/orvexa/04-swagger-api.jpg",
-        "thumb": "images/projects/orvexa/thumbs/04-swagger-api.jpg",
-        "caption": "Documentation interactive de l'API (Swagger)"
       }
     ]
   },
@@ -1171,6 +1181,16 @@ window.PROJECT_GALLERIES = {
         "src": "images/projects/univer/01-connexion.jpg",
         "thumb": "images/projects/univer/thumbs/01-connexion.jpg",
         "caption": "Page de connexion"
+      },
+      {
+        "src": "images/projects/univer/02-redirection-roles.jpg",
+        "thumb": "images/projects/univer/thumbs/02-redirection-roles.jpg",
+        "caption": "Redirection selon le rôle : pages enseignant et étudiant"
+      },
+      {
+        "src": "images/projects/univer/03-base-et-api.jpg",
+        "thumb": "images/projects/univer/thumbs/03-base-et-api.jpg",
+        "caption": "Base de données et API de connexion"
       }
     ]
   },

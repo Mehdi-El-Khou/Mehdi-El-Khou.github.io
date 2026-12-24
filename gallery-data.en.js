@@ -1148,19 +1148,29 @@ window.PROJECT_GALLERIES = {
         "caption": "Architecture: client, Laravel API and AI service"
       },
       {
-        "src": "images/projects/orvexa/02-api-console.jpg",
-        "thumb": "images/projects/orvexa/thumbs/02-api-console.jpg",
-        "caption": "Real calls to the AI service"
+        "src": "images/projects/orvexa/02-reecriture.jpg",
+        "thumb": "images/projects/orvexa/thumbs/02-reecriture.jpg",
+        "caption": "Rewrite tool: original and rewritten text in French, English and Arabic"
       },
       {
-        "src": "images/projects/orvexa/03-tools-registry.jpg",
-        "thumb": "images/projects/orvexa/thumbs/03-tools-registry.jpg",
+        "src": "images/projects/orvexa/03-compte-credits.jpg",
+        "thumb": "images/projects/orvexa/thumbs/03-compte-credits.jpg",
+        "caption": "Account, credits and authentication"
+      },
+      {
+        "src": "images/projects/orvexa/04-historique.jpg",
+        "thumb": "images/projects/orvexa/thumbs/04-historique.jpg",
+        "caption": "Tool history"
+      },
+      {
+        "src": "images/projects/orvexa/05-administration.jpg",
+        "thumb": "images/projects/orvexa/thumbs/05-administration.jpg",
+        "caption": "Administrator area"
+      },
+      {
+        "src": "images/projects/orvexa/06-registre-outils.jpg",
+        "thumb": "images/projects/orvexa/thumbs/06-registre-outils.jpg",
         "caption": "Tools registry: only rewriting is live"
-      },
-      {
-        "src": "images/projects/orvexa/04-swagger-api.jpg",
-        "thumb": "images/projects/orvexa/thumbs/04-swagger-api.jpg",
-        "caption": "Interactive API documentation (Swagger)"
       }
     ]
   },
@@ -1171,6 +1181,16 @@ window.PROJECT_GALLERIES = {
         "src": "images/projects/univer/01-connexion.jpg",
         "thumb": "images/projects/univer/thumbs/01-connexion.jpg",
         "caption": "Login page"
+      },
+      {
+        "src": "images/projects/univer/02-redirection-roles.jpg",
+        "thumb": "images/projects/univer/thumbs/02-redirection-roles.jpg",
+        "caption": "Role-based redirection: teacher and student pages"
+      },
+      {
+        "src": "images/projects/univer/03-base-et-api.jpg",
+        "thumb": "images/projects/univer/thumbs/03-base-et-api.jpg",
+        "caption": "Database and login API"
       }
     ]
   },

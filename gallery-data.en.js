@@ -1139,6 +1139,21 @@ window.PROJECT_GALLERIES = {
       }
     ]
   },
+  "orvexa": {
+    "cover": "images/projects/orvexa/thumbs/01-swagger-api.jpg",
+    "images": [
+      {
+        "src": "images/projects/orvexa/01-swagger-api.jpg",
+        "thumb": "images/projects/orvexa/thumbs/01-swagger-api.jpg",
+        "caption": "Interactive API documentation (Swagger)"
+      },
+      {
+        "src": "images/projects/orvexa/02-documentation-api.jpg",
+        "thumb": "images/projects/orvexa/thumbs/02-documentation-api.jpg",
+        "caption": "Rewrite request schema"
+      }
+    ]
+  },
   "certificats": {
     "images": [
       {

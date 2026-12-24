@@ -233,6 +233,43 @@ window.PROJECT_DETAILS = {
         ]
     },
 
+    orvexa: {
+        stats: [
+            { value: "1", label: "Outil actif (réécriture)" },
+            { value: "3", label: "Langues (EN, FR, AR)" },
+            { value: "2", label: "Services (FastAPI, Laravel)" },
+            { value: "Sanctum", label: "Authentification" }
+        ],
+        context: [
+            "Orvexa est une plateforme d'outils IA d'écriture répartie en deux services : un service FastAPI qui dialogue avec le modèle de langage, et une API Laravel qui gère les comptes, les crédits et l'historique.",
+            "À ce stade, un seul outil est actif : la réécriture et la correction de textes en anglais, français et arabe. Les autres outils (traduction, questions sur un PDF, CV, idées, images, données) sont déclarés dans le registre avec leur coût en crédits, mais leurs routeurs sont encore des squelettes non branchés.",
+            "Les captures montrent la documentation interactive du service IA, générée par FastAPI. L'interface Laravel n'est pas présentée."
+        ],
+        objectives: [
+            "Proposer un outil de réécriture avec choix du ton, de la longueur et de la langue",
+            "Garder une qualité de sortie élevée, avec un score cible entre 90 et 100",
+            "Facturer en crédits par outil et conserver l'historique de chaque utilisateur",
+            "Séparer le moteur IA de la logique de comptes et de facturation"
+        ],
+        features: [
+            "POST /v1/rewrite : réécrit ou améliore un texte jusqu'à 12 000 caractères, avec quatre tons (neutre, professionnel, amical, concis) et trois longueurs (identique, plus court, plus long)",
+            "Réponse avec le texte produit, le fournisseur utilisé, les crédits consommés et un score de qualité de 0 à 100",
+            "GET /health : indique si le modèle de langage est configuré",
+            "API Laravel : inscription, connexion, profil, historique des outils (liste, archivage, suppression) et espace administrateur (statistiques, utilisateurs, usage)",
+            "Crédits vérifiés avant chaque appel, administrateurs exemptés"
+        ],
+        architecture: [
+            { label: "Service IA", text: "FastAPI (Python). Le texte est envoyé à un modèle de langage via Groq ou OpenAI, après des corrections de lexique français et une vérification avec l'API publique LanguageTool. Sans clé d'API, le service répond 503 plutôt que de renvoyer un résultat médiocre." },
+            { label: "API", text: "Laravel 12 avec jetons Sanctum. La route de l'outil transmet la demande au service IA, renvoie 402 quand les crédits sont épuisés et enregistre chaque appel dans un historique et un journal d'usage." },
+            { label: "Base de données", text: "SQLite avec les utilisateurs (rôle et crédits), les jetons d'accès, l'historique des outils et le journal d'usage." },
+            { label: "État", text: "La réécriture fonctionne de bout en bout. Les six autres outils sont prévus et non implémentés." }
+        ],
+        sections: [
+            { title: "Points d'entrée du service IA", text: "FastAPI expose la vérification de santé et le point de réécriture, avec des schémas de requête et de réponse typés et validés automatiquement.", images: ["01-swagger-api"] },
+            { title: "Requête de réécriture", text: "La requête contient le texte, le ton, la longueur, la langue et le mode (réécrire ou améliorer). La documentation liste les valeurs autorisées pour chaque champ.", images: ["02-documentation-api"] }
+        ]
+    },
+
     anp: {
         stats: [
             { value: "3", label: "Rôles" },

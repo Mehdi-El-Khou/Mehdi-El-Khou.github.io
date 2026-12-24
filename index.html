@@ -286,150 +286,8 @@
                 </div>
 
                 <div class="projects-grid">
-                    <!-- 1. Stage ANP -->
-                    <article class="project-card project-featured" data-category="stage" data-gallery-card="anp">
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-badge badge-stage">Internship</span>
-                                <span class="project-date">Summer 2026</span>
-                            </div>
-                            <h3>ANP Internship – Complaints management</h3>
-                            <p>Platform of the National Ports Agency for filing and tracking complaints: multiple roles, approval workflow, history, PDF export and an AI assistant that drafts the complaint and predicts its priority and category.</p>
-                            <div class="project-tech">
-                                <span>Laravel</span>
-                                <span>MySQL</span>
-                                <span>Tailwind CSS</span>
-                                <span>Python</span>
-                                <span>XGBoost</span>
-                            </div>
-                            <div class="project-links">
-                                <button type="button" class="project-action" data-gallery="anp" data-icon="fas fa-anchor">
-                                    <span>View case study</span>
-                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- 2. Stage SRM-MS -->
-                    <article class="project-card project-featured" data-category="stage" data-gallery-card="srm">
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-badge badge-stage">Internship</span>
-                                <span class="project-date">Summer 2025</span>
-                            </div>
-                            <h3>SRM-MS Internship – Technical requests tracking</h3>
-                            <p>Platform that centralizes customers' technical requests (subscription, meter change, leaks…) until they are resolved, with technician assignment, notifications, messaging, statistics and PDF export.</p>
-                            <div class="project-tech">
-                                <span>Laravel</span>
-                                <span>MySQL</span>
-                                <span>Tailwind CSS</span>
-                                <span>Alpine.js</span>
-                            </div>
-                            <div class="project-links">
-                                <button type="button" class="project-action" data-gallery="srm" data-icon="fas fa-droplet">
-                                    <span>View case study</span>
-                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- 4. Sentiment analysis -->
-                    <article class="project-card project-featured" data-category="ia" data-gallery-card="strategies">
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-badge badge-ia">AI &amp; Data</span>
-                                <span class="project-date">May 2026</span>
-                            </div>
-                            <h3>Data exploration strategies – Sentiment analysis</h3>
-                            <p>Sentiment analysis of e-commerce reviews (Amazon Reviews) with a fine-tuned DistilBERT model and a TF-IDF model, plus a dashboard that explains predictions with SHAP.</p>
-                            <div class="project-tech">
-                                <span>Python</span>
-                                <span>DistilBERT</span>
-                                <span>scikit-learn</span>
-                                <span>SHAP</span>
-                                <span>Streamlit</span>
-                            </div>
-                            <div class="project-links">
-                                <button type="button" class="project-action" data-gallery="strategies" data-icon="fas fa-comment-dots">
-                                    <span>View case study</span>
-                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- 19. Road Damage AI -->
-                    <article class="project-card" data-category="web ia" data-gallery-card="road-damage">
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-badge badge-ia">AI &amp; Data</span>
-                                <span class="project-badge">Web</span>
-                                <span class="project-date">Dec. 2026</span>
-                            </div>
-                            <h3>Road Damage AI – Road damage detection</h3>
-                            <p>From a photo of a road, the application detects and outlines damage to the road surface. A YOLO model is fine-tuned on a Kaggle dataset of annotated road images. It is adapted to detect the different types of damage, with a class and a confidence score for each detection. React displays the annotated image. A Road Damage Score from 0 to 100 is computed from the damage class, the model confidence and the detected area, and each analysis is saved in a SQLite history shown on a dashboard.</p>
-                            <div class="project-tech">
-                                <span>React</span>
-                                <span>Python</span>
-                                <span>FastAPI</span>
-                                <span>SQLite</span>
-                                <span>YOLO</span>
-                                <span>YOLO fine-tuning</span>
-                                <span>Deep Learning</span>
-                                <span>Computer vision</span>
-                                <span>Kaggle Dataset</span>
-                            </div>
-                            <div class="project-links">
-                                <button type="button" class="project-action" data-gallery="road-damage" data-icon="fas fa-road">
-                                    <span>View case study</span>
-                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                                </button>
-                                <a class="project-action" href="https://github.com/Mehdi-El-Khou/Road_Damage_Ai" target="_blank" rel="noopener">
-                                    <span>View on GitHub</span>
-                                    <i class="fab fa-github" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- 21. UrbanMap Gen -->
-                    <article class="project-card" data-category="ia" data-gallery-card="urbanmap-gen">
-                        <div class="project-content">
-                            <div class="project-meta">
-                                <span class="project-badge badge-ia">AI &amp; Data</span>
-                                <span class="project-date">Dec. 2026</span>
-                            </div>
-                            <h3>UrbanMap Gen – Aerial images to road maps</h3>
-                            <p>Group generative AI project (EMSI): turning an aerial image into a stylized road map with Pix2Pix (U-Net generator, PatchGAN discriminator), then checking that the roads of the generated map are usable. I handled the data preparation (Maps dataset, 256 px, train/val/test split), the road masks by manually validated HSV thresholding, a classical computer vision baseline and the reference Pix2Pix model. The team compared it with a variant using an edge loss and one adding road continuity: the edge-loss model is the best, with a road IoU of 0.433 against 0.413 for the reference. A Streamlit demo lets you try the three models.</p>
-                            <div class="project-tech">
-                                <span>Pix2Pix</span>
-                                <span>GAN</span>
-                                <span>U-Net</span>
-                                <span>PatchGAN</span>
-                                <span>PyTorch</span>
-                                <span>OpenCV</span>
-                                <span>Google Colab</span>
-                                <span>clDice</span>
-                                <span>Python</span>
-                                <span>Streamlit</span>
-                            </div>
-                            <div class="project-links">
-                                <button type="button" class="project-action" data-gallery="urbanmap-gen" data-icon="fas fa-map">
-                                    <span>View case study</span>
-                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                                </button>
-                                <a class="project-action" href="https://github.com/Mehdi-El-Khou/urban-map-gen" target="_blank" rel="noopener">
-                                    <span>View on GitHub</span>
-                                    <i class="fab fa-github" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- 18. Rihla -->
-                    <article class="project-card" data-category="web ia" data-gallery-card="rihla">
+                                        <!-- 18. Rihla -->
+                    <article class="project-card project-featured" data-category="web ia" data-gallery-card="rihla">
                         <div class="project-content">
                             <div class="project-meta">
                                 <span class="project-badge badge-ia">AI &amp; Data</span>
@@ -469,7 +327,7 @@
                     </article>
 
                     <!-- 20. Marketing content generator -->
-                    <article class="project-card" data-category="web ia" data-gallery-card="marketgen-ai">
+                    <article class="project-card project-featured" data-category="web ia" data-gallery-card="marketgen-ai">
                         <div class="project-content">
                             <div class="project-meta">
                                 <span class="project-badge badge-ia">AI &amp; Data</span>
@@ -499,6 +357,148 @@
                                     <i class="fas fa-arrow-right" aria-hidden="true"></i>
                                 </button>
                                 <a class="project-action" href="https://github.com/Mehdi-El-Khou/dev_app_marketing_ai" target="_blank" rel="noopener">
+                                    <span>View on GitHub</span>
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 19. Road Damage AI -->
+                    <article class="project-card project-featured" data-category="web ia" data-gallery-card="road-damage">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">AI &amp; Data</span>
+                                <span class="project-badge">Web</span>
+                                <span class="project-date">Dec. 2026</span>
+                            </div>
+                            <h3>Road Damage AI – Road damage detection</h3>
+                            <p>From a photo of a road, the application detects and outlines damage to the road surface. A YOLO model is fine-tuned on a Kaggle dataset of annotated road images. It is adapted to detect the different types of damage, with a class and a confidence score for each detection. React displays the annotated image. A Road Damage Score from 0 to 100 is computed from the damage class, the model confidence and the detected area, and each analysis is saved in a SQLite history shown on a dashboard.</p>
+                            <div class="project-tech">
+                                <span>React</span>
+                                <span>Python</span>
+                                <span>FastAPI</span>
+                                <span>SQLite</span>
+                                <span>YOLO</span>
+                                <span>YOLO fine-tuning</span>
+                                <span>Deep Learning</span>
+                                <span>Computer vision</span>
+                                <span>Kaggle Dataset</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="road-damage" data-icon="fas fa-road">
+                                    <span>View case study</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                                <a class="project-action" href="https://github.com/Mehdi-El-Khou/Road_Damage_Ai" target="_blank" rel="noopener">
+                                    <span>View on GitHub</span>
+                                    <i class="fab fa-github" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+<!-- 1. Stage ANP -->
+                    <article class="project-card" data-category="stage" data-gallery-card="anp">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-stage">Internship</span>
+                                <span class="project-date">Summer 2026</span>
+                            </div>
+                            <h3>ANP Internship – Complaints management</h3>
+                            <p>Platform of the National Ports Agency for filing and tracking complaints: multiple roles, approval workflow, history, PDF export and an AI assistant that drafts the complaint and predicts its priority and category.</p>
+                            <div class="project-tech">
+                                <span>Laravel</span>
+                                <span>MySQL</span>
+                                <span>Tailwind CSS</span>
+                                <span>Python</span>
+                                <span>XGBoost</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="anp" data-icon="fas fa-anchor">
+                                    <span>View case study</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 2. Stage SRM-MS -->
+                    <article class="project-card" data-category="stage" data-gallery-card="srm">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-stage">Internship</span>
+                                <span class="project-date">Summer 2025</span>
+                            </div>
+                            <h3>SRM-MS Internship – Technical requests tracking</h3>
+                            <p>Platform that centralizes customers' technical requests (subscription, meter change, leaks…) until they are resolved, with technician assignment, notifications, messaging, statistics and PDF export.</p>
+                            <div class="project-tech">
+                                <span>Laravel</span>
+                                <span>MySQL</span>
+                                <span>Tailwind CSS</span>
+                                <span>Alpine.js</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="srm" data-icon="fas fa-droplet">
+                                    <span>View case study</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 4. Sentiment analysis -->
+                    <article class="project-card" data-category="ia" data-gallery-card="strategies">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">AI &amp; Data</span>
+                                <span class="project-date">May 2026</span>
+                            </div>
+                            <h3>Data exploration strategies – Sentiment analysis</h3>
+                            <p>Sentiment analysis of e-commerce reviews (Amazon Reviews) with a fine-tuned DistilBERT model and a TF-IDF model, plus a dashboard that explains predictions with SHAP.</p>
+                            <div class="project-tech">
+                                <span>Python</span>
+                                <span>DistilBERT</span>
+                                <span>scikit-learn</span>
+                                <span>SHAP</span>
+                                <span>Streamlit</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="strategies" data-icon="fas fa-comment-dots">
+                                    <span>View case study</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 21. UrbanMap Gen -->
+                    <article class="project-card" data-category="ia" data-gallery-card="urbanmap-gen">
+                        <div class="project-content">
+                            <div class="project-meta">
+                                <span class="project-badge badge-ia">AI &amp; Data</span>
+                                <span class="project-date">Dec. 2026</span>
+                            </div>
+                            <h3>UrbanMap Gen – Aerial images to road maps</h3>
+                            <p>Group generative AI project (EMSI): turning an aerial image into a stylized road map with Pix2Pix (U-Net generator, PatchGAN discriminator), then checking that the roads of the generated map are usable. I handled the data preparation (Maps dataset, 256 px, train/val/test split), the road masks by manually validated HSV thresholding, a classical computer vision baseline and the reference Pix2Pix model. The team compared it with a variant using an edge loss and one adding road continuity: the edge-loss model is the best, with a road IoU of 0.433 against 0.413 for the reference. A Streamlit demo lets you try the three models.</p>
+                            <div class="project-tech">
+                                <span>Pix2Pix</span>
+                                <span>GAN</span>
+                                <span>U-Net</span>
+                                <span>PatchGAN</span>
+                                <span>PyTorch</span>
+                                <span>OpenCV</span>
+                                <span>Google Colab</span>
+                                <span>clDice</span>
+                                <span>Python</span>
+                                <span>Streamlit</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="project-action" data-gallery="urbanmap-gen" data-icon="fas fa-map">
+                                    <span>View case study</span>
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </button>
+                                <a class="project-action" href="https://github.com/Mehdi-El-Khou/urban-map-gen" target="_blank" rel="noopener">
                                     <span>View on GitHub</span>
                                     <i class="fab fa-github" aria-hidden="true"></i>
                                 </a>

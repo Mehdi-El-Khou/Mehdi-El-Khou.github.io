@@ -193,6 +193,46 @@ window.PROJECT_DETAILS = {
         ]
     },
 
+    "anp-dashboard": {
+        stats: [
+            { value: "3", label: "Ports couverts" },
+            { value: "10", label: "Types d'équipement" },
+            { value: "Excel", label: "Import et export" },
+            { value: "Laravel 12", label: "Framework" }
+        ],
+        context: [
+            "J'ai réalisé cet outil pendant mon stage à l'Agence Nationale des Ports (ANP), à Safi. Le matériel informatique des ports (ordinateurs, imprimantes, téléphones, onduleurs, vidéoprojecteurs) était suivi dans des fichiers Excel, un par site, ce qui rendait difficile d'avoir une vue d'ensemble du parc ou de savoir ce qu'il fallait renouveler.",
+            "TB-Board centralise cet inventaire dans une seule application web : un tableau de bord résume le parc, l'inventaire se recherche et se filtre, et chaque équipement a sa propre fiche. Les fichiers Excel peuvent toujours être importés, et l'inventaire filtré peut être exporté vers Excel.",
+            "Les captures ci-dessous utilisent des données de démonstration, pas l'inventaire réel de l'Agence."
+        ],
+        objectives: [
+            "Remplacer des fichiers Excel dispersés par un inventaire unique",
+            "Donner aux responsables une vue d'ensemble du parc et de ce qui doit être renouvelé",
+            "Repérer rapidement les fiches incomplètes (numéro d'inventaire ou de série manquant)",
+            "Garder une trace de chaque import et export"
+        ],
+        features: [
+            "Tableau de bord : chiffres clés et graphiques par port, état du matériel, type et marque",
+            "Inventaire avec recherche et filtres par port, emplacement, entité, type, état et données à compléter",
+            "Création, consultation, modification et suppression d'une fiche d'équipement",
+            "Import de fichiers .xlsx et .csv, ajoutés au parc ou en remplacement",
+            "Export Excel de l'inventaire filtré",
+            "Historique des imports et exports, avec téléchargement de chaque fichier"
+        ],
+        architecture: [
+            { label: "Back end", text: "Laravel 12 et PHP 8.2 : contrôleurs pour le tableau de bord, les équipements, l'import, l'export et l'historique, plus trois services (import, export et synchronisation Excel)." },
+            { label: "Base de données", text: "SQLite avec une table des équipements (utilisateur, port, emplacement, entité, type, marque, modèle, numéro de série, code d'inventaire, état fonctionnel et matériel) et une table d'historique." },
+            { label: "Excel", text: "PhpSpreadsheet lit les fichiers de chaque site et écrit les exports. Une commande en ligne est aussi prévue pour synchroniser les fichiers Excel." },
+            { label: "Interface", text: "Blade, Tailwind CSS 4 et Vite, avec Chart.js pour les graphiques et Alpine.js pour les interactions." }
+        ],
+        sections: [
+            { title: "Tableau de bord", text: "La page d'accueil indique combien d'équipements sont référencés, combien sont en bon état, combien sont à remplacer et combien n'ont pas de numéro d'inventaire. Des graphiques répartissent le parc par port, par état, par type et par marque.", images: ["01-tableau-de-bord"] },
+            { title: "Inventaire", text: "L'inventaire liste chaque équipement avec son utilisateur, son port, son emplacement, son entité, son type, sa marque, son modèle, son numéro de série et son état. Des filtres réduisent la liste, et le bouton Enregistrer exporte la sélection courante vers Excel.", images: ["02-inventaire"] },
+            { title: "Fiche d'équipement", text: "Chaque fiche regroupe les détails techniques et un panneau de statut qui signale ce qui manque encore (numéro d'inventaire, numéro de série) et si un renouvellement est recommandé.", images: ["03-fiche-equipement"] },
+            { title: "Saisie des données", text: "Un nouvel équipement peut être saisi à la main, avec des listes pour le port, l'entité, le type et l'état afin d'éviter les erreurs de frappe, ou importé depuis un fichier Excel ou CSV.", images: ["04-saisie-manuelle"] }
+        ]
+    },
+
     anp: {
         stats: [
             { value: "3", label: "Rôles" },

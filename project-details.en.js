@@ -193,6 +193,46 @@ window.PROJECT_DETAILS = {
         ]
     },
 
+    "anp-dashboard": {
+        stats: [
+            { value: "3", label: "Ports covered" },
+            { value: "10", label: "Equipment types" },
+            { value: "Excel", label: "Import and export" },
+            { value: "Laravel 12", label: "Framework" }
+        ],
+        context: [
+            "I built this tool during my internship at the National Ports Agency (ANP), in Safi. The IT equipment of the ports (computers, printers, phones, UPS units, projectors) was tracked in Excel files, one per site, which made it hard to get an overall view of the fleet or to know what had to be renewed.",
+            "TB-Board centralizes this inventory in a single web application: a dashboard summarizes the fleet, an inventory can be searched and filtered, and each piece of equipment has its own record. Excel files can still be imported and the filtered inventory can be exported back to Excel.",
+            "The screenshots below use demonstration data, not the Agency's real inventory."
+        ],
+        objectives: [
+            "Replace scattered Excel files with a single inventory",
+            "Give managers an overall view of the fleet and of what needs renewing",
+            "Find incomplete records quickly (missing inventory or serial number)",
+            "Keep a trace of every import and export"
+        ],
+        features: [
+            "Dashboard: key figures and charts by port, equipment condition, type and brand",
+            "Inventory with search and filters by port, location, entity, type, condition and incomplete data",
+            "Create, view, edit and delete an equipment record",
+            "Import of .xlsx and .csv files, either added to the fleet or replacing it",
+            "Excel export of the filtered inventory",
+            "History of imports and exports, with a download of each file"
+        ],
+        architecture: [
+            { label: "Back end", text: "Laravel 12 and PHP 8.2: controllers for the dashboard, the equipment, the import, the export and the history, plus three services (import, export and Excel synchronization)." },
+            { label: "Database", text: "SQLite with an equipment table (user, port, location, entity, type, brand, model, serial number, inventory code, functional and material condition) and a history table." },
+            { label: "Excel", text: "PhpSpreadsheet reads the files of each site and writes the exports. A command-line task is also provided to synchronize the Excel files." },
+            { label: "Interface", text: "Blade, Tailwind CSS 4 and Vite, with Chart.js for the charts and Alpine.js for the interactions." }
+        ],
+        sections: [
+            { title: "Dashboard", text: "The home page shows how many pieces of equipment are referenced, how many are in good condition, how many need replacing and how many have no inventory number. Charts break the fleet down by port, by condition, by type and by brand.", images: ["01-tableau-de-bord"] },
+            { title: "Inventory", text: "The inventory lists every piece of equipment with its user, port, location, entity, type, brand, model, serial number and condition. Filters narrow the list down, and the Save button exports the current selection to Excel.", images: ["02-inventaire"] },
+            { title: "Equipment record", text: "Each record gathers the technical details and a status panel that flags what is still missing (inventory number, serial number) and whether renewal is recommended.", images: ["03-fiche-equipement"] },
+            { title: "Data entry", text: "New equipment can be entered by hand, with lists for the port, entity, type and condition to avoid typing errors, or imported from an Excel or CSV file.", images: ["04-saisie-manuelle"] }
+        ]
+    },
+
     anp: {
         stats: [
             { value: "3", label: "Roles" },

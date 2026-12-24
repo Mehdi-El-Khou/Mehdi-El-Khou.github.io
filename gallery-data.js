@@ -1114,6 +1114,31 @@ window.PROJECT_GALLERIES = {
       }
     ]
   },
+  "anp-dashboard": {
+    "cover": "images/projects/anp-dashboard/thumbs/01-tableau-de-bord.jpg",
+    "images": [
+      {
+        "src": "images/projects/anp-dashboard/01-tableau-de-bord.jpg",
+        "thumb": "images/projects/anp-dashboard/thumbs/01-tableau-de-bord.jpg",
+        "caption": "Tableau de bord"
+      },
+      {
+        "src": "images/projects/anp-dashboard/02-inventaire.jpg",
+        "thumb": "images/projects/anp-dashboard/thumbs/02-inventaire.jpg",
+        "caption": "Inventaire du parc"
+      },
+      {
+        "src": "images/projects/anp-dashboard/03-fiche-equipement.jpg",
+        "thumb": "images/projects/anp-dashboard/thumbs/03-fiche-equipement.jpg",
+        "caption": "Fiche d'équipement"
+      },
+      {
+        "src": "images/projects/anp-dashboard/04-saisie-manuelle.jpg",
+        "thumb": "images/projects/anp-dashboard/thumbs/04-saisie-manuelle.jpg",
+        "caption": "Saisie manuelle"
+      }
+    ]
+  },
   "certificats": {
     "images": [
       {

@@ -1077,9 +1077,23 @@ window.PROJECT_GALLERIES = {
   "certificats": {
     "images": [
       {
+        "src": "images/certificats/P65BV81K5D9F.jpg",
+        "thumb": "images/certificats/P65BV81K5D9F-thumb.jpg",
+        "caption": "Deep Learning with PyTorch : Image Segmentation",
+        "issuer": "Coursera Project Network",
+        "date": "Dec. 2026"
+      },
+      {
         "src": "images/certificats/84U9ZNKK4PDF.jpg",
         "thumb": "images/certificats/84U9ZNKK4PDF-thumb.jpg",
         "caption": "Generative AI Essentials: From Fundamentals to Real-World Applications",
+        "issuer": "IBM",
+        "date": "Dec. 2026"
+      },
+      {
+        "src": "images/certificats/KKAND1FC1JJO.jpg",
+        "thumb": "images/certificats/KKAND1FC1JJO-thumb.jpg",
+        "caption": "Prompt Engineering for Generative AI: Build Better AI Prompts",
         "issuer": "IBM",
         "date": "Dec. 2026"
       },
@@ -1117,6 +1131,13 @@ window.PROJECT_GALLERIES = {
         "caption": "Introduction to Machine Learning",
         "issuer": "Duke University",
         "date": "Nov. 2025"
+      },
+      {
+        "src": "images/certificats/EITWHQOQ11DN.jpg",
+        "thumb": "images/certificats/EITWHQOQ11DN-thumb.jpg",
+        "caption": "Data Analytics with Python",
+        "issuer": "Simplilearn",
+        "date": "Dec. 2026"
       },
       {
         "src": "images/certificats/O65RP8E25JIX.jpg",
